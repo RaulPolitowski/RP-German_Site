@@ -1,0 +1,39 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * ENTRADA POR ROLAGEM das páginas de negócio, Integrações e Suporte (uma vez
+ * por página). Mesmo efeito do data-revelar da fundação (sobe 24 px e aparece,
+ * 650 ms, uma vez só), mas SÓ com IntersectionObserver: não lê a posição de
+ * cada bloco na carga (getBoundingClientRect forçaria o layout da página
+ * inteira e anularia o content-visibility das seções de baixo, que é o que
+ * deixa o celular leve).
+ *
+ * Marque o elemento com data-pn-revelar="" (e data-pn-atraso="1".."6" para
+ * escalonar). Estados: "" (sem JS ou ainda não visto) → "esperando" (começou
+ * fora da tela: fica escondido) → "sim" (entrou: anima). O que já estava na
+ * tela vira "ja" e não anima. Com "menos movimento", nada se esconde.
+ */
+export function RevelarAoRolar() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) {
+            el.dataset.pnRevelar = el.dataset.pnRevelar === "esperando" ? "sim" : "ja";
+            io.unobserve(el);
+          } else if (!el.dataset.pnRevelar) {
+            el.dataset.pnRevelar = "esperando";
+          }
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -5% 0px" },
+    );
+    document.querySelectorAll<HTMLElement>("[data-pn-revelar]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}
