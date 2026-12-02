@@ -2,14 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { EMAIL_CURRICULOS } from "@/lib/contatos";
-
-const [usuarioEmail, dominioEmail] = EMAIL_CURRICULOS.split("@");
-const linkEmail =
-  `mailto:${EMAIL_CURRICULOS}?subject=` +
-  encodeURIComponent("Currículo - Trabalhe Conosco") +
-  "&body=" +
-  encodeURIComponent("Nome completo:\nCidade:\nÁrea de interesse:\n\n(Anexe o currículo em PDF.)");
+import { LINK_WHATSAPP_CURRICULOS, WHATSAPP_CURRICULOS_EXIBICAO } from "@/lib/contatos";
 
 export default function TrabalheConosco() {
   return (
@@ -72,7 +65,7 @@ export default function TrabalheConosco() {
         </motion.div>
       </section>
 
-      {/* Cartão: currículo por e-mail (sem formulário, o site não coleta dados) */}
+      {/* Cartão: currículo pelo WhatsApp do administrativo (sem formulário, o site não coleta dados) */}
       <section className="max-w-xl mx-auto px-5 pb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -80,16 +73,13 @@ export default function TrabalheConosco() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="bg-white rounded-3xl border border-gray-100 shadow-lg p-6 md:p-10 text-center"
         >
-          <span className="text-5xl mb-4 block" aria-hidden="true">✉️</span>
+          <span className="text-5xl mb-4 block" aria-hidden="true">💬</span>
           <h2 className="font-heading text-xl md:text-2xl font-extrabold text-gray-900 mb-3">
-            Envie seu currículo para
-            <a href={linkEmail} className="block mt-1 text-lg md:text-2xl text-purple-700 underline decoration-purple-300 underline-offset-4 hover:text-purple-800">
-              {usuarioEmail}
-              <wbr />@{dominioEmail}
-            </a>
+            Envie seu currículo pelo WhatsApp
           </h2>
           <p className="text-gray-500 text-sm md:text-base mb-6 leading-relaxed">
-            É rápido e simples. No e-mail, informe:
+            Toque no botão: a conversa abre com a mensagem pronta. Complete com o seu nome e a área de interesse e
+            mande o <strong className="text-gray-700">currículo em PDF</strong> pela própria conversa.
           </p>
 
           <div className="bg-gray-50 rounded-2xl p-5 mb-6 text-left space-y-2">
@@ -107,16 +97,21 @@ export default function TrabalheConosco() {
             </p>
             <p className="text-sm text-gray-700 font-semibold flex items-center gap-2">
               <span className="w-5 h-5 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs flex-shrink-0">4</span>
-              <span>Seu <strong>currículo em PDF</strong> anexado ao e-mail</span>
+              <span>Seu <strong>currículo em PDF</strong> anexado na conversa</span>
             </p>
           </div>
 
           <a
-            href={linkEmail}
-            className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-extrabold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-purple-200 text-lg"
+            href={LINK_WHATSAPP_CURRICULOS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white font-extrabold px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-green-200 text-lg"
           >
-            ENVIAR CURRÍCULO POR E-MAIL →
+            ENVIAR CURRÍCULO PELO WHATSAPP →
           </a>
+          <p className="text-sm text-gray-600 mt-3">
+            WhatsApp do administrativo: <strong>{WHATSAPP_CURRICULOS_EXIBICAO}</strong>
+          </p>
 
           <p className="text-xs text-gray-500 mt-4">
             Seus dados serão utilizados exclusivamente para o processo seletivo.
