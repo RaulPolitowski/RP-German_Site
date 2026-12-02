@@ -1,0 +1,31 @@
+{
+  "_leia": "Tabela ÚNICA de números públicos. Regra do guia (Voz e texto): nenhum número sem fonte. Enquanto o Raul não confirmar a tabela (decisões 2 a 4 do plano), só 'Desde 2010' vai ao ar. Para publicar um número novo: valor + texto + fonte com mês/ano + publicar: true.",
+  "numeros": [
+    {
+      "id": "desde",
+      "valor": "2010",
+      "texto": "Desde 2010",
+      "rotulo": "No mercado",
+      "fonte": "fundação em 17/02/2010 (página Nossa História do site atual)",
+      "publicar": true
+    },
+    {
+      "id": "empresas-atendidas",
+      "valor": null,
+      "texto": null,
+      "rotulo": "Empresas atendidas",
+      "fonte": null,
+      "publicar": false,
+      "observacao": "decisão 3: '+5.000 empresas' (site) × '+6 mil usuários' (Instagram) × total desde 2010"
+    },
+    {
+      "id": "suporte-ate",
+      "valor": "22",
+      "texto": "Suporte até as 22h",
+      "rotulo": "Suporte",
+      "fonte": null,
+      "publicar": false,
+      "observacao": "horário, não estatística; publicar junto com a confirmação dos horários em contatos.json"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "_leia": "Só se anuncia o que o cliente JÁ PODE USAR (decisão 6 do plano). Fonte: relatório de produtos, seção 1.3 (02/12/2026). 'publicar': false = existe no código mas não vai ao site até o Raul liberar. Anota AI NÃO existe (só um comentário no código): nunca anunciar. Logos de parceiro não dominam a peça e nunca animam.",
+  "integracoes": [
+    {
+      "id": "ifood",
+      "nome": "iFood",
+      "categoria": "delivery",
+      "resumo": "O pedido do iFood entra sozinho no caixa, na cozinha, no estoque e no financeiro, com o repasse conferido.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "H7x7uiM1Fq4", "inicio": 0 }
+    },
+    {
+      "id": "mercado-livre",
+      "nome": "Mercado Livre",
+      "categoria": "marketplace",
+      "resumo": "Anúncios, pedidos, notas e etiquetas no mesmo sistema, com estoque único.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "Id2-F8ENkx0", "inicio": 0 }
+    },
+    {
+      "id": "shopee",
+      "nome": "Shopee",
+      "categoria": "marketplace",
+      "resumo": "Pedidos da Shopee importados para o sistema, com nota e estoque.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "Id2-F8ENkx0", "inicio": 0 }
+    },
+    {
+      "id": "tiktok-shop",
+      "nome": "TikTok Shop",
+      "categoria": "marketplace",
+      "resumo": "Pedidos do TikTok Shop no mesmo painel dos outros marketplaces.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "Id2-F8ENkx0", "inicio": 0 }
+    },
+    {
+      "id": "amazon",
+      "nome": "Amazon",
+      "categoria": "marketplace",
+      "resumo": "Integração com a Amazon.",
+      "situacao": "no código; aguardando liberação para anunciar",
+      "publicar": false,
+      "observacao": "o vídeo de Marketplaces cita a Amazon; a decisão 6 manda anunciar só depois de liberada"
+    },
+    {
+      "id": "nuvemshop",
+      "nome": "Nuvemshop",
+      "categoria": "loja-virtual",
+      "resumo": "App German Tech Trade na Nuvemshop.",
+      "situacao": "em teste (branch trade-19840, fora da 6.23.0)",
+      "publicar": false
+    },
+    {
+      "id": "catalogo-online",
+      "nome": "Catálogo on-line",
+      "categoria": "venda-propria",
+      "resumo": "A loja ganha um link próprio, com os produtos, preços e estoque que já estão no sistema.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "GXko7xXw_ls", "inicio": 0 }
+    },
+    {
+      "id": "cardapio-online",
+      "nome": "Cardápio on-line",
+      "categoria": "venda-propria",
+      "resumo": "Cardápio digital com pedido e taxa de entrega, ligado ao Gourmet.",
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "hwVgXrbGw0g", "inicio": 103 }
+    },
+    {
+      "id": "tef",
+      "nome": "Maquininha integrada (TEF)",
+      "categoria": "pagamento",
+      "resumo": "O valor vai sozinho para a maquininha e volta conferido para o caixa.",
+      "provedores": ["Stone", "Mercado Pago", "Linx"],
+      "situacao": "em produção",
+      "publicar": true,
+      "video": { "id": "mG36BchA98g", "inicio": 152 },
+      "confirmar": true,
+      "observacao": "Mercado Pago nunca foi testado em maquininha física (relatório de produtos)"
+    },
+    {
+      "id": "boletos",
+      "nome": "Bancos e boletos",
+      "categoria": "banco",
+      "resumo": "Boleto com baixa automática nos principais bancos.",
+      "provedores": ["Banco do Brasil", "Banco do Nordeste", "Santander", "Banrisul", "Caixa", "Itaú", "Sicredi", "Sicoob", "Bradesco", "Safra", "Cresol"],
+      "situacao": "em produção (CNAB 240/400; Sicredi também por API)",
+      "publicar": true,
+      "video": { "id": "mG36BchA98g", "inicio": 392 }
+    },
+    {
+      "id": "pro-vendas",
+      "nome": "Pró-Vendas",
+      "categoria": "outros",
+      "resumo": "Integração Pró-Vendas.",
+      "situacao": "em produção; confirmar com o comercial o que é",
+      "publicar": false
+    }
+  ]
+}

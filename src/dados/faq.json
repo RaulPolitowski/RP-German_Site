@@ -1,0 +1,71 @@
+{
+  "_leia": "Perguntas frequentes do site atual (faq.html, 13 perguntas), trazidas como estão. A frente de conteúdo revisa antes de publicar; os itens com revisar têm problema conhecido. Só gerar FAQPage (JSON-LD) na página em que as perguntas aparecem VISÍVEIS.",
+  "confirmar": true,
+  "perguntas": [
+    {
+      "pergunta": "Como funciona a implantação do sistema?",
+      "resposta": "A implantação é realizada diretamente pela equipe técnica da German Tech, que configura o sistema conforme sua operação e acompanha os primeiros processos com você. Nada de vídeos extensos — o atendimento é prático, personalizado e orientado à sua realidade.",
+      "revisar": null
+    },
+    {
+      "pergunta": "Em quanto tempo posso começar a usar o sistema?",
+      "resposta": "O acesso é liberado rapidamente após a contratação, permitindo iniciar cadastros e organização enquanto a equipe realiza os ajustes necessários. O uso acontece de forma progressiva e sem espera.",
+      "revisar": null
+    },
+    {
+      "pergunta": "Existe fidelidade contratual?",
+      "resposta": "Sim. A fidelidade mínima é de 4 meses, período pensado para implantação completa, treinamento e consolidação do uso com percepção real de resultados.",
+      "revisar": "fidelidade de 4 meses: confirmar se continua"
+    },
+    {
+      "pergunta": "O que é necessário para contratar o German Tech Sistemas?",
+      "resposta": "Basta possuir CNPJ. Se estiver em abertura, já é possível criar a base de dados e organizar cadastros — quando estiver ativo, apenas atualizamos e a operação continua normalmente.",
+      "revisar": "German Tech Sistemas → German Tech"
+    },
+    {
+      "pergunta": "A German Tech oferece treinamento para a equipe?",
+      "resposta": "Sim. O treinamento é aplicado à rotina real dos usuários, permitindo aprendizado rápido e autonomia desde o início.",
+      "revisar": null
+    },
+    {
+      "pergunta": "Como funciona o suporte após a contratação?",
+      "resposta": "O suporte é direto via WhatsApp com a equipe German Tech, sem necessidade de abertura de chamados ou e-mails. Você fala com quem conhece sua operação e recebe atendimento rápido e próximo.",
+      "revisar": null
+    },
+    {
+      "pergunta": "O sistema pode ser personalizado para minha empresa?",
+      "resposta": "Sim. A solução permite parametrizações que acompanham o fluxo real do negócio, facilitando adaptação e mantendo a operação fluida.",
+      "revisar": "parametrizações está na lista de palavras a evitar"
+    },
+    {
+      "pergunta": "O que é necessário para emitir notas fiscais pelo sistema?",
+      "resposta": "Para emissão fiscal é necessário possuir certificado digital. O modelo A1 é o mais recomendado pela praticidade e automação, mas o sistema também é compatível com certificados A3.",
+      "revisar": null
+    },
+    {
+      "pergunta": "O sistema funciona em qualquer computador?",
+      "resposta": "O sistema é leve e compatível com a maioria dos computadores atuais. Entretanto, quanto melhor o equipamento, melhor será o desempenho — especialmente em operações com grande volume de dados.",
+      "revisar": null
+    },
+    {
+      "pergunta": "A German Tech possui aplicativo mobile?",
+      "resposta": "Sim. Todos os módulos contam com aplicativos mobile, permitindo acesso e operação pelo celular com mobilidade e praticidade.",
+      "revisar": "todos os módulos contam com aplicativos: conferir (há apps Mobile, Gourmet e Web Mobile)"
+    },
+    {
+      "pergunta": "O sistema é instalado ou web?",
+      "resposta": "A German Tech disponibiliza as duas opções: versão instalada localmente e versão web, permitindo que cada empresa escolha o formato mais adequado à sua estrutura.",
+      "revisar": null
+    },
+    {
+      "pergunta": "Como funciona o backup das informações?",
+      "resposta": "A responsabilidade pelo backup dos dados é do cliente. Para facilitar esse processo, o sistema conta com ferramentas que permitem automatizar backups e enviá-los para a nuvem, reduzindo riscos e simplificando a rotina. A equipe técnica está sempre disponível para orientação.",
+      "revisar": "backup: deixar claro que a versão Web tem backup automático e a instalada guarda na nuvem DA EMPRESA"
+    },
+    {
+      "pergunta": "Como funciona o investimento no German Tech Sistemas?",
+      "resposta": "O investimento é definido conforme necessidades, módulos e porte da empresa, garantindo contratação proporcional e escalável.",
+      "revisar": "German Tech Sistemas → German Tech"
+    }
+  ]
+}

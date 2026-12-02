@@ -1,0 +1,87 @@
+{
+  "_leia": "Contatos oficiais por setor. Todo campo com \"confirmar\": true está com o valor que o site atual (commit 76e422b) usa e precisa da confirmação do Raul (decisão 8 do plano: um número oficial por setor, igual em site, Instagram, YouTube e Google). O WhatsApp comercial está confirmado: é o número das descrições de todos os vídeos novos do canal (nov/2026). Nunca usar o celular pessoal do Raul.",
+  "empresa": {
+    "nome": "German Tech",
+    "razaoSocial": { "valor": null, "confirmar": true, "observacao": "não aparece em nenhum canal; necessária para a política de privacidade" },
+    "cnpj": { "valor": null, "confirmar": true },
+    "fundacao": "2010-02-17",
+    "endereco": {
+      "logradouro": "Rua Santos Dumont, 2005",
+      "bairro": "Centro",
+      "cidade": "Toledo",
+      "uf": "PR",
+      "cep": null,
+      "pais": "BR",
+      "confirmar": true,
+      "fonte": "página Nossa História do site atual (sem CEP)"
+    }
+  },
+  "setores": [
+    {
+      "id": "comercial",
+      "nome": "Comercial",
+      "para": "Ainda não é cliente",
+      "whatsapp": {
+        "numero": "554530569087",
+        "exibicao": "(45) 3056-9087",
+        "confirmar": false,
+        "fonte": "descrições dos vídeos do YouTube (nov/2026) e site atual"
+      },
+      "telefone": { "numero": "+554530569087", "exibicao": "(45) 3056-9087", "confirmar": false },
+      "email": { "valor": "comercial@germantech.com.br", "confirmar": true },
+      "horario": {
+        "texto": "das 8h às 18h",
+        "dias": "segunda a sexta",
+        "diasDaSemana": [1, 2, 3, 4, 5],
+        "abre": "08:00",
+        "fecha": "18:00",
+        "confirmar": true,
+        "observacao": "o site atual diz 'das 8:00 às 18:00' sem dizer os dias"
+      }
+    },
+    {
+      "id": "suporte",
+      "nome": "Suporte",
+      "para": "Já é cliente",
+      "whatsapp": { "numero": "554598488365", "exibicao": "(45) 9848-8365", "confirmar": true },
+      "horario": {
+        "texto": "todos os dias até as 22h, inclusive feriados",
+        "dias": "todos os dias",
+        "diasDaSemana": [0, 1, 2, 3, 4, 5, 6],
+        "abre": null,
+        "fecha": "22:00",
+        "confirmar": true,
+        "observacao": "horário de início não aparece em nenhum canal"
+      }
+    },
+    {
+      "id": "financeiro",
+      "nome": "Financeiro",
+      "para": "Boletos e segunda via",
+      "whatsapp": { "numero": "554530569017", "exibicao": "(45) 3056-9017", "confirmar": true },
+      "horario": null
+    },
+    {
+      "id": "qualidade",
+      "nome": "Avaliar atendimento",
+      "para": "Elogios e reclamações",
+      "whatsapp": { "numero": "554598156751", "exibicao": "(45) 9815-6751", "confirmar": true, "observacao": "no Gzap esse número cai na linha NOTIFICAÇÃO/comercial; a ouvidoria do sistema usa 554530569005" },
+      "horario": null
+    },
+    {
+      "id": "rh",
+      "nome": "Trabalhe conosco",
+      "para": "Currículos",
+      "email": { "valor": null, "confirmar": true, "observacao": "decisão 8: currículos para um e-mail do RH. Hoje vão para o celular pessoal do Raul, que NÃO deve aparecer no site." },
+      "horario": null
+    }
+  ],
+  "redes": [
+    { "id": "instagram", "nome": "Instagram", "usuario": "@sistemasgermantech", "url": "https://www.instagram.com/sistemasgermantech" },
+    { "id": "youtube", "nome": "YouTube", "usuario": "@germantechsistemas", "url": "https://www.youtube.com/@germantechsistemas" },
+    { "id": "facebook", "nome": "Facebook", "usuario": "germantechsistemas", "url": "https://www.facebook.com/germantechsistemas", "confirmar": true, "observacao": "a página mostra outros telefones; alinhar com a decisão 8" }
+  ],
+  "sistemas": [
+    { "id": "web", "nome": "German Tech Web (entrar no sistema)", "url": "https://web.germantech.com.br", "confirmar": true }
+  ]
+}

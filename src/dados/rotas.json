@@ -1,0 +1,150 @@
+{
+  "_leia": "Registro das páginas da FASE 1. Cada página lê daqui o título (sem o ' | German Tech', que o layout acrescenta), a descrição (até ~155 caracteres, sem preço, sem número sem fonte) e se entra no Google. O sitemap, a trilha (breadcrumb) e os testes também leem daqui: página nova = uma linha aqui + a pasta em src/app. 'pai' monta a trilha. As páginas de vídeo (/videos/<slug>) vêm de videos.json.",
+  "rotas": [
+    {
+      "caminho": "/",
+      "nome": "Início",
+      "titulo": "German Tech | Sistema de gestão para o seu negócio",
+      "tituloAbsoluto": true,
+      "descricao": "Caixa, nota fiscal, estoque e financeiro num sistema só, ligados ao iFood, aos marketplaces e à Automação de WhatsApp. Equipe própria que configura, treina e atende.",
+      "indexar": true,
+      "prioridade": 1.0
+    },
+    {
+      "caminho": "/demonstracao",
+      "nome": "Demonstração",
+      "titulo": "Solicite sua demonstração",
+      "descricao": "Veja o sistema da German Tech funcionando e fale com o comercial pelo WhatsApp: a gente mostra o pacote certo para o seu negócio.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/solucoes/loja-e-varejo",
+      "nome": "Loja e varejo",
+      "titulo": "Sistema para loja e varejo",
+      "descricao": "PDV, nota fiscal, estoque e financeiro para loja de roupas, calçados, materiais de construção, autopeças e conveniência. Fila andando e estoque que bate.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/solucoes/restaurantes-e-bares",
+      "nome": "Restaurantes e bares",
+      "titulo": "Sistema para restaurante e bar",
+      "descricao": "Comanda eletrônica, pedido saindo na cozinha e no bar, mesas, divisão de conta, delivery e iFood no German Tech Gourmet. Casa cheia sem confusão.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/solucoes/delivery",
+      "nome": "Delivery",
+      "titulo": "Sistema para delivery e iFood",
+      "descricao": "O pedido do iFood entra sozinho no sistema, sai na cozinha, avisa o cliente e vai com o endereço para o motoboy. Delivery próprio e cardápio on-line juntos.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/solucoes/venda-online",
+      "nome": "Vende na internet",
+      "titulo": "Sistema para vender na internet",
+      "descricao": "Mercado Livre, Shopee, TikTok Shop e a sua loja on-line num painel só, com estoque único e a nota fiscal saindo do mesmo lugar.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/solucoes/servicos-e-contratos",
+      "nome": "Serviços e contratos",
+      "titulo": "Sistema para serviços e contratos",
+      "descricao": "Ordem de serviço, nota de serviço (NFS-e) e contratos com assinatura pelo celular e cobrança todo mês no automático.",
+      "indexar": true,
+      "prioridade": 0.9
+    },
+    {
+      "caminho": "/planos",
+      "nome": "Planos",
+      "titulo": "Planos e pacotes",
+      "descricao": "Emissor, Básico, Completo, Premium e Gourmet: veja o que vem em cada pacote do German Tech e fale com o comercial para montar o do seu negócio.",
+      "indexar": true,
+      "prioridade": 0.8
+    },
+    {
+      "caminho": "/integracoes",
+      "nome": "Integrações",
+      "titulo": "Integrações",
+      "descricao": "iFood, Mercado Livre, Shopee, TikTok Shop, maquininha integrada, bancos e boletos, catálogo e cardápio on-line ligados ao seu sistema de gestão.",
+      "indexar": true,
+      "prioridade": 0.8
+    },
+    {
+      "caminho": "/suporte-e-implantacao",
+      "nome": "Suporte e implantação",
+      "titulo": "Suporte e implantação",
+      "descricao": "A nossa equipe configura a parte fiscal, traz os dados do sistema antigo, treina você e atende pelo WhatsApp todos os dias até as 22h.",
+      "indexar": true,
+      "prioridade": 0.8
+    },
+    {
+      "caminho": "/area-do-cliente",
+      "nome": "Área do cliente",
+      "titulo": "Área do cliente",
+      "descricao": "Já é cliente German Tech? Fale com o suporte, peça a segunda via do boleto, veja as novidades e ative funções novas com treinamento gratuito.",
+      "indexar": true,
+      "prioridade": 0.6
+    },
+    {
+      "caminho": "/sobre",
+      "nome": "Sobre",
+      "titulo": "Sobre a German Tech",
+      "descricao": "Desde 2010 em Toledo (PR), a German Tech desenvolve o sistema de gestão e mantém dentro de casa a equipe que configura, treina e atende.",
+      "indexar": true,
+      "prioridade": 0.6
+    },
+    {
+      "caminho": "/contato",
+      "nome": "Contato",
+      "titulo": "Contato",
+      "descricao": "Fale com o comercial, o suporte ou o financeiro da German Tech pelo WhatsApp, com o horário de cada setor.",
+      "indexar": true,
+      "prioridade": 0.6
+    },
+    {
+      "caminho": "/trabalhe-conosco",
+      "nome": "Trabalhe conosco",
+      "titulo": "Trabalhe conosco",
+      "descricao": "Quer trabalhar na German Tech, em Toledo (PR)? Veja como mandar o seu currículo e as vagas quando estiverem abertas.",
+      "indexar": true,
+      "prioridade": 0.4
+    },
+    {
+      "caminho": "/privacidade",
+      "nome": "Privacidade",
+      "titulo": "Política de privacidade",
+      "descricao": "Como a German Tech trata os dados que você informa no site e no WhatsApp, de acordo com a LGPD.",
+      "indexar": true,
+      "prioridade": 0.2
+    },
+    {
+      "caminho": "/videos",
+      "nome": "Vídeos",
+      "titulo": "Vídeos do sistema",
+      "descricao": "Veja o sistema da German Tech funcionando: demonstração completa, Gourmet, Painel do Gestor, iFood, marketplaces, Automação de WhatsApp e mais.",
+      "indexar": true,
+      "prioridade": 0.7
+    },
+    {
+      "caminho": "/links",
+      "nome": "Links",
+      "titulo": "Links da German Tech",
+      "descricao": "Demonstração, WhatsApp do comercial, vídeos, área do cliente e vagas da German Tech.",
+      "indexar": false,
+      "prioridade": 0
+    },
+    {
+      "caminho": "/_guia",
+      "nome": "Guia vivo",
+      "titulo": "Guia vivo da marca",
+      "descricao": "Tokens, tipografia e componentes do site da German Tech nos temas escuro e claro. Página interna da equipe.",
+      "indexar": false,
+      "prioridade": 0
+    }
+  ]
+}

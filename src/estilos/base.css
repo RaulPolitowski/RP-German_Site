@@ -1,0 +1,212 @@
+/*
+ * BASE DE TELA do site German Tech.
+ *
+ * O guia define a escala de VÍDEO (base 1920×1080: título 96 px, chip 48 px…).
+ * Aqui está a escala de TELA, com a mesma hierarquia (900 títulos, 800 chips e
+ * botões, 600–700 texto de apoio, JetBrains Mono só em rótulos curtos).
+ * Valores em clamp(): o mínimo vale no celular (390 px), o máximo a partir de
+ * ~1440 px. Ver docs/FUNDACAO.md, seção "Tipografia".
+ */
+
+:root {
+  /* ---------- Layout ---------- */
+  --margem: clamp(16px, 4.5vw, 80px); /* respiro lateral; 16 px no celular */
+  --largura-conteudo: 1200px;
+  --largura-larga: 1360px;
+  --largura-texto: 68ch;
+  --altura-cabecalho: 64px;
+  --secao-respiro: clamp(64px, 9vw, 128px); /* espaço vertical de uma seção */
+  --raio-peca: 16px; /* chips e botões em tela (o raio-cartao de 24 px fica nos cartões) */
+  --raio-peca-pequena: 12px;
+
+  /* ---------- Escala tipográfica de TELA (usar com font: var(--tipo-…)) ---------- */
+  /* Título da home (h1 de abertura): 40 → 88 px, 900, caixa alta */
+  --tipo-display: 900 clamp(2.5rem, 1.55rem + 4.1vw, 5.5rem) / 1.02 var(--font-sans);
+  /* Título de página interna (h1): 34 → 64 px */
+  --tipo-titulo-pagina: 900 clamp(2.125rem, 1.6rem + 2.4vw, 4rem) / 1.05 var(--font-sans);
+  /* Título de seção (h2): 28 → 48 px */
+  --tipo-titulo-secao: 900 clamp(1.75rem, 1.35rem + 1.7vw, 3rem) / 1.08 var(--font-sans);
+  /* Subtítulo / título de cartão (h3): 20 → 26 px */
+  --tipo-subtitulo: 800 clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem) / 1.22 var(--font-sans);
+  /* Linha-fina, abertura de seção: 18 → 21 px */
+  --tipo-destaque: 600 clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem) / 1.55 var(--font-sans);
+  /* Corpo: 16 → 18 px */
+  --tipo-corpo: 500 clamp(1rem, 0.96rem + 0.18vw, 1.125rem) / 1.65 var(--font-sans);
+  /* Pequeno (legenda, nota, rodapé): 14 px — o mínimo de leitura do site */
+  --tipo-pequeno: 600 0.875rem / 1.5 var(--font-sans);
+  /* Rótulo técnico (JetBrains Mono, caixa alta, espaçado 0.14em): 12 → 13 px */
+  --tipo-rotulo: 600 clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem) / 1.25 var(--font-mono);
+  --tipo-rotulo-espaco: 0.14em;
+  /* Peças */
+  --tipo-chip: 800 clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem) / 1.15 var(--font-sans);
+  --tipo-chip-pequeno: 800 0.8125rem / 1.15 var(--font-sans);
+  --tipo-botao: 800 1rem / 1.1 var(--font-sans);
+  --tipo-selo: 900 clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem) / 1.1 var(--font-sans);
+  --tipo-numero: 900 clamp(2.25rem, 1.7rem + 2.3vw, 3.75rem) / 1 var(--font-sans);
+}
+
+/*
+ * Cores SEMÂNTICAS de tela, derivadas dos tokens do guia (não substituem os
+ * tokens: só dizem qual token usar em cada papel, por tema).
+ * - ganho no claro: o verde `ganho` some no fundo lavanda (1,6:1); no claro o
+ *   texto de ganho usa `ganho-escuro-fim` (5,9:1).
+ * - link e foco: `marca-indigo` é a cor de link/foco do guia, mas no escuro dá
+ *   só 3,1:1; no escuro o link usa `lavanda-suave` sublinhado e o foco também.
+ */
+:root,
+[data-tema="escuro"] {
+  --texto-secundario: var(--lavanda-suave);
+  --texto-apoio: var(--lavanda-media);
+  --borda-suave: rgba(139, 133, 255, 0.24);
+  --borda-media: rgba(139, 133, 255, 0.45);
+  --cor-ganho-texto: var(--ganho);
+  --cor-link: var(--lavanda-suave);
+  --foco: var(--lavanda-suave);
+  --superficie-elevada: var(--fundo-cartao);
+}
+
+[data-tema="claro"] {
+  --texto-secundario: color-mix(in oklab, var(--texto-sobre-claro) 82%, var(--marca-tinta));
+  --texto-apoio: var(--marca-indigo-medio);
+  --borda-suave: rgba(91, 91, 214, 0.22);
+  --borda-media: rgba(91, 91, 214, 0.42);
+  --cor-ganho-texto: var(--ganho-escuro-fim);
+  --cor-link: var(--marca-indigo);
+  --foco: var(--marca-indigo);
+  --superficie-elevada: var(--fundo-cartao);
+}
+
+/* rótulo pequeno sobre a faixa lavanda (fundo-papel claro) precisa de mais contraste: 4,4:1 → 5,1:1 */
+[data-tema="claro"][data-fundo="papel"] {
+  --texto-rotulo: var(--marca-indigo);
+  --texto-apoio: var(--marca-indigo);
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--altura-cabecalho) + 16px);
+  background: var(--fundo-base);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--fundo-base);
+  color: var(--texto);
+  font: var(--tipo-corpo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+[data-tema] {
+  color: var(--texto);
+}
+
+::selection {
+  background: var(--marca-violeta);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+}
+
+/* links dentro de texto corrido: sublinhado e cor de link do tema */
+.gt-texto a:not([class]),
+.gt-link {
+  color: var(--cor-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+.gt-texto a:not([class]):hover,
+.gt-link:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+/* Foco visível em TUDO que recebe teclado (≥ 3:1 contra o fundo nos dois temas) */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+/* sem anel para quem usa mouse */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Só para leitor de tela */
+.sr-only,
+.gt-so-leitor {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------- Classes de tipografia (mesmo nome da escala) ---------- */
+.gt-display {
+  font: var(--tipo-display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.gt-titulo-pagina {
+  font: var(--tipo-titulo-pagina);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.gt-titulo-secao {
+  font: var(--tipo-titulo-secao);
+  text-transform: uppercase;
+}
+.gt-subtitulo {
+  font: var(--tipo-subtitulo);
+}
+.gt-destaque {
+  font: var(--tipo-destaque);
+  color: var(--texto-secundario);
+  max-width: 60ch;
+}
+.gt-corpo {
+  font: var(--tipo-corpo);
+}
+.gt-pequeno {
+  font: var(--tipo-pequeno);
+  color: var(--texto-secundario);
+}
+.gt-texto {
+  max-width: var(--largura-texto);
+}
+.gt-texto > * + * {
+  margin-top: 1em;
+}
+
+/* ---------- Contêiner ---------- */
+.gt-conteudo {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+}
+.gt-conteudo--largo {
+  max-width: var(--largura-larga);
+}
+
+/* imagem e vídeo nunca estouram o contêiner */
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}

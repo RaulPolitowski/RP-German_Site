@@ -1,0 +1,62 @@
+{
+  "_leia": "Pacotes do jeito que o dono entende, SEM PREÇO (decisão 9). Nomes e conteúdo a confirmar (decisão 5 do plano); base: a cena de pacotes do vídeo de demonstração aprovado (capítulo 0:44 'Os módulos: Básico, Completo e Premium') e o TipoModuloSistema do sistema. As integrações não são pacote: aparecem como 'turbinas' que se somam (integracoes.json).",
+  "confirmar": true,
+  "pacotes": [
+    {
+      "id": "emissor",
+      "nome": "Emissor",
+      "paraQuem": "Quem só precisa emitir nota",
+      "resumo": "NF-e, NFC-e e NFS-e sem complicação",
+      "itens": ["Nota fiscal eletrônica (NF-e)", "Nota de consumidor (NFC-e)", "Nota de serviço (NFS-e)", "Parte fiscal configurada pela equipe"],
+      "baseDe": null,
+      "video": { "id": "OnidRiId4PE", "inicio": 0 },
+      "confirmar": true
+    },
+    {
+      "id": "basico",
+      "nome": "Básico",
+      "paraQuem": "Quem está começando a organizar",
+      "resumo": "Vendas e PDV, estoque e produtos, caixa, orçamento e ordem de serviço",
+      "itens": ["Vendas e PDV", "Estoque e produtos", "Caixa", "Orçamento e ordem de serviço"],
+      "baseDe": null,
+      "video": { "id": "mG36BchA98g", "inicio": 44 },
+      "confirmar": true
+    },
+    {
+      "id": "completo",
+      "nome": "Completo",
+      "paraQuem": "Quem quer o negócio inteiro na mão",
+      "resumo": "Tudo do Básico + financeiro, boletos e Painel do Gestor",
+      "itens": ["Tudo do Básico", "Financeiro: contas a pagar e a receber", "Boletos", "Painel do Gestor"],
+      "baseDe": "basico",
+      "video": { "id": "mG36BchA98g", "inicio": 392 },
+      "confirmar": true
+    },
+    {
+      "id": "premium",
+      "nome": "Premium",
+      "paraQuem": "Quem quer vender e cobrar no automático",
+      "resumo": "Tudo do Completo + Automação de WhatsApp",
+      "itens": ["Tudo do Completo", "Automação de WhatsApp: cobrança, lembrete e campanha"],
+      "baseDe": "completo",
+      "video": { "id": "mG36BchA98g", "inicio": 428 },
+      "confirmar": true,
+      "observacao": "a descrição do vídeo da Automação diz 'planos Completo e Gourmet'; o roteiro diz 'pacotes Completo e Premium'. Confirmar."
+    },
+    {
+      "id": "gourmet",
+      "nome": "Gourmet",
+      "paraQuem": "Restaurante, bar, lanchonete, pizzaria, hamburgueria e cafeteria",
+      "resumo": "Mesas, comanda eletrônica, cozinha e bar, delivery e iFood",
+      "itens": ["Mesas e comandas", "Comanda eletrônica no celular do garçom", "Pedido saindo na cozinha e no bar", "Delivery e iFood"],
+      "baseDe": null,
+      "segmento": "gourmet",
+      "video": { "id": "hwVgXrbGw0g", "inicio": 0 },
+      "confirmar": true
+    }
+  ],
+  "frasesDeValor": [
+    "Tem pacote para quem está começando e para quem já tem várias lojas — você paga pelo que usa.",
+    "Comece com o que precisa hoje e ative o resto quando crescer, sem trocar de sistema."
+  ]
+}

@@ -1,0 +1,35 @@
+/*
+ * FONTES DA MARCA, servidas pelo próprio site (public/fontes/), reduzidas ao
+ * latim + sinais usados (Montserrat 745 → 55 KB; JetBrains Mono 37 KB), com
+ * font-display: swap. A Montserrat tem preload no layout (src/app/layout.tsx).
+ *
+ * O nome do arquivo leva a versão (-v1): ao trocar a fonte, suba para -v2 e
+ * atualize aqui e no preload — o nginx guarda /fontes/ em cache longo.
+ *
+ * "Montserrat Fallback" é uma Arial com as medidas da Montserrat (métricas
+ * calculadas pelo next/font): enquanto a fonte chega, o texto já ocupa o
+ * mesmo espaço e a página não pula (CLS).
+ * Licença: OFL (public/fontes/OFL-*.txt).
+ */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fontes/montserrat-latin-v1.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  ascent-override: 87.85%;
+  descent-override: 22.78%;
+  line-gap-override: 0%;
+  size-adjust: 110.19%;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fontes/jetbrains-mono-latin-v1.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

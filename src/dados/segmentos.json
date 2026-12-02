@@ -1,0 +1,83 @@
+{
+  "_leia": "As 5 portas por negócio da fase 1 (Soluções) + mercados e autoatendimento (fase 2). Mensagem no formato dor → German Tech resolve → você ganha (relatório de conteúdo, seção 3.2). Textos provisórios: a frente de conteúdo revisa.",
+  "segmentos": [
+    {
+      "id": "loja-e-varejo",
+      "nome": "Loja e varejo",
+      "rota": "/solucoes/loja-e-varejo",
+      "variedade": "roupas e calçados, materiais de construção, autopeças, conveniência, pet shop, papelaria",
+      "dor": "Fila no caixa e estoque que não bate?",
+      "mensagem": "Fila andando no horário de pico, nota saindo na hora e o estoque baixando sozinho a cada venda, no balcão ou na internet.",
+      "ganho": "Agilidade no caixa",
+      "pacoteSugerido": "completo",
+      "videos": ["lKTUNE41Wbo", "mG36BchA98g"],
+      "fase": 1,
+      "publicar": true
+    },
+    {
+      "id": "restaurantes-e-bares",
+      "nome": "Restaurantes e bares",
+      "rota": "/solucoes/restaurantes-e-bares",
+      "variedade": "restaurante, bar, lanchonete, pizzaria, hamburgueria, cafeteria",
+      "dor": "Casa cheia e pedido perdido?",
+      "mensagem": "Da mesa ao delivery: comanda eletrônica, pedido saindo na cozinha e no bar, divisão de conta e fechamento de caixa.",
+      "ganho": "Casa cheia sem confusão",
+      "pacoteSugerido": "gourmet",
+      "videos": ["hwVgXrbGw0g", "nkt1XXq5AYM", "H7x7uiM1Fq4"],
+      "fase": 1,
+      "publicar": true
+    },
+    {
+      "id": "delivery",
+      "nome": "Delivery",
+      "rota": "/solucoes/delivery",
+      "variedade": "delivery próprio, iFood, cardápio on-line e motoboys",
+      "dor": "Pedido do iFood digitado de novo?",
+      "mensagem": "O pedido do iFood entra sozinho, imprime, avisa o cliente e já sai com o endereço para o motoboy.",
+      "ganho": "Ninguém digita nada",
+      "pacoteSugerido": "gourmet",
+      "videos": ["H7x7uiM1Fq4", "hwVgXrbGw0g"],
+      "fase": 1,
+      "publicar": true
+    },
+    {
+      "id": "venda-online",
+      "nome": "Vende na internet",
+      "rota": "/solucoes/venda-online",
+      "variedade": "Mercado Livre, Shopee, TikTok Shop e a sua própria loja on-line",
+      "dor": "Quatro painéis abertos e estoque que não bate?",
+      "mensagem": "Marketplaces e catálogo on-line num painel só, com estoque único e nota em lote.",
+      "ganho": "Vender como as grandes lojas",
+      "pacoteSugerido": "premium",
+      "videos": ["Id2-F8ENkx0", "GXko7xXw_ls"],
+      "fase": 1,
+      "publicar": true
+    },
+    {
+      "id": "servicos-e-contratos",
+      "nome": "Serviços e contratos",
+      "rota": "/solucoes/servicos-e-contratos",
+      "variedade": "assistência técnica, oficina, locação de equipamentos, manutenção e serviços recorrentes",
+      "dor": "Contrato no papel e cobrança esquecida?",
+      "mensagem": "Ordem de serviço, nota de serviço e contrato com assinatura pelo celular e cobrança todo mês no automático.",
+      "ganho": "Cobrança que não se esquece",
+      "pacoteSugerido": "completo",
+      "videos": ["oY9yrr85Mu0"],
+      "fase": 1,
+      "publicar": true
+    },
+    {
+      "id": "mercados",
+      "nome": "Mercados e autoatendimento",
+      "rota": "/solucoes/mercados",
+      "variedade": "mercado, mercearia, conveniência, padaria e mercado autônomo",
+      "dor": "Fila no pico e balança à parte?",
+      "mensagem": "PDV que aguenta o pico, balança integrada e totem de autoatendimento ao lado do caixa.",
+      "ganho": "Menos fila",
+      "pacoteSugerido": "completo",
+      "videos": ["lKTUNE41Wbo"],
+      "fase": 2,
+      "publicar": false
+    }
+  ]
+}

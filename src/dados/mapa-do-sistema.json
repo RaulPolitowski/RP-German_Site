@@ -1,0 +1,76 @@
+{
+  "_leia": "Módulos do Mapa do sistema (a corrente venda → estoque → caixa → nota → financeiro → Automação de WhatsApp → painel). Cada um abre o seu capítulo da Demonstração completa (mG36BchA98g). Textos e ganhos vêm do protótipo 02, aprovado como direção; a frente de conteúdo revisa. O módulo do WhatsApp se chama SEMPRE 'Automação de WhatsApp'. 'previa' fica null até a frente de mídia gerar /midia/mapa/<id>.mp4 e .webp.",
+  "video": "mG36BchA98g",
+  "modulos": [
+    {
+      "id": "venda",
+      "nome": "Venda",
+      "icone": "venda",
+      "inicio": 95,
+      "titulo": "Vende rápido, no caixa que você escolher",
+      "texto": "Ponto de Venda ou PDV Web, com a NFC-e saindo na hora e o pagamento do jeito do cliente.",
+      "ganho": "Fila que anda",
+      "previa": null
+    },
+    {
+      "id": "estoque",
+      "nome": "Estoque",
+      "icone": "estoque",
+      "inicio": 283,
+      "titulo": "Estoque que bate com a prateleira",
+      "texto": "Baixa a cada venda, lista do que está acabando e pedido ao fornecedor: de quem comprou, quando e por quanto.",
+      "ganho": "Compra na hora certa",
+      "previa": null
+    },
+    {
+      "id": "caixa",
+      "nome": "Caixa",
+      "icone": "caixa",
+      "inicio": 71,
+      "titulo": "Abre e fecha o caixa conferido",
+      "texto": "Cada entrada e saída registrada: troco, sangria e fechamento por forma de pagamento.",
+      "ganho": "Caixa que fecha certo",
+      "previa": null
+    },
+    {
+      "id": "nota",
+      "nome": "Nota fiscal",
+      "icone": "nota",
+      "inicio": 130,
+      "titulo": "A nota sai e chega sozinha",
+      "texto": "NF-e, NFC-e e NFS-e no mesmo sistema, e a nota vai por e-mail e WhatsApp para o cliente.",
+      "ganho": "Sem dor de cabeça com o fiscal",
+      "previa": null
+    },
+    {
+      "id": "financeiro",
+      "nome": "Financeiro",
+      "icone": "financeiro",
+      "inicio": 392,
+      "titulo": "O financeiro em dia",
+      "texto": "Contas a pagar e a receber, crediário e boleto bancário, no pacote Completo.",
+      "ganho": "Saber quanto sobra",
+      "previa": null
+    },
+    {
+      "id": "automacao",
+      "nome": "Automação de WhatsApp",
+      "icone": "whatsapp",
+      "inicio": 428,
+      "titulo": "Cobrança e campanha saem sozinhas",
+      "texto": "Cobrança, lembrete e campanha pelo número da sua loja, com o nome de cada cliente, no pacote Premium.",
+      "ganho": "Dinheiro parado volta",
+      "previa": null
+    },
+    {
+      "id": "painel",
+      "nome": "Painel do Gestor",
+      "icone": "painel",
+      "inicio": 488,
+      "titulo": "O dia da loja numa tela só",
+      "texto": "O que vendeu, o que sobrou e o que precisa da sua atenção, no computador e no celular.",
+      "ganho": "O dia em segundos",
+      "previa": null
+    }
+  ]
+}

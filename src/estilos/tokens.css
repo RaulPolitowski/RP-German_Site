@@ -1,0 +1,79 @@
+/*
+ * GERADO por scripts/gerar-tokens.mjs a partir de src/estilos/tokens.json
+ * (guia "German Tech — Identidade Visual", versão 1). NÃO editar à mão.
+ * Tema escuro é o padrão; uma seção clara usa data-tema="claro".
+ */
+
+:root {
+  /* Cores fixas (iguais nos dois temas) */
+  --fundo-marinho: #2d3277;
+  --texto-sobre-claro: #14101f;
+  --marca-indigo: #4f46e5;
+  --marca-indigo-medio: #5b5bd6;
+  --marca-violeta: #7c3aed;
+  --marca-violeta-claro: #a855f7;
+  --lavanda-forte: #8b85ff;
+  --lavanda-media: #a5a0ff;
+  --lavanda-suave: #c9c4ff;
+  --lavanda-clara: #e9e5ff;
+  --marca-tinta: #f5f0ff;
+  --ganho: #2fe07f;
+  --ganho-claro: #6dffb0;
+  --ganho-escuro-inicio: #14915a;
+  --ganho-escuro-fim: #0c6b41;
+  --sobre-ganho: #04210f;
+  --dor: #ea1d2c;
+  --dor-escuro: #b3121f;
+  --amarelo-estrela: #ffc400;
+  --logo-vermelho: #f0040e;
+  --logo-amarelo: #fcd00f;
+  --logo-cinza: #848688;
+  --logo-linha: #ed3237;
+  --logo-lavanda-no-escuro: #ece6ff;
+  --gourmet-laranja: #ff6b35;
+  --gourmet-inicio: #ff8c00;
+  --gourmet-fim: #e55039;
+  --vidro-fundo: rgba(23, 18, 50, 0.93);
+  --vidro-borda: rgba(139, 133, 255, 0.45);
+
+  /* Espaçamentos */
+  --margem-video: 80px;
+  --respiro-cartao-vertical: 28px;
+  --respiro-cartao-horizontal: 36px;
+  --respiro-chip-vertical: 16px;
+  --respiro-chip-horizontal: 38px;
+  --intervalo-chip: 18px;
+  /* Raios */
+  --raio-cartao: 24px;
+  --raio-pilula: 999px;
+  /* Sombras */
+  --sombra-cartao: 0 0 0 1px rgba(79, 70, 229, 0.18), 0 18px 44px rgba(4, 2, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sombra-chip: 0 16px 36px rgba(20, 10, 70, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --sombra-cartao-claro: 0 18px 44px rgba(4, 2, 18, 0.45);
+  --brilho-ganho: 0 0 0 2px rgba(47, 224, 127, 0.55), 0 0 36px rgba(47, 224, 127, 0.35);
+
+  /* Famílias (arquivos em public/fontes, @font-face em src/estilos/fontes.css) */
+  --font-sans: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root,
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo-base: #0b091a;
+  --fundo-papel: #14101f;
+  --fundo-cartao: #171232;
+  --texto: #ffffff;
+  --texto-tinta: #f5f0ff;
+  --texto-rotulo: #a5a0ff;
+}
+
+[data-tema="claro"] {
+  color-scheme: light;
+  --fundo-base: #f5f0ff;
+  --fundo-papel: #e9e5ff;
+  --fundo-cartao: #ffffff;
+  --texto: #14101f;
+  --texto-tinta: #14101f;
+  --texto-rotulo: #5b5bd6;
+}

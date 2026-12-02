@@ -33,3 +33,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fundação site-2027
+/test-results/
+/playwright-report/
+/.lighthouseci/
+/prints/

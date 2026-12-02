@@ -1,0 +1,117 @@
+/*
+ * LINGUAGEM DE MOVIMENTO (tokens do kit dos protótipos, prototipos/kit/marca-site.css,
+ * e regras do relatório de motion, seção 2). O espelho em JS/GSAP está em
+ * src/movimento/tokens.ts — mudar os dois juntos.
+ *
+ * Princípio: o movimento conta dor → solução → ganho. Se não ajuda a entender, sai.
+ * Anima-se só transform e opacity. Nunca animam: preço, texto legal, formulário
+ * enquanto a pessoa digita, mensagem de erro, logo de parceiro, o botão de
+ * demonstração em loop, e o conteúdo principal (LCP) depois de 300 ms.
+ */
+:root {
+  --gt-mov-micro: 180ms; /* hover, foco, toggle (160–200 ms) */
+  --gt-mov-ui: 280ms; /* painel, aba, filtro, modal (240–320 ms) */
+  --gt-mov-entrada: 650ms; /* entrada por rolagem (600–700 ms) */
+  --gt-mov-cena: 1100ms; /* abertura de hero / troca de ato (900–1400 ms) */
+  --gt-mov-escalonar: 75ms; /* atraso entre itens de uma entrada (60–90 ms, no máx. 6 itens) */
+  --gt-ease-saida: cubic-bezier(0.22, 0.8, 0.2, 1); /* padrão (micro e UI) */
+  --gt-ease-expo: cubic-bezier(0.16, 1, 0.3, 1); /* entradas: chega rápido, assenta devagar */
+  --gt-ease-entra: cubic-bezier(0.4, 0, 1, 1); /* saídas (70% da duração da entrada) */
+  --gt-ease-mola: cubic-bezier(0.34, 1.56, 0.64, 1); /* chip que acende, selo de ganho */
+  --gt-dist-entrada: 24px;
+}
+
+/*
+ * ENTRADA POR ROLAGEM: marque o elemento com data-revelar (e, opcional,
+ * data-revelar-atraso="1".."6" para escalonar itens irmãos).
+ * - Sem JS, ou antes de o motor de movimento ligar, tudo aparece normal.
+ * - O motor (src/movimento/MotorDeMovimento.tsx) liga html[data-mov="on"],
+ *   marca como revelado o que já está na tela e revela o resto UMA vez (once),
+ *   quando ~25% do bloco entra na tela.
+ * - NÃO usar no título/capa da abertura (é o LCP).
+ */
+html[data-mov="on"] [data-revelar]:not([data-revelado]) {
+  opacity: 0;
+  transform: translate3d(0, var(--gt-dist-entrada), 0);
+}
+html[data-mov="on"] [data-revelar] {
+  transition:
+    opacity var(--gt-mov-entrada) var(--gt-ease-expo),
+    transform var(--gt-mov-entrada) var(--gt-ease-expo);
+  transition-delay: calc(var(--revelar-atraso, 0) * var(--gt-mov-escalonar));
+}
+[data-revelar-atraso="1"] { --revelar-atraso: 1; }
+[data-revelar-atraso="2"] { --revelar-atraso: 2; }
+[data-revelar-atraso="3"] { --revelar-atraso: 3; }
+[data-revelar-atraso="4"] { --revelar-atraso: 4; }
+[data-revelar-atraso="5"] { --revelar-atraso: 5; }
+[data-revelar-atraso="6"] { --revelar-atraso: 6; }
+/* quem já estava na tela quando o motor ligou não anima */
+html[data-mov="on"] [data-revelado="ja"] {
+  transition: none;
+}
+
+/*
+ * Ambiente (pulso, halo, grade): pausa com a aba oculta (html[data-pausado], o
+ * motor põe), fora da tela ou no botão de pausa (no contêiner .gt-anim-ambiente).
+ */
+html[data-pausado] .gt-anim-ambiente *,
+html[data-pausado] .gt-anim-ambiente *::before,
+html[data-pausado] .gt-anim-ambiente *::after,
+.gt-anim-ambiente[data-fora-da-tela] *,
+.gt-anim-ambiente[data-fora-da-tela] *::before,
+.gt-anim-ambiente[data-fora-da-tela] *::after,
+.gt-anim-ambiente[data-pausado] *,
+.gt-anim-ambiente[data-pausado] *::before,
+.gt-anim-ambiente[data-pausado] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Lenis (rolagem suave, só desktop com mouse e sem "menos movimento") */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Transição entre páginas (View Transitions entre documentos): crossfade de 280 ms */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--gt-ease-saida);
+}
+
+/* ===== MOVIMENTO REDUZIDO: estado final, sem loop, sem pin, sem paralaxe ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html[data-mov] [data-revelar] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

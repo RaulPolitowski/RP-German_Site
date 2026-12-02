@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect } from "react";
+import { carregarGsap, gsapCarregado, quandoOcioso } from "./carregar";
+
+/**
+ * Motor global de movimento (fica no layout, uma vez por página). Não desenha nada.
+ *
+ * 1. Entrada por rolagem: liga html[data-mov="on"] e revela UMA vez cada
+ *    [data-revelar] quando ~25% dele entra na tela. O que já estava na tela ao
+ *    ligar fica visível sem animar (nada pisca). Com "menos movimento", não liga.
+ * 2. html[data-pausado] com a aba oculta (pausa os loops de ambiente).
+ * 3. html[data-rolou] depois de 8 px de rolagem (cabeçalho transparente → sólido).
+ * 4. Rolagem suave (Lenis) só com mouse/trackpad e sem "menos movimento",
+ *    carregada no ocioso; se o GSAP estiver na página, os dois andam juntos.
+ */
+export function MotorDeMovimento({ rolagemSuave = true }: { rolagemSuave?: boolean }) {
+  useEffect(() => {
+    const html = document.documentElement;
+    const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const limpezas: Array<() => void> = [];
+
+    /* 2. aba oculta */
+    const visibilidade = () => {
+      if (document.hidden) html.setAttribute("data-pausado", "");
+      else html.removeAttribute("data-pausado");
+    };
+    document.addEventListener("visibilitychange", visibilidade);
+    limpezas.push(() => document.removeEventListener("visibilitychange", visibilidade));
+
+    /* 3. rolou */
+    let rolou = false;
+    const aoRolar = () => {
+      const agora = window.scrollY > 8;
+      if (agora !== rolou) {
+        rolou = agora;
+        if (agora) html.setAttribute("data-rolou", "");
+        else html.removeAttribute("data-rolou");
+      }
+    };
+    aoRolar();
+    window.addEventListener("scroll", aoRolar, { passive: true });
+    limpezas.push(() => window.removeEventListener("scroll", aoRolar));
+
+    /* 1. entrada por rolagem */
+    if (!reduzido && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entradas) => {
+          for (const e of entradas) {
+            if (e.isIntersecting) {
+              e.target.setAttribute("data-revelado", "");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.25, rootMargin: "0px 0px -5% 0px" },
+      );
+      const altura = window.innerHeight;
+      const preparar = (raiz: ParentNode) => {
+        raiz.querySelectorAll<HTMLElement>("[data-revelar]:not([data-revelado])").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < altura && r.bottom > 0) el.setAttribute("data-revelado", "ja");
+          else io.observe(el);
+        });
+      };
+      preparar(document);
+      html.setAttribute("data-mov", "on");
+      // conteúdo que nasce depois (filtros, abas) também entra
+      const mo = new MutationObserver((mudancas) => {
+        for (const m of mudancas) m.addedNodes.forEach((n) => n instanceof HTMLElement && preparar(n.parentNode ?? n));
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      limpezas.push(() => {
+        io.disconnect();
+        mo.disconnect();
+      });
+    }
+
+    /* 4. rolagem suave */
+    const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let cancelado = false;
+    if (rolagemSuave && fino && !reduzido) {
+      quandoOcioso().then(async () => {
+        if (cancelado) return;
+        const { default: Lenis } = await import("lenis");
+        if (cancelado) return;
+        const lenis = new Lenis({ anchors: true, autoRaf: !gsapCarregado(), lerp: 0.12 });
+        if (gsapCarregado()) {
+          const { gsap, ScrollTrigger } = await carregarGsap();
+          lenis.on("scroll", ScrollTrigger.update);
+          const tique = (t: number) => lenis.raf(t * 1000);
+          gsap.ticker.add(tique);
+          gsap.ticker.lagSmoothing(0);
+          limpezas.push(() => gsap.ticker.remove(tique));
+        }
+        limpezas.push(() => lenis.destroy());
+      });
+    }
+
+    return () => {
+      cancelado = true;
+      limpezas.forEach((f) => f());
+      html.removeAttribute("data-mov");
+    };
+  }, [rolagemSuave]);
+
+  return null;
+}

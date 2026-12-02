@@ -1,21 +1,49 @@
-import type { Metadata } from "next";
-import { Quicksand, Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
+import { RastreioDeOrigem } from "@/components/layout/RastreioDeOrigem";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizacao } from "@/lib/jsonld";
+import { DESCRICAO_PADRAO, IMAGEM_OG_PADRAO, NOME_SITE, URL_SITE } from "@/lib/site";
+import { MotorDeMovimento } from "@/movimento/MotorDeMovimento";
 
-const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+/*
+ * Fontes: arquivos próprios em public/fontes (ver src/estilos/fontes.css).
+ * Só a Montserrat tem preload (é a do texto principal); a mono carrega quando
+ * um rótulo aparece. Trocou o arquivo da fonte? Troque o nome aqui também.
+ */
+const FONTE_PRINCIPAL = "/fontes/montserrat-latin-v1.woff2";
 
 export const metadata: Metadata = {
-  title: "GermanTech Sistemas - Gestão Completa para seu Negócio",
-  description:
-    "Há mais de 17 anos simplificando a gestão de mais de 5.000 empresas. Sistema ERP completo com emissão de notas fiscais, controle de estoque, financeiro e suporte até 22h.",
-  icons: { icon: "/images/favicon.png" },
+  metadataBase: new URL(URL_SITE),
+  title: { default: `${NOME_SITE} | Sistema de gestão para o seu negócio`, template: `%s | ${NOME_SITE}` },
+  description: DESCRICAO_PADRAO,
+  applicationName: NOME_SITE,
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: NOME_SITE,
+    images: [IMAGEM_OG_PADRAO],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: "#0b091a",
+  colorScheme: "dark",
+};
+
+export default function RaizDoSite({ children }: { children: React.ReactNode }) {
+  preload(FONTE_PRINCIPAL, { as: "font", type: "font/woff2", crossOrigin: "anonymous", fetchPriority: "high" });
   return (
-    <html lang="pt-BR" className={`${quicksand.variable} ${nunito.variable}`}>
-      <body className="bg-white text-gray-900 antialiased">{children}</body>
+    <html lang="pt-BR" data-tema="escuro" suppressHydrationWarning>
+      <body>
+        {children}
+        <JsonLd dados={organizacao()} />
+        <MotorDeMovimento />
+        <RastreioDeOrigem />
+      </body>
     </html>
   );
 }

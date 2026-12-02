@@ -1,0 +1,1400 @@
+{
+  "_leia": "Fonte ÚNICA dos vídeos do site: alimenta /videos, /videos/<slug>, as páginas de produto e o JSON-LD (VideoObject com Clip). Vídeo novo = uma entrada aqui. Gerado em 02/12/2026 de C:/temp/marca-germantech/youtube/catalogo.json (13 públicos da fase nova + Novo PDV não listado, com publicar: false). capa (AVIF e WebP, 640 e 1280 px), previa (mp4 mudo de 4 s + pôster) e reel vêm da frente de mídia (C:/temp/site-2027/midia/videos), copiados para public/midia/videos/<slug>/; as transcrições (transcricao.md) ficam lá para a onda 2. paginas = rotas da fase 1 onde o vídeo aparece; paginasFuturas = fase 2.",
+  "categorias": [
+    {
+      "id": "demonstracao",
+      "nome": "Demonstração"
+    },
+    {
+      "id": "varejo-e-loja",
+      "nome": "Loja e varejo"
+    },
+    {
+      "id": "restaurante-e-bar",
+      "nome": "Restaurante e bar"
+    },
+    {
+      "id": "venda-online",
+      "nome": "Venda on-line"
+    },
+    {
+      "id": "nota-fiscal",
+      "nome": "Nota fiscal"
+    },
+    {
+      "id": "gestao",
+      "nome": "Gestão"
+    },
+    {
+      "id": "automacao",
+      "nome": "Automação de WhatsApp"
+    },
+    {
+      "id": "para-clientes",
+      "nome": "Para quem já é cliente"
+    }
+  ],
+  "videos": [
+    {
+      "id": "mG36BchA98g",
+      "slug": "demonstracao-completa",
+      "titulo": "Demonstração completa",
+      "tituloYoutube": "Tudo num sistema só: demonstração completa do sistema German Tech",
+      "resumo": "O sistema da German Tech funcionando na prática: da venda no caixa à nota fiscal, das vendas pela internet ao Painel do Gestor no celular. Tudo num sistema só.",
+      "duracao": "9:55",
+      "duracaoSegundos": 595,
+      "publicado": "2026-11-13",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "demonstracao",
+        "gestao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Para quem é este vídeo"
+        },
+        {
+          "inicio": 18,
+          "rotulo": "0:18",
+          "titulo": "Nossa equipe e o suporte"
+        },
+        {
+          "inicio": 44,
+          "rotulo": "0:44",
+          "titulo": "Os módulos: Básico, Completo e Premium"
+        },
+        {
+          "inicio": 71,
+          "rotulo": "1:11",
+          "titulo": "Caixa: abertura e fechamento"
+        },
+        {
+          "inicio": 95,
+          "rotulo": "1:35",
+          "titulo": "Venda: dois modelos de caixa e a NFC-e"
+        },
+        {
+          "inicio": 130,
+          "rotulo": "2:10",
+          "titulo": "Nota por e-mail e WhatsApp"
+        },
+        {
+          "inicio": 141,
+          "rotulo": "2:21",
+          "titulo": "Formas de pagamento"
+        },
+        {
+          "inicio": 152,
+          "rotulo": "2:32",
+          "titulo": "TEF: a maquininha integrada"
+        },
+        {
+          "inicio": 171,
+          "rotulo": "2:51",
+          "titulo": "Catálogo online e iFood"
+        },
+        {
+          "inicio": 199,
+          "rotulo": "3:19",
+          "titulo": "Delivery e rota"
+        },
+        {
+          "inicio": 217,
+          "rotulo": "3:37",
+          "titulo": "Marketplaces"
+        },
+        {
+          "inicio": 229,
+          "rotulo": "3:49",
+          "titulo": "Cadastro de cliente e produto"
+        },
+        {
+          "inicio": 243,
+          "rotulo": "4:03",
+          "titulo": "Etiquetas e promoções"
+        },
+        {
+          "inicio": 266,
+          "rotulo": "4:26",
+          "titulo": "Nota de compra"
+        },
+        {
+          "inicio": 283,
+          "rotulo": "4:43",
+          "titulo": "Estoque"
+        },
+        {
+          "inicio": 300,
+          "rotulo": "5:00",
+          "titulo": "Orçamento e ordem de serviço"
+        },
+        {
+          "inicio": 353,
+          "rotulo": "5:53",
+          "titulo": "O sistema se adapta ao seu ramo"
+        },
+        {
+          "inicio": 392,
+          "rotulo": "6:32",
+          "titulo": "Módulo Completo: financeiro"
+        },
+        {
+          "inicio": 428,
+          "rotulo": "7:08",
+          "titulo": "Módulo Premium: automação de WhatsApp"
+        },
+        {
+          "inicio": 458,
+          "rotulo": "7:38",
+          "titulo": "Campanhas que vendem"
+        },
+        {
+          "inicio": 475,
+          "rotulo": "7:55",
+          "titulo": "Cobrança pelo WhatsApp"
+        },
+        {
+          "inicio": 488,
+          "rotulo": "8:08",
+          "titulo": "Painel do Gestor"
+        },
+        {
+          "inicio": 522,
+          "rotulo": "8:42",
+          "titulo": "GermanAI e o painel no celular"
+        },
+        {
+          "inicio": 536,
+          "rotulo": "8:56",
+          "titulo": "Relatórios e DRE"
+        },
+        {
+          "inicio": 548,
+          "rotulo": "9:08",
+          "titulo": "Backup e segurança"
+        },
+        {
+          "inicio": 574,
+          "rotulo": "9:34",
+          "titulo": "Suporte e contato"
+        }
+      ],
+      "paginas": [
+        "/",
+        "/demonstracao",
+        "/planos",
+        "/suporte-e-implantacao"
+      ],
+      "paginasFuturas": [],
+      "capa": {
+        "avif640": "/midia/videos/demonstracao-completa/capa-640.avif",
+        "avif1280": "/midia/videos/demonstracao-completa/capa-1280.avif",
+        "webp640": "/midia/videos/demonstracao-completa/capa-640.webp",
+        "webp1280": "/midia/videos/demonstracao-completa/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/demonstracao-completa/previa-4s.mp4",
+        "poster": "/midia/videos/demonstracao-completa/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/demonstracao-completa/reel-capa-360.webp",
+        "previa": "/midia/videos/demonstracao-completa/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "OnidRiId4PE",
+      "slug": "emissor-de-notas",
+      "titulo": "Emissor de notas",
+      "tituloYoutube": "Emitir nota fiscal nunca foi tão fácil | Emissor German Tech (NF-e, NFC-e e NFS-e)",
+      "resumo": "NF-e, NFC-e e NFS-e em poucos cliques, com a parte fiscal já configurada pela nossa equipe.",
+      "duracao": "1:41",
+      "duracaoSegundos": 101,
+      "publicado": "2026-11-16",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "nota-fiscal"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Emitir nota não precisa ser complicado"
+        },
+        {
+          "inicio": 19,
+          "rotulo": "0:19",
+          "titulo": "Passos 1 e 2: produto e cliente"
+        },
+        {
+          "inicio": 37,
+          "rotulo": "0:37",
+          "titulo": "Nota fiscal de consumidor no PDV"
+        },
+        {
+          "inicio": 48,
+          "rotulo": "0:48",
+          "titulo": "Nota fiscal eletrônica com IBS e CBS"
+        },
+        {
+          "inicio": 65,
+          "rotulo": "1:05",
+          "titulo": "Nota fiscal de serviço e pelo celular"
+        },
+        {
+          "inicio": 77,
+          "rotulo": "1:17",
+          "titulo": "Rejeição, contador e suporte"
+        }
+      ],
+      "paginas": [
+        "/planos"
+      ],
+      "paginasFuturas": [
+        "/funcoes/nota-fiscal",
+        "/reforma-tributaria"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/emissor-de-notas/capa-640.avif",
+        "avif1280": "/midia/videos/emissor-de-notas/capa-1280.avif",
+        "webp640": "/midia/videos/emissor-de-notas/capa-640.webp",
+        "webp1280": "/midia/videos/emissor-de-notas/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/emissor-de-notas/previa-4s.mp4",
+        "poster": "/midia/videos/emissor-de-notas/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/emissor-de-notas/reel-capa-360.webp",
+        "previa": "/midia/videos/emissor-de-notas/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "oY9yrr85Mu0",
+      "slug": "contratos",
+      "titulo": "Contratos",
+      "tituloYoutube": "Contratos no German Tech: assinatura pelo celular, devolução conferida e cobrança todo mês",
+      "resumo": "Contrato com assinatura pelo celular, devolução conferida e cobrança todo mês, direto no sistema.",
+      "duracao": "2:23",
+      "duracaoSegundos": 143,
+      "publicado": "2026-11-16",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "gestao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Vocês pediram"
+        },
+        {
+          "inicio": 10,
+          "rotulo": "0:10",
+          "titulo": "Onde o dinheiro escapa"
+        },
+        {
+          "inicio": 24,
+          "rotulo": "0:24",
+          "titulo": "Do seu jeito, para qualquer negócio"
+        },
+        {
+          "inicio": 45,
+          "rotulo": "0:45",
+          "titulo": "Na prática: locação de equipamentos"
+        },
+        {
+          "inicio": 62,
+          "rotulo": "1:02",
+          "titulo": "Assinatura pelo celular"
+        },
+        {
+          "inicio": 77,
+          "rotulo": "1:17",
+          "titulo": "Retirada e devolução"
+        },
+        {
+          "inicio": 92,
+          "rotulo": "1:32",
+          "titulo": "Contrato mensal e cobranças"
+        },
+        {
+          "inicio": 112,
+          "rotulo": "1:52",
+          "titulo": "Tudo sob controle"
+        },
+        {
+          "inicio": 123,
+          "rotulo": "2:03",
+          "titulo": "Suporte, pacotes e como ativar"
+        }
+      ],
+      "paginas": [
+        "/solucoes/servicos-e-contratos"
+      ],
+      "paginasFuturas": [
+        "/funcoes/contratos-e-os"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/contratos/capa-640.avif",
+        "avif1280": "/midia/videos/contratos/capa-1280.avif",
+        "webp640": "/midia/videos/contratos/capa-640.webp",
+        "webp1280": "/midia/videos/contratos/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/contratos/previa-4s.mp4",
+        "poster": "/midia/videos/contratos/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": null
+    },
+    {
+      "id": "Id2-F8ENkx0",
+      "slug": "marketplaces",
+      "titulo": "Marketplaces",
+      "tituloYoutube": "Venda nos marketplaces como as grandes lojas",
+      "resumo": "Mercado Livre, Shopee e TikTok Shop dentro do sistema: uma tela, um estoque só e as notas saindo do mesmo lugar.",
+      "duracao": "2:13",
+      "duracaoSegundos": 133,
+      "publicado": "2026-11-17",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "venda-online"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Você vende em quatro marketplaces?"
+        },
+        {
+          "inicio": 13,
+          "rotulo": "0:13",
+          "titulo": "Tudo dentro do German Tech"
+        },
+        {
+          "inicio": 23,
+          "rotulo": "0:23",
+          "titulo": "Conectar e vincular os anúncios"
+        },
+        {
+          "inicio": 35,
+          "rotulo": "0:35",
+          "titulo": "Pedido sem vínculo não entra pela metade"
+        },
+        {
+          "inicio": 46,
+          "rotulo": "0:46",
+          "titulo": "Pedidos que chegam prontos"
+        },
+        {
+          "inicio": 59,
+          "rotulo": "0:59",
+          "titulo": "Um exemplo: três vendas na mesma lista"
+        },
+        {
+          "inicio": 70,
+          "rotulo": "1:10",
+          "titulo": "Notas e etiquetas de uma vez"
+        },
+        {
+          "inicio": 83,
+          "rotulo": "1:23",
+          "titulo": "Venda cancelada não recebe nota"
+        },
+        {
+          "inicio": 93,
+          "rotulo": "1:33",
+          "titulo": "Um estoque só"
+        },
+        {
+          "inicio": 103,
+          "rotulo": "1:43",
+          "titulo": "Mercado Livre vai além e relatório"
+        },
+        {
+          "inicio": 120,
+          "rotulo": "2:00",
+          "titulo": "Pacote Premium e como ativar"
+        }
+      ],
+      "paginas": [
+        "/solucoes/venda-online",
+        "/integracoes"
+      ],
+      "paginasFuturas": [
+        "/integracoes/mercado-livre",
+        "/integracoes/shopee",
+        "/integracoes/tiktok-shop"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/marketplaces/capa-640.avif",
+        "avif1280": "/midia/videos/marketplaces/capa-1280.avif",
+        "webp640": "/midia/videos/marketplaces/capa-640.webp",
+        "webp1280": "/midia/videos/marketplaces/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/marketplaces/previa-4s.mp4",
+        "poster": "/midia/videos/marketplaces/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/marketplaces/reel-capa-360.webp",
+        "previa": "/midia/videos/marketplaces/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "H7x7uiM1Fq4",
+      "slug": "ifood-no-automatico",
+      "titulo": "iFood no automático",
+      "tituloYoutube": "Seu delivery do iFood no automático, como as grandes redes",
+      "resumo": "O pedido do iFood anda sozinho, do apito até a porta do cliente, no mesmo caixa, estoque e financeiro.",
+      "duracao": "2:28",
+      "duracaoSegundos": 148,
+      "publicado": "2026-11-17",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "restaurante-e-bar",
+        "venda-online"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "O delivery do iFood ainda no papel?"
+        },
+        {
+          "inicio": 23,
+          "rotulo": "0:23",
+          "titulo": "Sem integração"
+        },
+        {
+          "inicio": 37,
+          "rotulo": "0:37",
+          "titulo": "O pedido chega e vira delivery"
+        },
+        {
+          "inicio": 53,
+          "rotulo": "0:53",
+          "titulo": "Um exemplo de sexta à noite e a cozinha"
+        },
+        {
+          "inicio": 65,
+          "rotulo": "1:05",
+          "titulo": "Motoboy, rota e entrega"
+        },
+        {
+          "inicio": 90,
+          "rotulo": "1:30",
+          "titulo": "Nota, estoque e cancelamento"
+        },
+        {
+          "inicio": 101,
+          "rotulo": "1:41",
+          "titulo": "Cardápio e quanto você vai receber"
+        },
+        {
+          "inicio": 123,
+          "rotulo": "2:03",
+          "titulo": "Planos e como ativar"
+        }
+      ],
+      "paginas": [
+        "/solucoes/delivery",
+        "/integracoes"
+      ],
+      "paginasFuturas": [
+        "/integracoes/ifood"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/ifood-no-automatico/capa-640.avif",
+        "avif1280": "/midia/videos/ifood-no-automatico/capa-1280.avif",
+        "webp640": "/midia/videos/ifood-no-automatico/capa-640.webp",
+        "webp1280": "/midia/videos/ifood-no-automatico/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/ifood-no-automatico/previa-4s.mp4",
+        "poster": "/midia/videos/ifood-no-automatico/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/ifood-no-automatico/reel-capa-360.webp",
+        "previa": "/midia/videos/ifood-no-automatico/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "zQG1wOX-zOc",
+      "slug": "german-tech-mobile",
+      "titulo": "German Tech Mobile",
+      "tituloYoutube": "Sua empresa inteira no celular, de onde você estiver | German Tech Mobile",
+      "resumo": "A sua empresa inteira no celular: venda e nota, pedido, orçamento, ordem de serviço e estoque de onde você estiver.",
+      "duracao": "2:53",
+      "duracaoSegundos": 173,
+      "publicado": "2026-11-17",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "gestao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "O dono que também está no operacional"
+        },
+        {
+          "inicio": 13,
+          "rotulo": "0:13",
+          "titulo": "O sistema ficou no computador"
+        },
+        {
+          "inicio": 24,
+          "rotulo": "0:24",
+          "titulo": "Tudo na primeira tela do app"
+        },
+        {
+          "inicio": 36,
+          "rotulo": "0:36",
+          "titulo": "Painel do Gestor"
+        },
+        {
+          "inicio": 54,
+          "rotulo": "0:54",
+          "titulo": "De onde você estiver"
+        },
+        {
+          "inicio": 65,
+          "rotulo": "1:05",
+          "titulo": "Você decide o acesso de cada funcionário"
+        },
+        {
+          "inicio": 79,
+          "rotulo": "1:19",
+          "titulo": "Venda na frente do cliente"
+        },
+        {
+          "inicio": 91,
+          "rotulo": "1:31",
+          "titulo": "Nota fiscal, comprovante em PDF e travas"
+        },
+        {
+          "inicio": 112,
+          "rotulo": "1:52",
+          "titulo": "Ordem de serviço, pedido e orçamento"
+        },
+        {
+          "inicio": 123,
+          "rotulo": "2:03",
+          "titulo": "Comprovante de entrega"
+        },
+        {
+          "inicio": 134,
+          "rotulo": "2:14",
+          "titulo": "Estoque e equipe na rua"
+        },
+        {
+          "inicio": 149,
+          "rotulo": "2:29",
+          "titulo": "O que você ganha e como ativar"
+        }
+      ],
+      "paginas": [
+        "/"
+      ],
+      "paginasFuturas": [
+        "/funcoes/app-german-tech-mobile"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/german-tech-mobile/capa-640.avif",
+        "avif1280": "/midia/videos/german-tech-mobile/capa-1280.avif",
+        "webp640": "/midia/videos/german-tech-mobile/capa-640.webp",
+        "webp1280": "/midia/videos/german-tech-mobile/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/german-tech-mobile/previa-4s.mp4",
+        "poster": "/midia/videos/german-tech-mobile/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/german-tech-mobile/reel-capa-360.webp",
+        "previa": "/midia/videos/german-tech-mobile/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "GXko7xXw_ls",
+      "slug": "catalogo-online-com-ia",
+      "titulo": "Catálogo on-line com IA",
+      "tituloYoutube": "Sua própria loja, integrada ao sistema e com IA | German Tech",
+      "resumo": "A sua loja ganha um link próprio, com a cara dela, ligado ao estoque do sistema e com atendimento por IA.",
+      "duracao": "6:47",
+      "duracaoSegundos": 407,
+      "publicado": "2026-11-18",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "venda-online"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "O seu concorrente vende até de madrugada"
+        },
+        {
+          "inicio": 14,
+          "rotulo": "0:14",
+          "titulo": "Onde o seu cliente procura primeiro?"
+        },
+        {
+          "inicio": 25,
+          "rotulo": "0:25",
+          "titulo": "Eu mesmo já deixei de comprar"
+        },
+        {
+          "inicio": 37,
+          "rotulo": "0:37",
+          "titulo": "Vendas pela internet +24% e o Raul"
+        },
+        {
+          "inicio": 65,
+          "rotulo": "1:05",
+          "titulo": "A loja on-line com a cara da sua loja, tudo pelo celular"
+        },
+        {
+          "inicio": 97,
+          "rotulo": "1:37",
+          "titulo": "WhatsApp sem catálogo: a cena que todo dono conhece"
+        },
+        {
+          "inicio": 121,
+          "rotulo": "2:01",
+          "titulo": "Faça a conta"
+        },
+        {
+          "inicio": 133,
+          "rotulo": "2:13",
+          "titulo": "Sem programar e sem cadastro novo"
+        },
+        {
+          "inicio": 152,
+          "rotulo": "2:32",
+          "titulo": "Exibir no catálogo, preço e promoção em tempo real"
+        },
+        {
+          "inicio": 175,
+          "rotulo": "2:55",
+          "titulo": "Imagina: domingo à noite, loja fechada"
+        },
+        {
+          "inicio": 185,
+          "rotulo": "3:05",
+          "titulo": "O cliente faz o pedido"
+        },
+        {
+          "inicio": 198,
+          "rotulo": "3:18",
+          "titulo": "O pedido chega no German Tech: 1 clique para aceitar"
+        },
+        {
+          "inicio": 226,
+          "rotulo": "3:46",
+          "titulo": "Sob encomenda e carrinho pelo WhatsApp"
+        },
+        {
+          "inicio": 251,
+          "rotulo": "4:11",
+          "titulo": "Junta tudo: o que você ganha"
+        },
+        {
+          "inicio": 285,
+          "rotulo": "4:45",
+          "titulo": "O dono sozinho e a venda perdida"
+        },
+        {
+          "inicio": 312,
+          "rotulo": "5:12",
+          "titulo": "Quanto custa contratar alguém"
+        },
+        {
+          "inicio": 324,
+          "rotulo": "5:24",
+          "titulo": "RP Agent: o atendente de IA consulta o seu German Tech"
+        },
+        {
+          "inicio": 366,
+          "rotulo": "6:06",
+          "titulo": "Sistemas, valores e demonstração"
+        }
+      ],
+      "paginas": [
+        "/solucoes/venda-online"
+      ],
+      "paginasFuturas": [
+        "/funcoes/catalogo-online",
+        "/funcoes/atendente-de-ia"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/catalogo-online-com-ia/capa-640.avif",
+        "avif1280": "/midia/videos/catalogo-online-com-ia/capa-1280.avif",
+        "webp640": "/midia/videos/catalogo-online-com-ia/capa-640.webp",
+        "webp1280": "/midia/videos/catalogo-online-com-ia/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/catalogo-online-com-ia/previa-4s.mp4",
+        "poster": "/midia/videos/catalogo-online-com-ia/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/catalogo-online-com-ia/reel-capa-360.webp",
+        "previa": "/midia/videos/catalogo-online-com-ia/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "lKTUNE41Wbo",
+      "slug": "pdv-totem",
+      "titulo": "PDV Totem",
+      "tituloYoutube": "Autoatendimento: a loja vende sem ninguém no caixa | PDV Totem German Tech",
+      "resumo": "Autoatendimento: o cliente passa os produtos, paga no Pix ou no cartão e leva a nota, sem ninguém no caixa.",
+      "duracao": "1:31",
+      "duracaoSegundos": 91,
+      "publicado": "2026-11-18",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "varejo-e-loja"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "A loja que para quando o caixa para"
+        },
+        {
+          "inicio": 12,
+          "rotulo": "0:12",
+          "titulo": "O autoatendimento, do bipe à nota"
+        },
+        {
+          "inicio": 46,
+          "rotulo": "0:46",
+          "titulo": "Você no controle do totem"
+        },
+        {
+          "inicio": 57,
+          "rotulo": "0:57",
+          "titulo": "Fila no pico e equipe livre"
+        },
+        {
+          "inicio": 70,
+          "rotulo": "1:10",
+          "titulo": "Quem ganha e como ativar"
+        }
+      ],
+      "paginas": [
+        "/solucoes/loja-e-varejo"
+      ],
+      "paginasFuturas": [
+        "/solucoes/mercados",
+        "/funcoes/totem"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/pdv-totem/capa-640.avif",
+        "avif1280": "/midia/videos/pdv-totem/capa-1280.avif",
+        "webp640": "/midia/videos/pdv-totem/capa-640.webp",
+        "webp1280": "/midia/videos/pdv-totem/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/pdv-totem/previa-4s.mp4",
+        "poster": "/midia/videos/pdv-totem/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/pdv-totem/reel-capa-360.webp",
+        "previa": "/midia/videos/pdv-totem/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "hwVgXrbGw0g",
+      "slug": "gourmet-restaurante-e-bar",
+      "titulo": "Gourmet: restaurante e bar",
+      "tituloYoutube": "Sistema para restaurante e bar: fácil, prático e completo | German Tech Gourmet",
+      "resumo": "O German Tech Gourmet numa noite de casa cheia, da mesa ao delivery: comandas, cozinha, cardápio on-line, iFood e caixa.",
+      "duracao": "3:20",
+      "duracaoSegundos": 200,
+      "publicado": "2026-11-18",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "restaurante-e-bar",
+        "demonstracao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "German Tech Gourmet: para quem é"
+        },
+        {
+          "inicio": 17,
+          "rotulo": "0:17",
+          "titulo": "Tudo o que tem no sistema"
+        },
+        {
+          "inicio": 30,
+          "rotulo": "0:30",
+          "titulo": "Mapa de mesas e reserva"
+        },
+        {
+          "inicio": 49,
+          "rotulo": "0:49",
+          "titulo": "Comanda eletrônica no celular do garçom"
+        },
+        {
+          "inicio": 72,
+          "rotulo": "1:12",
+          "titulo": "Cozinha: tela de preparo"
+        },
+        {
+          "inicio": 79,
+          "rotulo": "1:19",
+          "titulo": "A conta: dividir, transferir e fechar"
+        },
+        {
+          "inicio": 103,
+          "rotulo": "1:43",
+          "titulo": "Cardápio digital"
+        },
+        {
+          "inicio": 121,
+          "rotulo": "2:01",
+          "titulo": "iFood integrado"
+        },
+        {
+          "inicio": 128,
+          "rotulo": "2:08",
+          "titulo": "Gestão do delivery e dos motoboys"
+        },
+        {
+          "inicio": 150,
+          "rotulo": "2:30",
+          "titulo": "Caixa, controle e relatórios"
+        },
+        {
+          "inicio": 169,
+          "rotulo": "2:49",
+          "titulo": "Suporte todos os dias até 22h"
+        },
+        {
+          "inicio": 185,
+          "rotulo": "3:05",
+          "titulo": "Solicite sua demonstração"
+        }
+      ],
+      "paginas": [
+        "/solucoes/restaurantes-e-bares",
+        "/"
+      ],
+      "paginasFuturas": [],
+      "capa": {
+        "avif640": "/midia/videos/gourmet-restaurante-e-bar/capa-640.avif",
+        "avif1280": "/midia/videos/gourmet-restaurante-e-bar/capa-1280.avif",
+        "webp640": "/midia/videos/gourmet-restaurante-e-bar/capa-640.webp",
+        "webp1280": "/midia/videos/gourmet-restaurante-e-bar/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/gourmet-restaurante-e-bar/previa-4s.mp4",
+        "poster": "/midia/videos/gourmet-restaurante-e-bar/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/gourmet-restaurante-e-bar/reel-capa-360.webp",
+        "previa": "/midia/videos/gourmet-restaurante-e-bar/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "trX3cZBg-J0",
+      "slug": "automacao-de-whatsapp",
+      "titulo": "Automação de WhatsApp",
+      "tituloYoutube": "Automação de WhatsApp para loja: cobrança, lembrete e campanha | German Tech",
+      "resumo": "Cobrança, lembrete e campanha saem sozinhos pelo WhatsApp da sua loja, com o nome de cada cliente.",
+      "duracao": "1:52",
+      "duracaoSegundos": 112,
+      "publicado": "2026-11-19",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "automacao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Sua loja falando pelo WhatsApp"
+        },
+        {
+          "inicio": 18,
+          "rotulo": "0:18",
+          "titulo": "Dois jeitos de usar e conectar"
+        },
+        {
+          "inicio": 29,
+          "rotulo": "0:29",
+          "titulo": "Campanha para trazer o cliente"
+        },
+        {
+          "inicio": 51,
+          "rotulo": "0:51",
+          "titulo": "Cobrança sem constrangimento de ligar"
+        },
+        {
+          "inicio": 65,
+          "rotulo": "1:05",
+          "titulo": "Lembrete, pós-venda e parabéns"
+        },
+        {
+          "inicio": 82,
+          "rotulo": "1:22",
+          "titulo": "Envio aos poucos e resultados"
+        },
+        {
+          "inicio": 96,
+          "rotulo": "1:36",
+          "titulo": "Como começar a usar hoje"
+        }
+      ],
+      "paginas": [
+        "/",
+        "/planos"
+      ],
+      "paginasFuturas": [
+        "/funcoes/automacao-de-whatsapp",
+        "/funcoes/financeiro-e-boletos"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/automacao-de-whatsapp/capa-640.avif",
+        "avif1280": "/midia/videos/automacao-de-whatsapp/capa-1280.avif",
+        "webp640": "/midia/videos/automacao-de-whatsapp/capa-640.webp",
+        "webp1280": "/midia/videos/automacao-de-whatsapp/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/automacao-de-whatsapp/previa-4s.mp4",
+        "poster": "/midia/videos/automacao-de-whatsapp/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/automacao-de-whatsapp/reel-capa-360.webp",
+        "previa": "/midia/videos/automacao-de-whatsapp/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "eRlwaIgEEQM",
+      "slug": "upgrade-para-o-completo",
+      "titulo": "Upgrade para o Completo",
+      "tituloYoutube": "Vale a pena fazer o upgrade para o plano Completo? | German Tech",
+      "resumo": "Para quem já é cliente do Básico: o que o pacote Completo mostra a mais — quanto sobrou, quem deve e o que vence.",
+      "duracao": "2:00",
+      "duracaoSegundos": 120,
+      "publicado": "2026-11-19",
+      "visibilidadeYoutube": "público",
+      "publico": "cliente",
+      "categorias": [
+        "para-clientes"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Vale a pena o upgrade?"
+        },
+        {
+          "inicio": 19,
+          "rotulo": "0:19",
+          "titulo": "Fiado e quem te deve"
+        },
+        {
+          "inicio": 34,
+          "rotulo": "0:34",
+          "titulo": "Boleto e quanto sobra"
+        },
+        {
+          "inicio": 46,
+          "rotulo": "0:46",
+          "titulo": "Cobrança pelo WhatsApp da loja"
+        },
+        {
+          "inicio": 60,
+          "rotulo": "1:00",
+          "titulo": "Você já recebeu essa mensagem?"
+        },
+        {
+          "inicio": 70,
+          "rotulo": "1:10",
+          "titulo": "Automação, plataformas e celular"
+        },
+        {
+          "inicio": 94,
+          "rotulo": "1:34",
+          "titulo": "Então, vale a pena?"
+        },
+        {
+          "inicio": 104,
+          "rotulo": "1:44",
+          "titulo": "Como fazer o upgrade"
+        }
+      ],
+      "paginas": [
+        "/area-do-cliente"
+      ],
+      "paginasFuturas": [],
+      "capa": {
+        "avif640": "/midia/videos/upgrade-para-o-completo/capa-640.avif",
+        "avif1280": "/midia/videos/upgrade-para-o-completo/capa-1280.avif",
+        "webp640": "/midia/videos/upgrade-para-o-completo/capa-640.webp",
+        "webp1280": "/midia/videos/upgrade-para-o-completo/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/upgrade-para-o-completo/previa-4s.mp4",
+        "poster": "/midia/videos/upgrade-para-o-completo/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/upgrade-para-o-completo/reel-capa-360.webp",
+        "previa": "/midia/videos/upgrade-para-o-completo/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "nkt1XXq5AYM",
+      "slug": "comanda-eletronica",
+      "titulo": "Comanda eletrônica",
+      "tituloYoutube": "App para garçom: mesas e comandas na palma da mão | German Tech Gourmet",
+      "resumo": "O garçom lança o pedido na mesa e ele sai direto na cozinha e no bar, sem bloquinho e sem digitar de novo.",
+      "duracao": "2:51",
+      "duracaoSegundos": 171,
+      "publicado": "2026-11-26",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "restaurante-e-bar"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Comanda eletrônica do German Tech Gourmet"
+        },
+        {
+          "inicio": 25,
+          "rotulo": "0:25",
+          "titulo": "A imagem que o seu atendimento passa"
+        },
+        {
+          "inicio": 52,
+          "rotulo": "0:52",
+          "titulo": "O que o app coloca na mão do garçom"
+        },
+        {
+          "inicio": 71,
+          "rotulo": "1:11",
+          "titulo": "Mapa de mesas, cartões e conta avulsa"
+        },
+        {
+          "inicio": 89,
+          "rotulo": "1:29",
+          "titulo": "Pedido certo: adicionais e pizza"
+        },
+        {
+          "inicio": 113,
+          "rotulo": "1:53",
+          "titulo": "Pedido direto na cozinha e no bar"
+        },
+        {
+          "inicio": 128,
+          "rotulo": "2:08",
+          "titulo": "Total da conta e fechamento no caixa"
+        },
+        {
+          "inicio": 139,
+          "rotulo": "2:19",
+          "titulo": "Controle do que é cancelado"
+        },
+        {
+          "inicio": 152,
+          "rotulo": "2:32",
+          "titulo": "Solicite sua demonstração"
+        }
+      ],
+      "paginas": [
+        "/solucoes/restaurantes-e-bares"
+      ],
+      "paginasFuturas": [
+        "/funcoes/comanda-eletronica"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/comanda-eletronica/capa-640.avif",
+        "avif1280": "/midia/videos/comanda-eletronica/capa-1280.avif",
+        "webp640": "/midia/videos/comanda-eletronica/capa-640.webp",
+        "webp1280": "/midia/videos/comanda-eletronica/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/comanda-eletronica/previa-4s.mp4",
+        "poster": "/midia/videos/comanda-eletronica/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/comanda-eletronica/reel-capa-360.webp",
+        "previa": "/midia/videos/comanda-eletronica/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "I4QLknfe_yY",
+      "slug": "painel-do-gestor",
+      "titulo": "Painel do Gestor",
+      "tituloYoutube": "O dia da sua empresa numa tela só (e o que quase ninguém vê) | Painel do Gestor German Tech",
+      "resumo": "O dia da sua empresa numa tela só: quanto vendeu hoje, quanto sobrou no mês e quem está te devendo.",
+      "duracao": "3:13",
+      "duracaoSegundos": 193,
+      "publicado": "2026-11-29",
+      "visibilidadeYoutube": "público",
+      "publico": "novo",
+      "categorias": [
+        "gestao"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "Quanto sobrou este mês?"
+        },
+        {
+          "inicio": 12,
+          "rotulo": "0:12",
+          "titulo": "Antes e agora"
+        },
+        {
+          "inicio": 34,
+          "rotulo": "0:34",
+          "titulo": "O que o painel já fazia"
+        },
+        {
+          "inicio": 72,
+          "rotulo": "1:12",
+          "titulo": "O seu dia na primeira tela"
+        },
+        {
+          "inicio": 88,
+          "rotulo": "1:28",
+          "titulo": "O que precisa da sua atenção"
+        },
+        {
+          "inicio": 105,
+          "rotulo": "1:45",
+          "titulo": "Equipe, metas e o \"i\""
+        },
+        {
+          "inicio": 124,
+          "rotulo": "2:04",
+          "titulo": "Só o que é seu e as plataformas"
+        },
+        {
+          "inicio": 142,
+          "rotulo": "2:22",
+          "titulo": "Cobrança pelo WhatsApp"
+        },
+        {
+          "inicio": 160,
+          "rotulo": "2:40",
+          "titulo": "No computador e no celular"
+        },
+        {
+          "inicio": 170,
+          "rotulo": "2:50",
+          "titulo": "Quem enxerga decide melhor"
+        }
+      ],
+      "paginas": [
+        "/"
+      ],
+      "paginasFuturas": [
+        "/funcoes/painel-do-gestor"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/painel-do-gestor/capa-640.avif",
+        "avif1280": "/midia/videos/painel-do-gestor/capa-1280.avif",
+        "webp640": "/midia/videos/painel-do-gestor/capa-640.webp",
+        "webp1280": "/midia/videos/painel-do-gestor/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/painel-do-gestor/previa-4s.mp4",
+        "poster": "/midia/videos/painel-do-gestor/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": true,
+      "reel": {
+        "capa": "/midia/videos/painel-do-gestor/reel-capa-360.webp",
+        "previa": "/midia/videos/painel-do-gestor/reel-previa.mp4",
+        "largura": 360,
+        "altura": 640
+      }
+    },
+    {
+      "id": "LLVE7VsgSSA",
+      "slug": "novo-pdv",
+      "titulo": "Novo PDV",
+      "tituloYoutube": "Novo PDV German Tech: visual novo, tudo o que você já usa",
+      "resumo": "A tela de venda com visual novo, foto dos produtos, tema claro e escuro e tudo o que você já usa.",
+      "duracao": "1:11",
+      "duracaoSegundos": 71,
+      "publicado": "2026-11-26",
+      "visibilidadeYoutube": "não listado",
+      "publico": "cliente",
+      "categorias": [
+        "varejo-e-loja",
+        "para-clientes"
+      ],
+      "capitulos": [
+        {
+          "inicio": 0,
+          "rotulo": "0:00",
+          "titulo": "O novo PDV da German Tech"
+        },
+        {
+          "inicio": 9,
+          "rotulo": "0:09",
+          "titulo": "Antes e agora: a mesma venda"
+        },
+        {
+          "inicio": 17,
+          "rotulo": "0:17",
+          "titulo": "Lista com foto e total grande"
+        },
+        {
+          "inicio": 27,
+          "rotulo": "0:27",
+          "titulo": "Os atalhos de sempre"
+        },
+        {
+          "inicio": 36,
+          "rotulo": "0:36",
+          "titulo": "Tema claro e tema escuro"
+        },
+        {
+          "inicio": 41,
+          "rotulo": "0:41",
+          "titulo": "Pagamento: mesmos campos e teclas"
+        },
+        {
+          "inicio": 50,
+          "rotulo": "0:50",
+          "titulo": "As janelas: muda o visual, continua tudo"
+        },
+        {
+          "inicio": 57,
+          "rotulo": "0:57",
+          "titulo": "Como ligar e o que vem por aí"
+        }
+      ],
+      "paginas": [],
+      "paginasFuturas": [
+        "/funcoes/pdv"
+      ],
+      "capa": {
+        "avif640": "/midia/videos/novo-pdv/capa-640.avif",
+        "avif1280": "/midia/videos/novo-pdv/capa-1280.avif",
+        "webp640": "/midia/videos/novo-pdv/capa-640.webp",
+        "webp1280": "/midia/videos/novo-pdv/capa-1280.webp",
+        "largura": 1280,
+        "altura": 720
+      },
+      "previa": {
+        "src": "/midia/videos/novo-pdv/previa-4s.mp4",
+        "poster": "/midia/videos/novo-pdv/poster.webp",
+        "largura": 640,
+        "altura": 360
+      },
+      "publicar": false,
+      "observacao": "não listado no YouTube; decisão 13: liberar quando a 6.23.0 for oficial",
+      "reel": null
+    }
+  ]
+}
