@@ -6,9 +6,9 @@ const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-heading", di
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "GermanTech Sistemas - Gestão Completa para seu Negócio",
+  title: "German Tech Sistemas | Gestão completa para o seu negócio",
   description:
-    "Há mais de 17 anos simplificando a gestão de mais de 5.000 empresas. Sistema ERP completo com emissão de notas fiscais, controle de estoque, financeiro e suporte até 22h.",
+    "Desde 2010 simplificando a gestão de empresas. Sistema de gestão completo com emissão de notas fiscais, controle de estoque, financeiro e suporte especializado.",
   icons: { icon: "/images/favicon.png" },
 };
 

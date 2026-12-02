@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import FadeIn from "./FadeIn";
+import { VIDEO_APP_MOBILE_URL } from "@/lib/contatos";
 
 export default function MobileSection() {
   return (
@@ -103,8 +104,14 @@ export default function MobileSection() {
                 </li>
               ))}
             </ul>
-            <a href="https://wa.me/554530569087" className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-purple-200">
-              VER MAIS DETALHES →
+            <a
+              href={VIDEO_APP_MOBILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver o app funcionando (vídeo no YouTube, abre em nova aba)"
+              className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-0.5 shadow-lg shadow-purple-200"
+            >
+              VER O APP FUNCIONANDO →
             </a>
           </FadeIn>
           <FadeIn direction="left" className="flex-1 flex justify-center">

@@ -8,7 +8,7 @@ const links = [
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Planos e Módulos", href: "/planos.html" },
   { label: "Nossa História", href: "/nossa-historia.html" },
-  { label: "Trabalhe Conosco", href: "/trabalhe-conosco" },
+  { label: "Trabalhe Conosco", href: "/trabalhe-conosco.html" },
 ];
 
 export default function Header() {

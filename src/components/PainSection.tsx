@@ -6,7 +6,7 @@ const pains = [
     icon: "⚠️",
     title: "Emitir nota fiscal é uma dor de cabeça?",
     problem: "Erros, rejeições e medo da fiscalização travam seu dia.",
-    solution: "Emita NF-e, NFC-e e NFS-e em segundos, sem erros e dentro das normas da Receita.",
+    solution: "Emita NF-e, NFC-e e NFS-e em segundos, dentro das normas da Receita.",
   },
   {
     icon: "📉",

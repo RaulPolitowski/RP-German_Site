@@ -45,10 +45,10 @@ export default function TaxReform() {
             <span className="gradient-text">O nosso já está pronto.</span>
           </h2>
           <p className="text-gray-500 text-lg mb-6 leading-relaxed">
-            A Reforma Tributária trouxe novas regras, novos impostos e muita incerteza. Com a GermanTech, você emite notas com IBS e CBS calculados automaticamente — sem dor de cabeça e sem risco fiscal.
+            A Reforma Tributária trouxe novas regras, novos impostos e muita incerteza. Com a GermanTech, você emite notas com IBS e CBS calculados automaticamente, sem dor de cabeça.
           </p>
           <ul className="space-y-3 mb-8">
-            {["IBS e CBS calculados automaticamente", "NF-e e NFS-e já atualizadas com os novos campos", "Zero risco fiscal — conformidade desde o primeiro dia"].map((item) => (
+            {["IBS e CBS calculados automaticamente", "NF-e e NFS-e já atualizadas com os novos campos", "Atualizado conforme as novas regras são publicadas"].map((item) => (
               <li key={item} className="flex items-center gap-3 text-gray-700 font-semibold">
                 <span className="w-6 h-6 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-sm flex-shrink-0">✓</span>
                 {item}

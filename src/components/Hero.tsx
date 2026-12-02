@@ -29,7 +29,7 @@ export default function Hero() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="relative z-[2]">
           <div className="flex flex-wrap items-center gap-2 md:gap-2.5 mb-3 md:mb-4">
             <span className="relative overflow-hidden bg-purple-600 text-white text-[10px] md:text-xs font-black px-2.5 md:px-3.5 py-1 md:py-1.5 rounded-md tracking-wide uppercase">
-              17+ anos
+              Desde 2010
               <span className="badge-shimmer absolute inset-0 pointer-events-none" />
             </span>
             <span className="bg-emerald-600 text-white text-[10px] md:text-xs font-black px-2.5 md:px-3.5 py-1 md:py-1.5 rounded-md tracking-wide uppercase flex items-center gap-1.5">
