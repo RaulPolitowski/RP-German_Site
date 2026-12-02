@@ -1660,11 +1660,19 @@
     --pn-atraso: 6;
   }
 
-  /* DESEMPENHO: sem content-visibility nas seções (o print de página inteira
-   * sairia com as seções de baixo em branco). O peso fica baixo com a entrada
-   * por rolagem só com IntersectionObserver (RevelarAoRolar), sem forçar layout,
-   * e com cada seção numa fronteira de hidratação própria (<Bloco>).
+  /* ===================== DESEMPENHO =====================
+   * Até a primeira rolagem, as seções abaixo da abertura não são calculadas nem
+   * desenhadas (content-visibility): a carga e a troca de fonte ficam leves no
+   * celular. Na primeira rolagem o RevelarAoRolar marca a página
+   * (data-pn-rolou) e tudo passa a ser desenhado normalmente, inclusive para
+   * quem tira print da página inteira.
    */
+  @supports (content-visibility: auto) {
+    .pn-pagina:not([data-pn-rolou]) > .gt-secao:not(:first-of-type) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1100px;
+    }
+  }
 
   /* Fundo de cinema da abertura preso ao TOPO (não à altura da seção): quando a
    * fonte da marca chega e o título muda de altura, o chão e o brilho não se

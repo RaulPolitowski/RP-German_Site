@@ -14,10 +14,17 @@ import { useEffect } from "react";
  * escalonar). Estados: "" (sem JS ou ainda não visto) → "esperando" (começou
  * fora da tela: fica escondido) → "sim" (entrou: anima). O que já estava na
  * tela vira "ja" e não anima. Com "menos movimento", nada se esconde.
+ *
+ * Também marca a página na PRIMEIRA ROLAGEM (data-pn-rolou): até lá as seções
+ * de baixo ficam com content-visibility (carga leve); depois, tudo é desenhado.
  */
 export function RevelarAoRolar() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    // primeira rolagem: as seções de baixo deixam de ser adiadas (content-visibility no CSS)
+    const marcarRolagem = () => document.querySelectorAll(".pn-pagina").forEach((p) => p.setAttribute("data-pn-rolou", ""));
+    window.addEventListener("scroll", marcarRolagem, { once: true, passive: true });
+    const pararDeOuvir = () => window.removeEventListener("scroll", marcarRolagem);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return pararDeOuvir;
     const io = new IntersectionObserver(
       (entradas) => {
         for (const e of entradas) {
@@ -33,7 +40,10 @@ export function RevelarAoRolar() {
       { threshold: 0.2, rootMargin: "0px 0px -5% 0px" },
     );
     document.querySelectorAll<HTMLElement>("[data-pn-revelar]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      pararDeOuvir();
+    };
   }, []);
   return null;
 }
