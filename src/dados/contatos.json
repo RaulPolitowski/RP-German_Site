@@ -43,7 +43,7 @@
       "id": "suporte",
       "nome": "Suporte",
       "para": "Já é cliente",
-      "whatsapp": { "numero": "554598488365", "exibicao": "(45) 9848-8365", "confirmar": true },
+      "whatsapp": { "numero": "554598488365", "exibicao": "(45) 9848-8365", "confirmar": false, "fonte": "confirmado pelo Raul em 02/12/2026" },
       "horario": {
         "texto": "todos os dias até as 22h, inclusive feriados",
         "dias": "todos os dias",
@@ -58,7 +58,7 @@
       "id": "financeiro",
       "nome": "Financeiro",
       "para": "Boletos e segunda via",
-      "whatsapp": { "numero": "554530569017", "exibicao": "(45) 3056-9017", "confirmar": true },
+      "whatsapp": { "numero": "554530569017", "exibicao": "(45) 3056-9017", "confirmar": false, "fonte": "WhatsApp do administrativo/financeiro, decidido pelo Raul em 02/12/2026 (também recebe os currículos)" },
       "horario": null
     },
     {
@@ -72,7 +72,14 @@
       "id": "rh",
       "nome": "Trabalhe conosco",
       "para": "Currículos",
-      "email": { "valor": null, "confirmar": true, "observacao": "decisão 8: currículos para um e-mail do RH. Hoje vão para o celular pessoal do Raul, que NÃO deve aparecer no site." },
+      "whatsapp": {
+        "numero": "554530569017",
+        "exibicao": "(45) 3056-9017",
+        "confirmar": false,
+        "fonte": "decisão do Raul em 02/12/2026: currículos pelo WhatsApp do administrativo/financeiro, com a mensagem pronta (sem formulário, sem e-mail)",
+        "mensagem": "Olá! Vim pelo site da German Tech e quero enviar meu currículo. Meu nome é ___ e tenho interesse na área de ___. Posso enviar o arquivo por aqui?"
+      },
+      "email": { "valor": null, "confirmar": true, "observacao": "não usado: o Raul decidiu receber os currículos pelo WhatsApp do administrativo (02/12/2026). Nunca o celular pessoal do Raul." },
       "horario": null
     }
   ],

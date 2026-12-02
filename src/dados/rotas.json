@@ -85,15 +85,15 @@
     {
       "caminho": "/area-do-cliente",
       "nome": "Área do cliente",
-      "titulo": "Área do cliente",
-      "descricao": "Já é cliente German Tech? Fale com o suporte, peça a segunda via do boleto, veja as novidades e ative funções novas com treinamento gratuito.",
+      "titulo": "Área do cliente: suporte, boletos e novidades",
+      "descricao": "Já é cliente German Tech? Chame o suporte, peça a 2ª via do boleto, veja os vídeos de treinamento e ative funções novas com treinamento gratuito.",
       "indexar": true,
       "prioridade": 0.6
     },
     {
       "caminho": "/sobre",
       "nome": "Sobre",
-      "titulo": "Sobre a German Tech",
+      "titulo": "Sobre nós: desde 2010 em Toledo (PR)",
       "descricao": "Desde 2010 em Toledo (PR), a German Tech desenvolve o sistema de gestão e mantém dentro de casa a equipe que configura, treina e atende.",
       "indexar": true,
       "prioridade": 0.6
@@ -101,16 +101,16 @@
     {
       "caminho": "/contato",
       "nome": "Contato",
-      "titulo": "Contato",
-      "descricao": "Fale com o comercial, o suporte ou o financeiro da German Tech pelo WhatsApp, com o horário de cada setor.",
+      "titulo": "Contato: comercial, suporte e financeiro",
+      "descricao": "Fale com o setor certo da German Tech pelo WhatsApp: comercial para conhecer o sistema, suporte todos os dias até as 22h e financeiro.",
       "indexar": true,
       "prioridade": 0.6
     },
     {
       "caminho": "/trabalhe-conosco",
       "nome": "Trabalhe conosco",
-      "titulo": "Trabalhe conosco",
-      "descricao": "Quer trabalhar na German Tech, em Toledo (PR)? Veja como mandar o seu currículo e as vagas quando estiverem abertas.",
+      "titulo": "Trabalhe conosco em Toledo (PR)",
+      "descricao": "Quer trabalhar na German Tech, em Toledo (PR)? Veja as áreas da equipe e mande o seu currículo pelo WhatsApp do nosso administrativo.",
       "indexar": true,
       "prioridade": 0.4
     },
@@ -118,15 +118,15 @@
       "caminho": "/privacidade",
       "nome": "Privacidade",
       "titulo": "Política de privacidade",
-      "descricao": "Como a German Tech trata os dados que você informa no site e no WhatsApp, de acordo com a LGPD.",
+      "descricao": "Como a German Tech trata os dados que você informa no site e no WhatsApp: para que servem, com quem são compartilhados e os seus direitos pela LGPD.",
       "indexar": true,
       "prioridade": 0.2
     },
     {
       "caminho": "/videos",
       "nome": "Vídeos",
-      "titulo": "Vídeos do sistema",
-      "descricao": "Veja o sistema da German Tech funcionando: demonstração completa, Gourmet, Painel do Gestor, iFood, marketplaces, Automação de WhatsApp e mais.",
+      "titulo": "Vídeos do sistema: veja cada função",
+      "descricao": "A demonstração completa e um vídeo de cada função: nota fiscal, Painel do Gestor, restaurante, iFood, marketplaces e Automação de WhatsApp.",
       "indexar": true,
       "prioridade": 0.7
     },

@@ -1,0 +1,63 @@
+/* LINKS (bio do Instagram): uma coluna de celular, botões grandes de duas linhas, nada além disso. */
+@layer components {
+  .gt-links { width: 100%; max-width: 480px; margin: 0 auto; padding: 44px 16px 40px; display: grid; gap: 12px; }
+  .gt-links__topo { display: grid; justify-items: center; gap: 12px; margin-bottom: 14px; text-align: center; }
+  .gt-links__topo h1 { margin: 0; }
+  .gt-links__topo .gt-logo { --logo-largura: 220px; }
+  .gt-links__linha { margin: 0; max-width: 32ch; font: 700 1.0625rem / 1.45 var(--font-sans); color: var(--lavanda-clara); text-wrap: balance; }
+  .gt-links__linha b { color: var(--ganho); font-weight: 800; }
+  .gt-links__lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .gt-link-bio {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 18px;
+    background: var(--vidro-fundo) linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 55%);
+    box-shadow: inset 0 0 0 1.5px var(--borda-suave), 0 14px 30px -18px rgba(4, 2, 18, 0.9);
+    color: #fff;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--gt-mov-micro) var(--gt-ease-saida), box-shadow var(--gt-mov-micro);
+  }
+  .gt-link-bio:active { transform: scale(0.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .gt-link-bio:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px rgba(165, 160, 255, 0.7), 0 18px 34px -16px rgba(60, 30, 170, 0.7); }
+  }
+  .gt-link-bio__icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(91, 91, 214, 0.22);
+    color: var(--lavanda-clara);
+  }
+  .gt-link-bio__icone svg { width: 22px; height: 22px; }
+  .gt-link-bio__texto { display: grid; gap: 3px; min-width: 0; }
+  .gt-link-bio__texto strong { font: 800 1rem / 1.25 var(--font-sans); }
+  .gt-link-bio__texto span { font: 600 0.8125rem / 1.3 var(--font-sans); color: var(--lavanda-suave); }
+  .gt-link-bio > svg { width: 18px; height: 18px; color: var(--lavanda-media); }
+  .gt-link-bio--destaque {
+    background: linear-gradient(90deg, var(--marca-indigo-medio), var(--marca-violeta));
+    box-shadow: var(--sombra-chip);
+  }
+  .gt-link-bio--destaque .gt-link-bio__icone { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .gt-link-bio--destaque .gt-link-bio__texto span { color: rgba(255, 255, 255, 0.88); }
+  .gt-link-bio--destaque > svg { color: #fff; }
+  .gt-links__rodape { display: grid; justify-items: center; gap: 12px; margin-top: 18px; text-align: center; }
+  .gt-links__rodape ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+  .gt-links__rodape a { color: var(--lavanda-suave); font: 700 0.875rem / 1.5 var(--font-sans); }
+  .gt-links__rodape p { margin: 0; font: var(--tipo-pequeno); color: var(--lavanda-media); }
+
+  /* entrada curta, uma vez (só transform: o conteúdo nunca fica invisível) */
+  @media (prefers-reduced-motion: no-preference) {
+    .gt-links__lista > li { animation: gt-links-entra 520ms var(--gt-ease-expo) both; animation-delay: calc(var(--i, 0) * 45ms); }
+    @keyframes gt-links-entra {
+      from { transform: translate3d(0, 10px, 0); }
+      to { transform: none; }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+/* CONTATO: o comercial em destaque, os setores de quem já é cliente, endereço e redes. */
+@layer components {
+  .gt-contato-comercial { display: grid; gap: clamp(22px, 3vw, 40px); align-items: center; padding: clamp(22px, 3vw, 40px); }
+  @media (min-width: 960px) {
+    .gt-contato-comercial { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  }
+  .gt-contato-comercial__texto { display: grid; gap: 14px; justify-items: start; }
+  .gt-contato-comercial__texto p { margin: 0; color: var(--lavanda-suave); font-weight: 600; }
+  .gt-contato-numero {
+    display: grid;
+    gap: 10px;
+    padding: clamp(18px, 2.4vw, 28px);
+    border-radius: 20px;
+    background: rgba(91, 91, 214, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(139, 133, 255, 0.35);
+  }
+  .gt-contato-numero__valor { font: 900 clamp(1.75rem, 1.3rem + 2vw, 2.75rem) / 1 var(--font-sans); letter-spacing: -0.01em; color: #fff; }
+  .gt-contato-numero__linha { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 0.9375rem / 1.4 var(--font-sans); color: var(--lavanda-clara); }
+  .gt-contato-numero__linha svg { width: 18px; height: 18px; flex: none; color: var(--lavanda-media); }
+  .gt-contato-numero .gt-pequeno { margin: 0; }
+  .gt-contato-numero a { color: var(--lavanda-clara); }
+
+  .gt-setores { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .gt-setor { display: grid; gap: 12px; align-content: start; height: 100%; }
+  .gt-setor h3 { margin: 0; font: var(--tipo-subtitulo); color: #fff; }
+  .gt-setor p { margin: 0; color: var(--lavanda-suave); font-weight: 600; }
+  .gt-setor__dados { display: grid; gap: 8px; margin: 4px 0 6px; padding: 0; list-style: none; }
+  .gt-setor__dados li { display: flex; align-items: center; gap: 10px; font: 700 0.9375rem / 1.4 var(--font-sans); color: var(--lavanda-clara); }
+  .gt-setor__dados svg { width: 18px; height: 18px; flex: none; color: var(--lavanda-media); }
+
+  .gt-faixa-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: clamp(18px, 2.4vw, 26px) clamp(20px, 2.8vw, 32px); }
+  .gt-faixa-linha p { margin: 0; font-weight: 700; color: var(--lavanda-clara); }
+
+  .gt-contato-fim { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .gt-contato-fim address { font-style: normal; font: 700 1.0625rem / 1.5 var(--font-sans); color: #fff; }
+  .gt-redes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .gt-redes a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(139, 133, 255, 0.3);
+    color: var(--lavanda-clara);
+    font: 700 0.9375rem / 1.3 var(--font-sans);
+    text-decoration: none;
+  }
+  .gt-redes a:hover { background: rgba(91, 91, 214, 0.22); }
+  .gt-redes svg { width: 20px; height: 20px; flex: none; }
+  .gt-redes small { margin-left: auto; font: 600 0.75rem / 1 var(--font-mono); letter-spacing: 0.06em; color: var(--lavanda-media); }
+}

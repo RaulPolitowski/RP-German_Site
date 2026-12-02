@@ -1,0 +1,48 @@
+/* ÁREA DO CLIENTE e peças institucionais compartilhadas (atalhos, horários). */
+@layer components {
+  .gt-atalhos {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 20px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gt-atalho {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+    height: 100%;
+    padding: clamp(20px, 2.2vw, 26px);
+  }
+  .gt-atalho__icone {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(60, 30, 170, 0.7);
+  }
+  .gt-atalho__icone svg { width: 22px; height: 22px; }
+  .gt-atalho h3 { margin: 6px 0 0; font: var(--tipo-subtitulo); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); color: #fff; }
+  .gt-atalho p { margin: 0; font: 600 0.9375rem / 1.5 var(--font-sans); color: var(--lavanda-suave); }
+  .gt-atalho p b { color: #fff; font-weight: 800; }
+  .gt-atalho .gt-acoes { margin-top: 8px; }
+  .gt-atalho--destaque { box-shadow: inset 0 0 0 1.5px rgba(165, 160, 255, 0.6), var(--sombra-cartao); }
+
+  .gt-upgrade { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .gt-upgrade__fim { display: grid; gap: clamp(22px, 3vw, 40px); align-items: center; }
+  @media (min-width: 900px) {
+    .gt-upgrade__fim { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  }
+  .gt-upgrade__acao { display: grid; gap: 18px; justify-items: start; }
+
+  .gt-horarios { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .gt-horario { display: grid; gap: 6px; height: 100%; }
+  .gt-horario .gt-cartao-claro__valor { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
+  .gt-horario a { color: var(--marca-indigo); font-weight: 800; }
+
+  .gt-datado { font: 600 0.6875rem / 1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-apoio); margin: 0 0 8px; }
+}

@@ -15,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: r.prioridade,
     }));
-  const videos = videosPublicados.map((v) => ({
+  // vídeo com "indexar": false (o do upgrade, para quem já é cliente) tem página, mas fica fora do Google
+  const videos = videosPublicados.filter((v) => !("indexar" in v && v.indexar === false)).map((v) => ({
     url: urlAbsoluta(`/videos/${v.slug}`),
     lastModified: new Date(`${v.publicado}T12:00:00-03:00`),
     changeFrequency: "yearly" as const,

@@ -1127,6 +1127,8 @@
         "altura": 360
       },
       "publicar": true,
+      "indexar": false,
+      "observacaoIndexar": "vídeo para quem já é cliente: a página /videos/upgrade-para-o-completo existe, mas fica fora do Google e do sitemap (conteudo/videos.md, A3)",
       "reel": {
         "capa": "/midia/videos/upgrade-para-o-completo/reel-capa-360.webp",
         "previa": "/midia/videos/upgrade-para-o-completo/reel-previa.mp4",

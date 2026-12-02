@@ -4,15 +4,16 @@ import type { Page } from "@playwright/test";
 
 /** Rotas da fase 1 (src/dados/rotas.json) + páginas de vídeo (videos.json). */
 type Rota = { caminho: string; nome: string; titulo: string; indexar: boolean };
-type Video = { slug: string; publicar: boolean };
+type Video = { slug: string; publicar: boolean; indexar?: boolean };
 
 const raiz = join(__dirname, "..");
 const ler = <T>(arquivo: string): T => JSON.parse(readFileSync(join(raiz, arquivo), "utf8"));
 
 export const ROTAS: Rota[] = ler<{ rotas: Rota[] }>("src/dados/rotas.json").rotas;
-export const VIDEOS: string[] = ler<{ videos: Video[] }>("src/dados/videos.json")
-  .videos.filter((v) => v.publicar)
-  .map((v) => `/videos/${v.slug}`);
+const VIDEOS_PUBLICADOS = ler<{ videos: Video[] }>("src/dados/videos.json").videos.filter((v) => v.publicar);
+export const VIDEOS: string[] = VIDEOS_PUBLICADOS.map((v) => `/videos/${v.slug}`);
+/** páginas de vídeo com "indexar": false (existem, mas com noindex e fora do sitemap) */
+export const VIDEOS_FORA_DO_GOOGLE = new Set(VIDEOS_PUBLICADOS.filter((v) => v.indexar === false).map((v) => `/videos/${v.slug}`));
 /** todas as URLs que o export precisa ter */
 export const TODAS: string[] = [...ROTAS.map((r) => r.caminho), ...VIDEOS];
 /** páginas sem o cabeçalho do site (de propósito) */

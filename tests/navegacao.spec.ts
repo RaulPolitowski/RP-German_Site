@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ROTAS, SEM_MENU, TODAS, URL_SITE, semYoutube } from "./apoio";
+import { ROTAS, SEM_MENU, TODAS, URL_SITE, VIDEOS_FORA_DO_GOOGLE, semYoutube } from "./apoio";
 
 /**
  * Navegação e SEO básico de TODAS as páginas do export: abre com 200, tem um
@@ -34,7 +34,7 @@ test.describe("navegação", () => {
 
       const rota = ROTAS.find((r) => r.caminho === caminho);
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-      if (rota && !rota.indexar) {
+      if ((rota && !rota.indexar) || VIDEOS_FORA_DO_GOOGLE.has(caminho)) {
         expect(robots, `${caminho} fora do Google`).toContain("noindex");
       } else {
         expect(robots ?? "index", `${caminho} indexável`).not.toContain("noindex");
@@ -112,7 +112,8 @@ test.describe("navegação", () => {
       const hrefs = await page.$$eval('a[href*="wa.me"]', (as) => as.map((a) => (a as HTMLAnchorElement).href));
       for (const h of hrefs) {
         const texto = new URL(h).searchParams.get("text") || "";
-        expect(texto, `${caminho}: ${h}`).toMatch(/^Olá! Vim pelo site da German Tech \(.+\)\./);
+        // exceção única: a mensagem pronta do currículo (texto decidido pelo Raul em 02/12/2026), que já diz o assunto
+        expect(texto, `${caminho}: ${h}`).toMatch(/^Olá! Vim pelo site da German Tech( \(.+\)\.| e quero enviar meu currículo\.)/);
         expect(h, "nunca o celular pessoal").not.toContain("5545998498928");
       }
     }

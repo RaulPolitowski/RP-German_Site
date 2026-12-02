@@ -1,0 +1,72 @@
+/* TRABALHE CONOSCO: abertura com foto, áreas, vaga, passo a passo com a mensagem pronta. */
+@layer components {
+  .gt-tc-abertura { padding-top: clamp(28px, 4.5vw, 60px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .gt-tc-abertura__grade { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  @media (min-width: 1024px) {
+    .gt-tc-abertura__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .gt-tc-abertura__texto { display: grid; gap: 18px; justify-items: start; }
+  .gt-tc-abertura__texto p { margin: 0; font: var(--tipo-destaque); color: var(--texto-secundario); max-width: 46ch; }
+
+  .gt-tc-areas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+  .gt-tc-passos { display: grid; gap: clamp(24px, 3.4vw, 48px); align-items: start; }
+  @media (min-width: 960px) {
+    .gt-tc-passos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .gt-tc-lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+  .gt-tc-lista li { counter-increment: passo; }
+  .gt-tc-lista .gt-cartao-claro { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .gt-tc-lista .gt-cartao-claro::before {
+    content: counter(passo);
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    font: 800 1.0625rem / 1 var(--font-sans);
+  }
+  .gt-tc-lista strong { display: block; font: 800 1.0625rem / 1.3 var(--font-sans); color: var(--texto-sobre-claro); }
+  .gt-tc-lista p { margin: 4px 0 0; font: 600 0.9375rem / 1.5 var(--font-sans); color: color-mix(in oklab, var(--texto-sobre-claro) 82%, var(--marca-tinta)); }
+
+  /* prévia da conversa: como a mensagem chega pronta no WhatsApp */
+  .gt-tc-conversa {
+    display: grid;
+    gap: 14px;
+    padding: clamp(18px, 2.4vw, 26px);
+    border-radius: var(--raio-cartao);
+    background: var(--fundo-base);
+    box-shadow: 0 0 0 1px var(--borda-media), 0 24px 50px -28px rgba(20, 16, 31, 0.6);
+  }
+  .gt-tc-conversa__topo { display: flex; align-items: center; gap: 12px; }
+  .gt-tc-conversa__avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+  }
+  .gt-tc-conversa__avatar svg { width: 20px; height: 20px; }
+  .gt-tc-conversa__topo strong { display: block; font: 800 1rem / 1.2 var(--font-sans); color: var(--texto); }
+  .gt-tc-conversa__topo span { font: var(--tipo-pequeno); color: var(--texto-secundario); }
+  .gt-tc-balao {
+    justify-self: end;
+    max-width: 92%;
+    margin: 0;
+    padding: 12px 14px 10px;
+    border-radius: 16px 16px 4px 16px;
+    background: var(--fundo-papel);
+    box-shadow: inset 0 0 0 1px var(--borda-suave);
+    color: var(--texto);
+    font: 600 0.9375rem / 1.5 var(--font-sans);
+  }
+  .gt-tc-balao mark { padding: 0 3px; border-radius: 4px; background: color-mix(in srgb, var(--marca-violeta) 22%, transparent); color: inherit; }
+  .gt-tc-balao small { display: block; margin-top: 6px; text-align: right; font: 600 0.6875rem / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--texto-apoio); }
+  .gt-tc-conversa .gt-acoes { margin-top: 4px; }
+  .gt-tc-conversa .gt-pequeno { margin: 0; }
+}
