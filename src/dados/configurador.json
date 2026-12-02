@@ -1,0 +1,192 @@
+{
+  "_leia": "Configurador 'Monte o seu pacote' (conteúdo: planos.md §8, conferido em 12 casos em 02/12/2026). As perguntas, a regra de recomendação, as turbinas, dor → selo → capítulo e negócio → vídeo ficam TODOS aqui: mudou um pacote (decisão 5), muda este arquivo e o site inteiro acompanha (home, planos e páginas de negócio). Os pacotes são citados pelo id de src/dados/pacotes.json; o nome que aparece na tela vem de lá. 'confirmar': true = padrão seguro de pendencias.md até o Raul responder.",
+  "ancora": "monte-o-seu-pacote",
+  "perguntas": [
+    {
+      "id": "negocio",
+      "curto": "Negócio",
+      "titulo": "Qual é o seu negócio?",
+      "tipo": "uma",
+      "opcoes": [
+        { "id": "loja", "rotulo": "Loja e varejo", "ajuda": "Roupas, calçados, material de construção, pet, cosméticos", "icone": "loja" },
+        { "id": "mercado", "rotulo": "Mercado e conveniência", "ajuda": "Minimercado, conveniência, padaria, mercado autônomo", "icone": "venda" },
+        { "id": "alimentacao", "rotulo": "Restaurante, bar ou lanchonete", "ajuda": "Também hamburgueria, cafeteria, pizzaria", "icone": "talheres" },
+        { "id": "delivery", "rotulo": "Delivery", "ajuda": "iFood, telefone, WhatsApp, cardápio próprio", "icone": "sacola" },
+        { "id": "internet", "rotulo": "Vendo pela internet", "ajuda": "Mercado Livre, Shopee, TikTok Shop, loja on-line", "icone": "globo" },
+        { "id": "servicos", "rotulo": "Serviços e contratos", "ajuda": "Oficina, assistência técnica, locação, manutenção", "icone": "ferramenta" },
+        { "id": "so_nota", "rotulo": "Só preciso emitir nota", "ajuda": "NF-e, NFC-e ou NFS-e", "icone": "nota" }
+      ]
+    },
+    {
+      "id": "canais",
+      "curto": "Onde vende",
+      "titulo": "Onde você vende?",
+      "ajuda": "Marque todos os lugares que valem para você.",
+      "tipo": "varias",
+      "erro": "Marque pelo menos um lugar onde você vende.",
+      "opcoes": [
+        { "id": "balcao", "rotulo": "No balcão ou na loja", "icone": "loja" },
+        { "id": "ifood", "rotulo": "No iFood", "icone": "sacola" },
+        { "id": "marketplaces", "rotulo": "Em marketplaces", "ajuda": "Mercado Livre, Shopee, TikTok Shop", "icone": "globo" },
+        { "id": "catalogo", "rotulo": "Por catálogo ou loja on-line", "icone": "celular" },
+        { "id": "whatsapp", "rotulo": "Pelo WhatsApp", "icone": "whatsapp" }
+      ]
+    },
+    {
+      "id": "dor",
+      "curto": "O que tira o sono",
+      "titulo": "O que mais tira o seu sono?",
+      "tipo": "uma",
+      "opcoes": [
+        { "id": "caixa", "rotulo": "Caixa que não fecha", "icone": "caixa" },
+        { "id": "estoque", "rotulo": "Estoque errado", "icone": "estoque" },
+        { "id": "nota", "rotulo": "Nota rejeitada ou medo da nota", "icone": "nota" },
+        { "id": "cobranca", "rotulo": "Cobrança atrasada e fiado", "icone": "financeiro" },
+        { "id": "sobrou", "rotulo": "Não sei quanto sobrou", "icone": "painel" },
+        { "id": "pico", "rotulo": "Fila e pedido errado no horário de pico", "icone": "relogio" }
+      ]
+    },
+    {
+      "id": "porte",
+      "curto": "Tamanho",
+      "titulo": "Quantos caixas e computadores?",
+      "tipo": "uma",
+      "opcoes": [
+        { "id": "1", "rotulo": "1", "ajuda": "caixa ou computador" },
+        { "id": "2a3", "rotulo": "2 ou 3", "ajuda": "caixas ou computadores" },
+        { "id": "4mais", "rotulo": "4 ou mais", "ajuda": "caixas ou computadores" },
+        { "id": "lojas", "rotulo": "Mais de uma loja", "ajuda": "matriz e filiais" }
+      ]
+    }
+  ],
+  "textos": {
+    "negocio": {
+      "loja": "Loja e varejo",
+      "mercado": "Mercado e conveniência",
+      "alimentacao": "Restaurante, bar ou lanchonete",
+      "delivery": "Delivery",
+      "internet": "Vendo pela internet",
+      "servicos": "Serviços e contratos",
+      "so_nota": "Só preciso emitir nota"
+    },
+    "canais": {
+      "balcao": "no balcão",
+      "ifood": "no iFood",
+      "marketplaces": "em marketplaces",
+      "catalogo": "por catálogo ou loja on-line",
+      "whatsapp": "pelo WhatsApp"
+    },
+    "dor": {
+      "caixa": "caixa que não fecha",
+      "estoque": "estoque errado",
+      "nota": "nota rejeitada ou medo da nota",
+      "cobranca": "cobrança atrasada e fiado",
+      "sobrou": "não sei quanto sobrou",
+      "pico": "fila e pedido errado no horário de pico"
+    },
+    "porte": {
+      "1": "1 caixa ou computador",
+      "2a3": "2 ou 3 caixas ou computadores",
+      "4mais": "4 ou mais caixas ou computadores",
+      "lojas": "mais de uma loja"
+    }
+  },
+  "segmentos": {
+    "_leia": "segmentoInicial do <Configurador>: aceita o id do negócio (loja, alimentacao…) ou o id do segmento (segmentos.json).",
+    "loja-e-varejo": "loja",
+    "restaurantes-e-bares": "alimentacao",
+    "delivery": "delivery",
+    "venda-online": "internet",
+    "servicos-e-contratos": "servicos",
+    "mercados": "mercado"
+  },
+  "regra": {
+    "ordem_pacotes": ["emissor", "basico", "completo", "premium"],
+    "base": [
+      { "se": { "negocio": ["alimentacao", "delivery"] }, "pacote": "gourmet" },
+      { "se": { "negocio": ["so_nota"], "dor": ["caixa", "estoque", "pico"] }, "pacote": "basico" },
+      { "se": { "negocio": ["so_nota"], "dor": ["cobranca", "sobrou"] }, "pacote": "completo" },
+      { "se": { "negocio": ["so_nota"] }, "pacote": "emissor" },
+      { "se": { "negocio": ["loja", "mercado", "internet", "servicos"] }, "pacote": "completo" }
+    ],
+    "desce_para_basico": {
+      "se_todos": {
+        "negocio": ["loja", "mercado", "servicos"],
+        "canais_exatamente": ["balcao"],
+        "dor": ["caixa", "estoque", "nota"],
+        "porte": ["1"]
+      }
+    },
+    "sobe_para_premium": {
+      "so_se_pacote_em": ["basico", "completo"],
+      "se_algum": { "dor": ["cobranca"], "canais_tem": ["whatsapp"] }
+    },
+    "pacote_fixo": "gourmet",
+    "turbinas": [
+      { "id": "ifood", "rotulo": "iFood", "icone": "sacola", "se": { "canais_tem": ["ifood"], "pacote_diferente": "gourmet" }, "minimo": "completo" },
+      { "id": "ifood_incluso", "rotulo": "iFood (incluso)", "icone": "sacola", "se": { "canais_tem": ["ifood"], "pacote_igual": "gourmet" }, "incluso": true },
+      { "id": "marketplaces", "rotulo": "Marketplaces", "rotulo_no_gourmet": "Marketplaces (fale com a gente)", "icone": "globo", "se": { "canais_tem": ["marketplaces"] }, "minimo": "completo" },
+      { "id": "catalogo", "rotulo": "Catálogo on-line", "icone": "celular", "se": { "canais_tem": ["catalogo"], "pacote_diferente": "gourmet" }, "minimo": "completo" },
+      { "id": "cardapio", "rotulo": "Cardápio digital (incluso)", "icone": "celular", "se": { "canais_tem": ["catalogo"], "pacote_igual": "gourmet" }, "incluso": true },
+      { "id": "tef", "rotulo": "Maquininha integrada (TEF)", "icone": "maquininha", "se_algum": { "porte": ["2a3", "4mais", "lojas"], "dor": ["pico"] }, "exceto_negocio": ["internet", "so_nota"], "minimo": "completo" },
+      { "id": "totem", "rotulo": "PDV Totem", "icone": "totem", "se": { "negocio": ["mercado"] }, "e_algum": { "dor": ["pico"], "porte": ["2a3", "4mais", "lojas"] }, "minimo": "completo" },
+      { "id": "automacao", "rotulo": "Automação de WhatsApp (fale com a gente)", "icone": "whatsapp", "se": { "pacote_igual": "gourmet" }, "e_algum": { "dor": ["cobranca"], "canais_tem": ["whatsapp"] }, "confirmar": true, "observacao": "pendência 9: no Gourmet é turbina ou já vem? Até a resposta, 'fale com a gente'." },
+      { "id": "contratos", "rotulo": "Contratos (incluso)", "icone": "nota", "se": { "negocio": ["servicos"], "pacote_em": ["completo", "premium"] }, "incluso": true },
+      { "id": "balanca", "rotulo": "Balança integrada", "icone": "venda", "se": { "negocio": ["mercado"] }, "incluso": true, "confirmar": true, "observacao": "pendência 13: em quais pacotes? Até a resposta, não diz '(inclusa)'." }
+    ],
+    "regra_minimo": "Turbina com 'minimo' sobe o pacote até o mínimo se ele estiver abaixo na ordem_pacotes. O Gourmet (pacote_fixo) não sobe nem desce e usa 'rotulo_no_gourmet' quando existir.",
+    "ordem_da_regra": ["base", "desce_para_basico", "sobe_para_premium", "turbinas sem 'incluso' (aplica o mínimo)", "turbinas 'incluso' (com o pacote já final)"]
+  },
+  "dores": {
+    "caixa": { "cartao": "Caixa furado?", "selo": "Caixa que fecha certo", "frase": "Cada forma de pagamento já somada. Você só confere a gaveta.", "video": { "id": "mG36BchA98g", "inicio": 71 } },
+    "estoque": { "cartao": "Estoque no olho?", "selo": "Estoque que bate", "frase": "Vendeu, baixou. A nota de compra atualiza custo, preço e estoque.", "video": { "id": "mG36BchA98g", "inicio": 283 } },
+    "nota": { "cartao": "Nota rejeitada?", "selo": "Nota sem dor de cabeça", "frase": "O sistema mostra o motivo e onde corrigir. A parte fiscal vem configurada.", "video": { "id": "OnidRiId4PE", "inicio": 77 } },
+    "cobranca": { "cartao": "Fiado esquecido?", "selo": "Dinheiro parado volta", "frase": "Quem deve, quanto e desde quando. A cobrança sai pelo WhatsApp da sua loja.", "video": { "id": "trX3cZBg-J0", "inicio": 51 } },
+    "sobrou": { "cartao": "Quanto sobrou?", "selo": "Você sabe quanto sobrou", "frase": "O painel mostra o que vendeu, o que sobrou e o que vence.", "video": { "id": "I4QLknfe_yY", "inicio": 0 } },
+    "pico": [
+      { "negocio": ["alimentacao", "delivery"], "cartao": "Pedido errado na cozinha?", "selo": "Pedido certo na cozinha", "frase": "O garçom lança na mesa e o pedido sai na cozinha e no bar.", "video": { "id": "nkt1XXq5AYM", "inicio": 113 } },
+      { "negocio": ["mercado"], "cartao": "Fila no pico?", "selo": "Fila andando", "frase": "O cliente passa no totem e o seu caixa fica livre.", "video": { "id": "lKTUNE41Wbo", "inicio": 57 } },
+      { "negocio": ["internet", "so_nota"], "cartao": "Fila no caixa?", "selo": "Fila andando", "frase": "Bipou, pagou, a nota saiu. A venda no caixa leva segundos.", "video": { "id": "mG36BchA98g", "inicio": 95 }, "observacao": "variante nova: nesses negócios a regra não soma a maquininha (TEF), então a frase não promete maquininha." },
+      { "cartao": "Fila no caixa?", "selo": "Fila andando", "frase": "O valor vai sozinho para a maquininha e a nota sai na hora.", "video": { "id": "mG36BchA98g", "inicio": 152 } }
+    ]
+  },
+  "videosDoNegocio": {
+    "loja": [{ "id": "mG36BchA98g", "inicio": 353, "legenda": "O sistema se adapta ao seu ramo" }],
+    "mercado": [{ "id": "lKTUNE41Wbo", "inicio": 0, "legenda": "PDV Totem: o cliente passa e paga sozinho" }],
+    "alimentacao": [{ "id": "hwVgXrbGw0g", "inicio": 0, "legenda": "Gourmet: restaurante e bar" }],
+    "delivery": [{ "id": "H7x7uiM1Fq4", "inicio": 0, "legenda": "iFood no automático" }],
+    "internet": [
+      { "se": { "canais_tem": ["catalogo"], "canais_sem": ["marketplaces"] }, "id": "GXko7xXw_ls", "inicio": 0, "legenda": "Catálogo on-line: a sua loja num link" },
+      { "id": "Id2-F8ENkx0", "inicio": 13, "legenda": "Marketplaces num painel só" }
+    ],
+    "servicos": [{ "id": "oY9yrr85Mu0", "inicio": 10, "legenda": "Contratos com cobrança todo mês" }],
+    "so_nota": [{ "id": "OnidRiId4PE", "inicio": 0, "legenda": "Nota fiscal em 3 passos" }]
+  },
+  "modulosDoPacote": {
+    "_leia": "ids de mapa-do-sistema.json que acendem no resultado (planos.md §8.3).",
+    "emissor": ["nota"],
+    "basico": ["venda", "estoque", "caixa", "nota", "painel"],
+    "completo": ["venda", "estoque", "caixa", "nota", "financeiro", "painel"],
+    "premium": ["venda", "estoque", "caixa", "nota", "financeiro", "automacao", "painel"],
+    "gourmet": ["venda", "estoque", "caixa", "nota", "painel"]
+  },
+  "extrasDoPacote": {
+    "gourmet": ["Mesas", "Comanda eletrônica", "Cozinha e bar", "Delivery e iFood"]
+  },
+  "resultado": {
+    "rotulo": "O seu pacote",
+    "valor": "Valor sob medida para o seu negócio. A proposta chega no seu WhatsApp.",
+    "botao": "Quero a proposta do meu pacote",
+    "refazer": "Refazer as respostas",
+    "linhaFinal": "Comece com o que precisa hoje e ative o resto quando crescer, sem trocar de sistema."
+  },
+  "mensagem": {
+    "_leia": "Linhas da mensagem do WhatsApp (planos.md §8.8), na ordem. A primeira linha e a origem vêm do linkComercial.",
+    "sufixoDaOrigem": "Monte o seu pacote",
+    "negocio": "Meu negócio",
+    "canais": "Onde vendo",
+    "dor": "O que mais me preocupa",
+    "porte": "Tamanho",
+    "pacote": "Pacote sugerido"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_leia": "Página /planos (planos.md §2 a §4): o ganho e o vídeo de cada cartão de pacote, a tabela de comparação e as turbinas. SEM PREÇO. Pacote = id de pacotes.json (nome, 'para quem' e o que vem — itens — saem de lá). Tabela aprovada como padrão em 02/12/2026 (pendência 8); célula 'fale' = '[CONFIRMAR]' do texto, que vai ao ar como 'Fale com a gente' (pendência 9). Turbina sem 'minimo' = pendência 11 (o site não diz pacote).",
+  "pacotes": {
+    "emissor": {
+      "ganho": "Nota em 3 passos",
+      "video": { "id": "OnidRiId4PE", "inicio": 0 }
+    },
+    "basico": {
+      "ganho": "O dia a dia organizado",
+      "video": { "id": "mG36BchA98g", "inicio": 71 }
+    },
+    "completo": {
+      "ganho": "Saber quanto sobra",
+      "video": { "id": "mG36BchA98g", "inicio": 392 }
+    },
+    "premium": {
+      "ganho": "O sistema trabalha por você",
+      "video": { "id": "trX3cZBg-J0", "inicio": 0 }
+    },
+    "gourmet": {
+      "ganho": "Casa cheia sem confusão",
+      "video": { "id": "hwVgXrbGw0g", "inicio": 0 }
+    }
+  },
+  "comparativo": {
+    "colunas": ["emissor", "basico", "completo", "premium", "gourmet"],
+    "legenda": { "sim": "vem no pacote", "turbina": "soma ao pacote quando você quiser", "nao": "não vem", "fale": "fale com a gente" },
+    "linhas": [
+      { "funcao": "Nota fiscal: NF-e, NFC-e e NFS-e", "valores": ["sim", "sim", "sim", "sim", "sim"] },
+      { "funcao": "Arquivos das notas para o contador todo mês", "valores": ["sim", "sim", "sim", "sim", "sim"] },
+      { "funcao": "Vendas e PDV (frente de caixa)", "valores": ["nao", "sim", "sim", "sim", "sim"] },
+      { "funcao": "Estoque, etiquetas e nota de compra", "valores": ["nao", "sim", "sim", "sim", "sim"] },
+      { "funcao": "Caixa: abertura e fechamento", "valores": ["nao", "sim", "sim", "sim", "sim"] },
+      { "funcao": "Orçamento e ordem de serviço", "valores": ["nao", "sim", "sim", "sim", "fale"] },
+      { "funcao": "Painel do Gestor", "valores": ["nao", "Vendas", "Completo", "Completo", "fale"] },
+      { "funcao": "Financeiro: contas, fluxo de caixa e DRE", "valores": ["nao", "nao", "sim", "sim", "fale"] },
+      { "funcao": "Boletos", "valores": ["nao", "nao", "sim", "sim", "fale"] },
+      { "funcao": "Contratos com cobrança todo mês", "valores": ["nao", "nao", "sim", "sim", "nao"] },
+      { "funcao": "Automação de WhatsApp", "valores": ["nao", "nao", "turbina", "sim", "fale"] },
+      { "funcao": "Mesas, comanda eletrônica, cozinha e bar", "valores": ["nao", "nao", "nao", "nao", "sim"] },
+      { "funcao": "Cardápio digital e iFood", "valores": ["nao", "nao", "turbina", "turbina", "sim"] },
+      { "funcao": "Maquininha integrada (TEF)", "valores": ["nao", "nao", "turbina", "turbina", "turbina"] },
+      { "funcao": "Marketplaces", "valores": ["nao", "nao", "turbina", "turbina", "nao"] },
+      { "funcao": "Catálogo on-line", "valores": ["nao", "nao", "turbina", "turbina", "nao"] },
+      { "funcao": "PDV Totem (autoatendimento)", "valores": ["nao", "nao", "turbina", "turbina", "nao"] }
+    ],
+    "nota": "Painel do Gestor \"Vendas\" mostra quanto você vendeu. O \"Completo\" mostra também quanto sobrou, quem te deve e o que vence."
+  },
+  "turbinas": [
+    { "id": "ifood", "nome": "iFood", "icone": "sacola", "texto": "O pedido entra sozinho e vira delivery, com nota, estoque e acerto do motoboy.", "minimo": "Completo (no Gourmet já vem)", "video": { "id": "H7x7uiM1Fq4", "inicio": 0 } },
+    { "id": "marketplaces", "nome": "Marketplaces", "icone": "globo", "texto": "Mercado Livre, Shopee e TikTok Shop num painel só, com um estoque e nota em lote.", "minimo": "Completo", "video": { "id": "Id2-F8ENkx0", "inicio": 13 } },
+    { "id": "catalogo", "nome": "Catálogo on-line", "icone": "celular", "texto": "A sua loja num link, com o preço e o estoque do sistema.", "minimo": "Completo", "video": { "id": "GXko7xXw_ls", "inicio": 65 } },
+    { "id": "tef", "nome": "Maquininha integrada (TEF)", "icone": "maquininha", "texto": "O valor vai sozinho para a maquininha Stone. Ninguém digita, ninguém erra.", "minimo": "Completo", "video": { "id": "mG36BchA98g", "inicio": 152 } },
+    { "id": "totem", "nome": "PDV Totem", "icone": "totem", "texto": "O cliente passa, paga e leva a nota, sem ninguém no caixa.", "minimo": "Completo", "video": { "id": "lKTUNE41Wbo", "inicio": 0 } },
+    { "id": "mobile", "nome": "App German Tech Mobile", "icone": "celular", "texto": "Venda, nota, pedido e ordem de serviço no celular. Funciona com o German Tech em nuvem.", "minimo": null, "confirmar": true, "video": { "id": "zQG1wOX-zOc", "inicio": 0 } }
+  ]
+}

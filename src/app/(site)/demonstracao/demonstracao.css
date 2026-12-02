@@ -1,0 +1,200 @@
+/* PÁGINA /demonstracao (campos e sanfona vêm de components/comercial/comercial.css). */
+@layer components {
+  /* ---------- abertura ---------- */
+  .gt-demo__pergunta { display: block; margin-bottom: 6px; color: #fff; font-weight: 800; }
+  .gt-demo__abertura-pe { display: grid; gap: 16px; margin-top: 28px; }
+  .gt-demo__prova { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+  .gt-demo__prova li { display: inline-flex; align-items: center; gap: 8px; font: 700 0.9375rem / 1.3 var(--font-sans); color: var(--lavanda-clara); }
+  .gt-demo__prova svg { width: 18px; height: 18px; flex: none; color: var(--lavanda-media); }
+  .gt-demo__cliente { margin: 0; font: var(--tipo-pequeno); color: var(--lavanda-suave); }
+
+  /* ---------- vídeo com capítulos ---------- */
+  .gt-demo-video { display: grid; gap: 24px; }
+  @media (min-width: 1024px) {
+    .gt-demo-video { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 36px; }
+  }
+  .gt-demo-video__player { display: grid; gap: 8px; scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
+  .gt-demo-video__aviso { margin: 0; font: var(--tipo-pequeno); color: var(--texto-secundario); }
+  .gt-demo-video__capitulos { display: grid; align-content: start; gap: 14px; }
+  .gt-demo-video__capitulos > h3 { margin: 0; }
+  .gt-demo-video__todos { border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--borda-suave); }
+  .gt-demo-video__todos summary {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font: 800 0.9375rem / 1.3 var(--font-sans);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .gt-demo-video__todos[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .gt-demo-video__todos .gt-capitulos { max-height: 360px; padding: 4px 6px 8px; overflow-y: auto; }
+
+  /* ---------- pedido ---------- */
+  .gt-demo__pedido {
+    display: grid;
+    grid-template-areas: "cabeca" "form" "contato";
+    gap: 28px;
+  }
+  @media (min-width: 1024px) {
+    .gt-demo__pedido {
+      grid-template-areas: "cabeca form" "contato form";
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 48px;
+      align-items: start;
+    }
+  }
+  .gt-demo__pedido-cabeca { grid-area: cabeca; display: grid; gap: 18px; }
+  .gt-demo__pedido-form { grid-area: form; }
+  .gt-demo__horario:empty { display: none; }
+  .gt-demo__horario > p {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--fundo-cartao);
+    box-shadow: inset 0 0 0 1px var(--borda-suave);
+    color: var(--texto);
+  }
+  .gt-demo__horario > p:empty { display: none; }
+
+  .gt-demo-form { display: grid; gap: 20px; padding: clamp(22px, 3vw, 36px); }
+  .gt-demo-form__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 640px) {
+    .gt-demo-form__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gt-demo-form .gt-campo__rotulo { color: #fff; }
+  .gt-demo-form__resumo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(234, 29, 44, 0.14);
+    box-shadow: inset 0 0 0 1.5px rgba(234, 29, 44, 0.65);
+    color: #fff;
+    font: 700 0.9375rem / 1.4 var(--font-sans);
+  }
+  .gt-demo-form__resumo svg { width: 20px; height: 20px; flex: none; color: #ff5a66; }
+  .gt-demo-form .gt-campo__erro svg { color: #ff5a66; }
+  .gt-demo-form__privacidade { margin: 0; font: var(--tipo-pequeno); color: var(--lavanda-suave); }
+  .gt-demo-form__enviar { justify-self: start; }
+  @media (max-width: 639px) {
+    .gt-demo-form__enviar,
+    .gt-demo-form .gt-acoes .gt-botao { width: 100%; }
+  }
+  .gt-demo-form__depois { margin: 0; font: var(--tipo-pequeno); color: var(--lavanda-suave); }
+  .gt-demo-form--pronto { justify-items: start; }
+  .gt-demo-form--pronto .gt-pequeno { color: var(--lavanda-suave); }
+  .gt-demo-form__selo {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    box-shadow: var(--sombra-chip);
+  }
+  .gt-demo-form__selo svg { width: 28px; height: 28px; }
+  .gt-demo-form__titulo-pronto { margin: 0; font: var(--tipo-subtitulo); font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem); color: #fff; }
+  .gt-demo-form__titulo-pronto:focus:not(:focus-visible) { outline: none; }
+  .gt-demo-form__corrigir {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--lavanda-suave);
+    font: 700 0.9375rem / 1 var(--font-sans);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .gt-demo__contato {
+    grid-area: contato;
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding: clamp(22px, 2.6vw, 30px);
+    border-radius: var(--raio-cartao);
+    background: var(--fundo-cartao);
+    box-shadow: 0 0 0 1px var(--borda-suave), 0 18px 44px rgba(20, 16, 31, 0.08);
+  }
+  .gt-demo__contato h3 { margin: 0; font: var(--tipo-subtitulo); color: var(--texto); }
+  .gt-demo__contato > p { margin: 0; color: var(--texto-secundario); font: 500 1rem / 1.55 var(--font-sans); }
+  .gt-demo__telefone {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    font: var(--tipo-numero);
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    letter-spacing: -0.01em;
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .gt-demo__telefone svg { width: 0.8em; height: 0.8em; flex: none; color: var(--marca-indigo); }
+  .gt-demo__telefone:hover { color: var(--marca-indigo); }
+  .gt-demo__contato-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .gt-demo__contato-lista li { display: flex; align-items: center; gap: 10px; font: 600 1rem / 1.4 var(--font-sans); color: var(--texto-secundario); }
+  .gt-demo__contato-lista svg { width: 18px; height: 18px; flex: none; color: var(--marca-indigo); }
+
+  /* ---------- o que acontece depois ---------- */
+  .gt-demo__depois { display: grid; gap: 28px; }
+  @media (min-width: 960px) {
+    .gt-demo__depois { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; gap: 56px; }
+    .gt-demo__depois > .gt-secao__cabeca { position: sticky; top: calc(var(--altura-cabecalho) + 32px); margin-bottom: 0; }
+  }
+  .gt-demo__horario-texto { display: flex; align-items: flex-start; gap: 10px; max-width: 44ch; margin: 22px 0 0; font: 600 1rem / 1.55 var(--font-sans); color: var(--texto-secundario); }
+  .gt-demo__horario-texto svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--texto-apoio); }
+  .gt-demo__passos { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  /* a corrente que liga os passos */
+  .gt-demo__passos::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--marca-indigo-medio), var(--marca-violeta-claro));
+    opacity: 0.55;
+  }
+  .gt-demo__passos li { position: relative; display: flex; align-items: flex-start; gap: 18px; }
+  .gt-demo__passo-num {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    font: 900 1.125rem / 1 var(--font-sans);
+    box-shadow: var(--sombra-chip);
+  }
+  .gt-demo__passos li > div {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--vidro-fundo);
+    box-shadow: inset 0 0 0 1.5px var(--vidro-borda);
+  }
+  .gt-demo__passos h3 { margin: 0 0 4px; font: 800 1.125rem / 1.3 var(--font-sans); color: #fff; }
+  .gt-demo__passos p { margin: 0; font: 600 1rem / 1.5 var(--font-sans); color: var(--lavanda-clara); }
+
+  /* ---------- perguntas ---------- */
+  .gt-demo__perguntas { display: grid; gap: 28px; }
+  @media (min-width: 960px) {
+    .gt-demo__perguntas { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: start; gap: 56px; }
+    .gt-demo__perguntas > .gt-secao__cabeca { margin-bottom: 0; }
+  }
+
+  /* ---------- fecho ---------- */
+  .gt-demo__fecho { display: grid; justify-items: center; gap: 28px; text-align: center; }
+  .gt-demo__fecho .gt-titulo { max-width: 24ch; }
+  .gt-demo__fecho-whats { margin: -8px 0 0; font: var(--tipo-pequeno); color: var(--lavanda-suave); }
+}

@@ -38,6 +38,16 @@ const DESENHOS = {
   facebook: '<path d="M14.5 21v-7.5h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.1 1.5-4.1 4.2v2.3H8.4v3.2h2.8V21"/>',
   video: '<rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/>',
   faisca: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  /* comercial (configurador e planos) */
+  talheres: '<path d="M5 3v5.5a2.5 2.5 0 0 0 5 0V3M7.5 3v18"/><path d="M18 21V3c-2.3 1.4-3.5 4.2-3.5 7.6V13H18"/>',
+  sacola: '<path d="M4.5 8h15l-1.1 11.6a1.6 1.6 0 0 1-1.6 1.4H7.2a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+  globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9s1.2-6.5 3.6-9z"/>',
+  ferramenta: '<path d="M14.5 3.6a5 5 0 0 0-4.8 6.6L3.9 16a2.2 2.2 0 0 0 3.1 3.1l5.8-5.8a5 5 0 0 0 6.6-4.8l-3 3-2.7-.7-.7-2.7z"/>',
+  maquininha: '<rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M9 13.5h.01M12 13.5h.01M15 13.5h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01M9.5 19h5"/>',
+  totem: '<rect x="5.5" y="2.5" width="13" height="13" rx="2"/><path d="M8.5 6.5h7M8.5 9.5h4.5M12 15.5v4.5M7.5 21h9"/>',
+  celular: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  computador: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
+  nuvem: '<path d="M7.5 19h10a4.5 4.5 0 0 0 .7-8.9A6.5 6.5 0 0 0 5.6 11.6 3.8 3.8 0 0 0 7.5 19z"/>',
 } as const;
 
 export type NomeIcone = keyof typeof DESENHOS;

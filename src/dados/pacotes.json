@@ -1,5 +1,5 @@
 {
-  "_leia": "Pacotes do jeito que o dono entende, SEM PREÇO (decisão 9). Nomes e conteúdo a confirmar (decisão 5 do plano); base: a cena de pacotes do vídeo de demonstração aprovado (capítulo 0:44 'Os módulos: Básico, Completo e Premium') e o TipoModuloSistema do sistema. As integrações não são pacote: aparecem como 'turbinas' que se somam (integracoes.json).",
+  "_leia": "Pacotes do jeito que o dono entende, SEM PREÇO (decisão 9). Itens = tabela aprovada como padrão em 02/12/2026 (planos.md §2): a página /planos lê daqui. Nomes e conteúdo a confirmar (decisão 5 do plano); base: a cena de pacotes do vídeo de demonstração aprovado (capítulo 0:44 'Os módulos: Básico, Completo e Premium') e o TipoModuloSistema do sistema. As integrações não são pacote: aparecem como 'turbinas' que se somam (integracoes.json).",
   "confirmar": true,
   "pacotes": [
     {
@@ -7,7 +7,7 @@
       "nome": "Emissor",
       "paraQuem": "Quem só precisa emitir nota",
       "resumo": "NF-e, NFC-e e NFS-e sem complicação",
-      "itens": ["Nota fiscal eletrônica (NF-e)", "Nota de consumidor (NFC-e)", "Nota de serviço (NFS-e)", "Parte fiscal configurada pela equipe"],
+      "itens": ["NF-e, NFC-e e NFS-e", "Parte fiscal configurada pela nossa equipe", "Arquivos das notas para o contador"],
       "baseDe": null,
       "video": { "id": "OnidRiId4PE", "inicio": 0 },
       "confirmar": true
@@ -17,7 +17,7 @@
       "nome": "Básico",
       "paraQuem": "Quem está começando a organizar",
       "resumo": "Vendas e PDV, estoque e produtos, caixa, orçamento e ordem de serviço",
-      "itens": ["Vendas e PDV", "Estoque e produtos", "Caixa", "Orçamento e ordem de serviço"],
+      "itens": ["Tudo do Emissor", "Vendas e PDV", "Estoque e produtos", "Caixa, orçamento e ordem de serviço"],
       "baseDe": null,
       "video": { "id": "mG36BchA98g", "inicio": 44 },
       "confirmar": true
@@ -27,7 +27,7 @@
       "nome": "Completo",
       "paraQuem": "Quem quer o negócio inteiro na mão",
       "resumo": "Tudo do Básico + financeiro, boletos e Painel do Gestor",
-      "itens": ["Tudo do Básico", "Financeiro: contas a pagar e a receber", "Boletos", "Painel do Gestor"],
+      "itens": ["Tudo do Básico", "Financeiro e boletos", "Painel do Gestor completo", "Contratos com cobrança todo mês"],
       "baseDe": "basico",
       "video": { "id": "mG36BchA98g", "inicio": 392 },
       "confirmar": true
@@ -37,7 +37,7 @@
       "nome": "Premium",
       "paraQuem": "Quem quer vender e cobrar no automático",
       "resumo": "Tudo do Completo + Automação de WhatsApp",
-      "itens": ["Tudo do Completo", "Automação de WhatsApp: cobrança, lembrete e campanha"],
+      "itens": ["Tudo do Completo", "Automação de WhatsApp: cobrança, lembrete de vencimento, aviso de pedido e campanha"],
       "baseDe": "completo",
       "video": { "id": "mG36BchA98g", "inicio": 428 },
       "confirmar": true,
@@ -48,7 +48,7 @@
       "nome": "Gourmet",
       "paraQuem": "Restaurante, bar, lanchonete, pizzaria, hamburgueria e cafeteria",
       "resumo": "Mesas, comanda eletrônica, cozinha e bar, delivery e iFood",
-      "itens": ["Mesas e comandas", "Comanda eletrônica no celular do garçom", "Pedido saindo na cozinha e no bar", "Delivery e iFood"],
+      "itens": ["Mesas e comanda eletrônica", "Cozinha e bar", "Delivery e iFood", "Cardápio digital"],
       "baseDe": null,
       "segmento": "gourmet",
       "video": { "id": "hwVgXrbGw0g", "inicio": 0 },
