@@ -67,7 +67,7 @@ function enviar(req, res, caminho, status = 200) {
   } else {
     cabecalhos["Cache-Control"] = "public, max-age=86400";
   }
-  const gzip = COMPRIMIR.has(ext) && /gzip/.test(req.headers["accept-encoding"] || "");
+  const gzip = COMPRIMIR.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   // corpo inteiro em memória (com Content-Length): nada de streaming que possa travar sob estrangulamento
   let corpo = readFileSync(caminho);
   if (gzip) {

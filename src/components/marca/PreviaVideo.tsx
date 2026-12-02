@@ -10,7 +10,7 @@ export type PropsPreviaVideo = {
   poster: string;
   largura?: number;
   altura?: number;
-  /** imagem de fundo no lugar do pôster (ex.: a capa do vídeo); o pôster continua como primeiro quadro do vídeo */
+  /** imagem de fundo no lugar do pôster (ex.: a capa do vídeo). Com fundo, o pôster NÃO vai no <video> (o navegador baixaria todos na carga, mesmo com preload="none"): o vídeo só aparece quando já está tocando */
   fundo?: ReactNode;
   /** conteúdo por cima (título, duração) */
   children?: ReactNode;
@@ -83,7 +83,7 @@ export function PreviaVideo({ src, poster, largura = 640, altura = 360, fundo, c
         // eslint-disable-next-line @next/next/no-img-element
         <img src={poster} alt="" width={largura} height={altura} loading="lazy" decoding="async" />
       )}
-      <video ref={video} muted playsInline loop preload="none" poster={fundo ? poster : undefined} aria-hidden="true" tabIndex={-1} width={largura} height={altura} />
+      <video ref={video} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} width={largura} height={altura} />
       {children && <div className="gt-previa__sobre">{children}</div>}
     </div>
   );
