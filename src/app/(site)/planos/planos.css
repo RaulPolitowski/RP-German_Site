@@ -4,7 +4,9 @@
   .gt-planos__pergunta-abertura { display: block; margin-bottom: 6px; color: #fff; font-weight: 800; }
   .gt-planos__abertura-pe { display: grid; gap: 18px; margin-top: 32px; }
   .gt-planos__abertura-texto { margin: 0; max-width: 60ch; font: var(--tipo-corpo); color: var(--lavanda-suave); }
-  .gt-planos__fila { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  /* grade de células fixas (não flex-wrap): o número de linhas depende só da largura, nunca da fonte (CLS) */
+  .gt-planos__fila { display: grid; grid-template-columns: repeat(auto-fill, 158px); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .gt-planos__fila .gt-chip { width: 100%; }
   .gt-planos__fila li {
     animation: gt-planos-fila var(--gt-mov-entrada) var(--gt-ease-expo) both;
     animation-delay: calc(260ms + var(--i, 0) * var(--gt-mov-escalonar));
@@ -20,7 +22,9 @@
   .gt-chip--gourmet .gt-chip__num { background: rgba(20, 16, 31, 0.16); }
 
   /* ---------- os cinco pacotes ---------- */
+  /* position: relative prende os textos de leitor de tela (absolutos) dentro da rolagem: sem isso eles alargam a página no celular */
   .gt-planos__trilho {
+    position: relative;
     margin-inline: calc(var(--margem) * -1);
     padding: 6px var(--margem) 20px;
     overflow-x: auto;
@@ -74,6 +78,12 @@
   }
   .gt-planos__ganho svg { width: 18px; height: 18px; flex: none; }
   .gt-planos__pacote-acoes { display: grid; gap: 8px; }
+  .gt-planos__pacote-acoes .gt-botao { gap: 8px; padding-inline: 12px; }
+  .gt-planos__pacote-acoes .gt-botao__extra { flex: none; white-space: nowrap; }
+  /* 5 cartões lado a lado: sem o tempo no botão (fica no nome acessível), para "Ver funcionando" caber numa linha */
+  @media (min-width: 1200px) {
+    .gt-planos__pacote-acoes .gt-botao__extra { display: none; }
+  }
   .gt-planos__sem-valor { display: flex; align-items: center; gap: 10px; margin: 24px 0 0; font: 700 1rem / 1.45 var(--font-sans); color: var(--texto-secundario); }
   .gt-planos__sem-valor svg { width: 20px; height: 20px; flex: none; color: var(--texto-apoio); }
 
@@ -90,6 +100,7 @@
   }
   .gt-planos__legenda li { display: flex; align-items: center; gap: 8px; }
   .gt-planos__tabela-rolagem {
+    position: relative;
     overflow-x: auto;
     border-radius: var(--raio-cartao);
     background: var(--fundo-cartao);
@@ -131,6 +142,19 @@
     box-shadow: 1px 0 0 var(--borda-suave);
   }
   .gt-planos__tabela tbody tr:last-child > * { border-bottom: 0; }
+  /* celular: coluna da função estreita, para caberem 2 pacotes na tela e o resto vir no deslize */
+  @media (max-width: 639px) {
+    .gt-planos__tabela { min-width: 600px; font-size: 0.875rem; }
+    .gt-planos__tabela th,
+    .gt-planos__tabela td { padding: 12px 8px; }
+    .gt-planos__tabela tr > :first-child { width: 136px; min-width: 136px; max-width: 136px; padding-left: 14px; }
+    .gt-planos__tabela thead th { font-size: 0.8125rem; letter-spacing: 0; }
+  }
+  .gt-planos__deslize { display: none; align-items: center; gap: 8px; margin: 0 0 12px; font: var(--tipo-pequeno); color: var(--texto-secundario); }
+  .gt-planos__deslize svg { width: 18px; height: 18px; color: var(--texto-apoio); }
+  @media (max-width: 899px) {
+    .gt-planos__deslize { display: flex; }
+  }
   @media (hover: hover) and (pointer: fine) {
     .gt-planos__tabela tbody tr:hover > * { background: color-mix(in srgb, var(--lavanda-clara) 55%, var(--fundo-cartao)); }
   }
@@ -237,6 +261,9 @@
   }
   .gt-planos__perguntas-apoio { max-width: 44ch; margin: 18px 0 0; font: var(--tipo-corpo); color: var(--texto-secundario); }
 }
+
+/* fora da camada: a regra global a { color: inherit } (base.css, sem camada) venceria a cor do chip-link */
+a.gt-chip.gt-chip--gourmet { color: var(--texto-sobre-claro); }
 
 @media (hover: hover) and (pointer: fine) {
   .gt-planos__turbina,

@@ -3,8 +3,15 @@
   /* ---------- abertura ---------- */
   .gt-demo__pergunta { display: block; margin-bottom: 6px; color: #fff; font-weight: 800; }
   .gt-demo__abertura-pe { display: grid; gap: 16px; margin-top: 28px; }
-  .gt-demo__prova { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
-  .gt-demo__prova li { display: inline-flex; align-items: center; gap: 8px; font: 700 0.9375rem / 1.3 var(--font-sans); color: var(--lavanda-clara); }
+  /* colunas fixas (não flex-wrap): quantas linhas a faixa ocupa não pode depender da fonte já ter chegado (CLS) */
+  .gt-demo__prova { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 640px) {
+    .gt-demo__prova { grid-template-columns: repeat(2, max-content); }
+  }
+  @media (min-width: 1180px) {
+    .gt-demo__prova { grid-template-columns: repeat(4, max-content); }
+  }
+  .gt-demo__prova li { display: flex; align-items: center; gap: 8px; font: 700 0.9375rem / 1.3 var(--font-sans); color: var(--lavanda-clara); white-space: nowrap; }
   .gt-demo__prova svg { width: 18px; height: 18px; flex: none; color: var(--lavanda-media); }
   .gt-demo__cliente { margin: 0; font: var(--tipo-pequeno); color: var(--lavanda-suave); }
 
@@ -29,7 +36,7 @@
     cursor: pointer;
   }
   .gt-demo-video__todos[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-  .gt-demo-video__todos .gt-capitulos { max-height: 360px; padding: 4px 6px 8px; overflow-y: auto; }
+  .gt-demo-video__todos .gt-capitulos { position: relative; max-height: 360px; padding: 4px 6px 8px; overflow-y: auto; }
 
   /* ---------- pedido ---------- */
   .gt-demo__pedido {

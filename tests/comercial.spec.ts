@@ -163,6 +163,18 @@ test.describe("configurador Monte o seu pacote", () => {
   });
 });
 
+test.describe("largura no celular", () => {
+  test("nada alarga a janela de layout (trilhos com rolagem própria prendem o que é absoluto)", async ({ page }, info) => {
+    test.skip(info.project.name !== "celular", "só no celular");
+    for (const caminho of ["/planos", "/demonstracao"]) {
+      await page.goto(caminho, { waitUntil: "load" });
+      const m = await page.evaluate(() => ({ janela: window.innerWidth, tela: document.documentElement.clientWidth, conteudo: document.documentElement.scrollWidth }));
+      expect(m.janela, `${caminho}: janela de layout = largura da tela`).toBe(m.tela);
+      expect(m.conteudo - m.tela, `${caminho}: sem sobra horizontal`).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
 test.describe("calculadora Quanto você perde hoje", () => {
   test("faz a conta com os números do dono, em pt-BR", async ({ page }) => {
     await page.goto("/planos#quanto-voce-perde-hoje", { waitUntil: "load" });

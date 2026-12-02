@@ -214,6 +214,10 @@ export default function Planos() {
             </li>
           </ul>
         </div>
+        <p className="gt-planos__deslize" aria-hidden="true">
+          Deslize a tabela para o lado e veja todos os pacotes
+          <Icone nome="seta" />
+        </p>
         <div className="gt-planos__tabela-rolagem" role="region" aria-labelledby="t-compare" tabIndex={0}>
           <table className="gt-planos__tabela">
             <caption className="sr-only">O que vem em cada pacote do German Tech, sem valores</caption>

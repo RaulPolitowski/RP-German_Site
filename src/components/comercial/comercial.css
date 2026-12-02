@@ -231,6 +231,16 @@
   .gt-config__opcoes--numeros .gt-config__textos { align-self: end; gap: 6px; }
   .gt-config__opcoes--numeros .gt-config__rotulo-opcao { font: 900 clamp(1.375rem, 1.1rem + 1vw, 2rem) / 1.05 var(--font-sans); }
   .gt-config__opcoes--numeros .gt-config__marca { align-self: start; }
+  /* celular: cartões mais compactos (a pergunta 1 cabe em menos rolagem) */
+  @media (max-width: 639px) {
+    .gt-config__palco { padding: 18px 14px 20px; }
+    .gt-config__opcao { gap: 11px; min-height: 58px; padding: 9px 10px 9px 9px; }
+    .gt-config__icone { width: 36px; height: 36px; border-radius: 10px; }
+    .gt-config__icone svg { width: 20px; height: 20px; }
+    .gt-config__marca { width: 22px; height: 22px; }
+    .gt-config__ajuda-opcao { line-height: 1.3; }
+    .gt-config__opcoes--numeros .gt-config__opcao { min-height: 88px; padding: 12px; }
+  }
 
   .gt-config__erro {
     display: flex;
@@ -483,11 +493,14 @@
     align-items: center;
     min-height: 52px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--gt-fundo-campo);
     box-shadow: inset 0 0 0 1.5px var(--borda-media);
     transition: box-shadow var(--gt-mov-micro) var(--gt-ease-saida);
   }
-  [data-tema="claro"] .gt-campo__caixa { background: #fff; }
+  /* fundo do campo pelo tema MAIS PRÓXIMO (um cartão escuro dentro de uma seção clara continua escuro) */
+  :root,
+  [data-tema="escuro"] { --gt-fundo-campo: rgba(255, 255, 255, 0.05); }
+  [data-tema="claro"] { --gt-fundo-campo: #fff; }
   .gt-campo__caixa:has(:focus-visible) { box-shadow: inset 0 0 0 2px var(--foco); outline: 3px solid var(--foco); outline-offset: 2px; }
   .gt-campo__entrada {
     flex: 1;
@@ -605,6 +618,14 @@
     box-shadow: var(--sombra-chip), 0 0 0 2px rgba(201, 196, 255, 0.75), 0 0 26px 4px rgba(124, 58, 237, 0.5);
   }
 }
+
+/*
+ * Fora da camada de propósito: base.css tem "a { color: inherit }" SEM camada, e regra
+ * sem camada vence qualquer @layer — o botão-link primário numa seção clara ficava com
+ * o texto escuro. Aqui ele volta ao branco da marca (vale para todo botão-link).
+ */
+a.gt-botao--primario { color: #fff; }
+a.gt-botao--secundario { color: var(--texto); }
 
 /* "menos movimento": estado final já, sem atraso (o global zera a duração, não o atraso) */
 @media (prefers-reduced-motion: reduce) {
