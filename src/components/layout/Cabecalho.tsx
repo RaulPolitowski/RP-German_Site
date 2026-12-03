@@ -7,24 +7,29 @@ import { Botao } from "@/components/marca/Botao";
 import { Icone } from "@/components/marca/Icone";
 import { Logo } from "@/components/marca/Logo";
 import { LINK_AREA_DO_CLIENTE, LINK_DEMONSTRACAO, MENU_PRINCIPAL } from "@/dados/navegacao";
-import { redes } from "@/lib/dados";
-import logos from "@/dados/logos-parceiros.json";
+// direto do contatos.json: o @/lib/dados levaria TODOS os dados do site (vídeos, FAQ...) para o JS do navegador
+import contatos from "@/dados/contatos.json";
 
-/** YouTube e Instagram no cabeçalho: o ícone OFICIAL de cada rede (sem recolorir; Instagram no mínimo de 29 px da Meta) */
+/**
+ * YouTube e Instagram no cabeçalho: o ícone OFICIAL de cada rede (sem recolorir; Instagram no
+ * mínimo de 29 px da Meta). Caminhos fixos de propósito: importar o logos-parceiros.json aqui
+ * (ou o @/lib/dados) levaria a lista inteira para o JS de todas as páginas. O Instagram usa a cópia leve do glifo
+ * oficial (scripts/gerar-icone-instagram-leve.mjs): o SVG oficial tem 57 KB.
+ */
 const REDES_DO_CABECALHO = [
-  { id: "youtube", icone: logos.logos["youtube-icone"].arquivo, largura: 36, altura: 25, rotulo: "Canal da German Tech no YouTube", dica: "Inscreva-se no nosso canal", link: (u: string) => `${u}?sub_confirmation=1` },
-  { id: "instagram", icone: logos.logos.instagram.arquivo, largura: 29, altura: 29, rotulo: "German Tech no Instagram", dica: "Siga a gente no Instagram", link: (u: string) => u },
+  { id: "youtube", icone: "/marca/parceiros/youtube-icone.svg", largura: 36, altura: 25, rotulo: "Canal da German Tech no YouTube", dica: "Inscreva-se no nosso canal", link: (u: string) => `${u}?sub_confirmation=1` },
+  { id: "instagram", icone: "/marca/parceiros/instagram-icone-96.png", largura: 29, altura: 29, rotulo: "German Tech no Instagram", dica: "Siga a gente no Instagram", link: (u: string) => u },
 ];
 function IconesDasRedes({ className, comNome }: { className: string; comNome?: boolean }) {
   return (
     <span className={className}>
       {REDES_DO_CABECALHO.map((r) => {
-        const rede = redes.find((x) => x.id === r.id);
+        const rede = contatos.redes.find((x) => x.id === r.id);
         if (!rede) return null;
         return (
           <a key={r.id} href={r.link(rede.url)} target="_blank" rel="noopener" aria-label={comNome ? undefined : `${r.rotulo} (abre em nova aba)`} data-rede={r.id} data-origem="cabecalho">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={r.icone} alt="" width={r.largura} height={r.altura} />
+            <img src={r.icone} alt="" width={r.largura} height={r.altura} decoding="async" />
             {/* balão ao passar o mouse (ou ao chegar pelo teclado): diz o que o clique faz */}
             {!comNome && (
               <span className="gt-cabecalho__dica" aria-hidden="true">
