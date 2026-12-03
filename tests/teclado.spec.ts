@@ -82,7 +82,8 @@ test.describe("teclado", () => {
   test("vídeo: nada do YouTube antes do clique; Enter liga o player", async ({ page }) => {
     const pedidos: string[] = [];
     page.on("request", (r) => {
-      if (/youtube|ytimg|googlevideo/.test(r.url())) pedidos.push(r.url());
+      // pelo SERVIDOR (o site tem arquivo próprio com "youtube" no nome, o ícone do cabeçalho)
+      if (/(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|youtu\.be)$/.test(new URL(r.url()).hostname)) pedidos.push(r.url());
     });
     await page.goto("/demonstracao", { waitUntil: "load" });
     await page.waitForTimeout(500);
