@@ -29,6 +29,8 @@ export const TAMANHOS_DA_PLACA = {
   trio: { largura: 74, altura: 30, area: 1400 },
   /** topo do cartão */
   media: { largura: 132, altura: 46, area: 3300 },
+  /** ícone de rede (YouTube, Instagram): placa quadrada com o espaço livre que as marcas pedem */
+  quadrada: { largura: 48, altura: 48, area: 2304 },
 } as const;
 
 /** largura × altura da logo para caber na placa com o mesmo peso visual das outras */

@@ -33,6 +33,7 @@ import { Secao } from "@/components/marca/Secao";
 import { Ganho } from "@/components/marca/pecas";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { redes, rota, videoPorId } from "@/lib/dados";
+import { ConviteRedes } from "@/components/blocos/ConviteRedes";
 import { aplicativo, siteWeb, videoObjeto } from "@/lib/jsonld";
 import { metadadosDaRota } from "@/lib/seo";
 
@@ -155,6 +156,11 @@ export default function Inicio() {
             </a>
           </div>
         </Secao>
+      </Suspense>
+
+      {/* 9b. ACOMPANHE A GERMAN TECH — convite ao canal do YouTube e ao Instagram */}
+      <Suspense fallback={null}>
+        <ConviteRedes origem="home" />
       </Suspense>
 
       {/* 10. MONTE O SEU PACOTE — o configurador (componente do agente de Planos) */}

@@ -26,6 +26,7 @@ import { normalizarBusca, semQuebraNoHifen } from "@/components/videos/texto";
 import { redes, rota } from "@/lib/dados";
 import { videoObjeto } from "@/lib/jsonld";
 import { metadadosDaRota } from "@/lib/seo";
+import { ConviteRedes } from "@/components/blocos/ConviteRedes";
 import { urlAbsoluta } from "@/lib/site";
 
 const CAMINHO = "/videos";
@@ -167,6 +168,7 @@ export default function Videos() {
       )}
 
       <AdiadoAteRolar />
+      <ConviteRedes origem="videos" />
       <Fecho publico="dois" origem="Vídeos · Fecho" />
     </>
   );

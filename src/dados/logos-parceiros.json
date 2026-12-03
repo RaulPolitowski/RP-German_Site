@@ -126,6 +126,20 @@
       "proporcao": 5.043,
       "fonte": "https://cresol.com.br/wp-content/uploads/2022/04/Horizontal-Principal.svg (página oficial de marca: https://cresol.com.br/marca/)",
       "observacao": "Logo oficial \"Horizontal Principal\" da página de marca da Cresol: verde #005942 e laranja #EF7D00. A Cresol avisa que, ao baixar, o uso deve seguir o manual da marca (Cresol_Brandbook_Final_Alta.pdf, na mesma página)."
+    },
+    "youtube-icone": {
+      "nome": "YouTube",
+      "arquivo": "/marca/parceiros/youtube-icone.svg",
+      "proporcao": 1.429,
+      "fonte": "https://brand.youtube/youtube-icon — pacote oficial https://www.gstatic.com/marketing-cms/78/29/3e68a1414bb28d0b7e47b44c3c91/youtube-icon.zip, arquivo YouTube_Icon/Digital/01 Red/yt_icon_red_digital.ai (vetor convertido para SVG)",
+      "observacao": "Ícone oficial (botão de play) vermelho #FF0033 com o triângulo branco. Regras do brand.youtube: não alterar; o triângulo do ícone vermelho é sempre branco (as versões preta e branca, com o triângulo vazado, são para quando o vermelho não aparece bem); espaço livre mínimo = o tamanho do triângulo; a página informa altura mínima de 100 px no digital. É o ícone que o YouTube pede para divulgar o canal (\"ícone + @canal\") e para usar junto de outros ícones de redes sociais."
+    },
+    "instagram": {
+      "nome": "Instagram",
+      "arquivo": "/marca/parceiros/instagram.svg",
+      "proporcao": 1,
+      "fonte": "Pacote oficial da Meta IG_brand_asset_pack_2023.zip (https://www.meta.com/pt-br/brand/resources/instagram/instagram-brand/), arquivo 01 Static Glyph/01 Gradient Glyph/Instagram_Glyph_Gradient.svg",
+      "observacao": "Glifo oficial do Instagram com o degradê oficial. No arquivo da Meta o desenho é vetorial (recorte) e o degradê é uma imagem PNG embutida de 2497 px (10,9 MB); aqui o recorte vetorial é o mesmo e o degradê foi só recortado na parte visível e regravado em JPEG de 900 px (o SVG ficou com ~55 KB), sem mudar as cores — conferido lado a lado com o PNG oficial. As cores listadas foram medidas no PNG oficial (roxo no alto à esquerda → rosa → laranja → amarelo embaixo à esquerda); o degradê é imagem, não dá para refazer com cores chapadas. É o único SVG do kit com imagem embutida (data:image/jpeg em base64, nada executável). Regras da Meta: usar só os arquivos do Brand Resource Center; não alterar, girar ou redesenhar o glifo; não recolorir o degradê (as versões oficiais são o degradê, preto e branco — a Meta recomenda preto ou branco quando o degradê não couber); tamanho mínimo 29×29 px; espaço livre em volta = metade do tamanho do glifo; o Instagram não pode ser o elemento de maior destaque nem sugerir parceria; escrever \"Instagram\" com I maiúsculo, sem abreviar (\"Insta\"); citar outras redes junto só numa chamada genérica do tipo \"Siga-nos\". Dúvida: as regras de tamanho mínimo, espaço livre e cor vêm da seção \"Elementos da marca\" da Meta, que não abre para leitura automática — conferi pelos resultados da busca nas páginas oficiais."
     }
   }
 }

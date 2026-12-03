@@ -798,6 +798,56 @@
   }
   .gt-fecho__cartao > .gt-fecho__texto { margin-bottom: 18px; }
 
+  /* ===================== CONVITE ÀS REDES (YouTube e Instagram) ===================== */
+  .gt-redes-convite__cabeca {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    max-width: 760px;
+    margin: 0 auto clamp(28px, 4vw, 48px);
+    text-align: center;
+  }
+  .gt-redes-convite__apoio { margin: 0; font: var(--tipo-corpo); color: var(--lavanda-suave); }
+  .gt-redes-convite__cartoes {
+    display: grid;
+    gap: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  @media (min-width: 900px) {
+    .gt-redes-convite__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gt-redes-cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(22px, 3vw, 32px);
+  }
+  .gt-redes-cartao--youtube { box-shadow: 0 0 0 1px rgba(255, 0, 51, 0.35), 0 28px 70px -36px rgba(255, 0, 51, 0.55); }
+  .gt-redes-cartao--instagram { box-shadow: 0 0 0 1px rgba(214, 41, 118, 0.35), 0 28px 70px -36px rgba(150, 47, 191, 0.6); }
+  .gt-redes-cartao__topo { display: flex; align-items: center; gap: 16px; }
+  .gt-redes-cartao__nome { margin: 0; font: 900 clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem) / 1.15 var(--font-sans); color: #fff; }
+  .gt-redes-cartao__usuario { margin: 2px 0 0; font: 700 0.9375rem / 1.3 var(--font-mono); color: var(--lavanda-media); }
+  .gt-redes-cartao__texto { margin: 0; font: 600 1.0313rem / 1.5 var(--font-sans); color: var(--lavanda-suave); }
+  .gt-redes-cartao__capas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gt-redes-cartao__capas li { overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px rgba(139, 133, 255, 0.28), 0 14px 30px -18px rgba(4, 2, 18, 0.9); }
+  .gt-redes-cartao__capas img { display: block; width: 100%; height: auto; }
+  /* YouTube: a capa principal grande à esquerda, as outras duas empilhadas (mesmo peso dos Reels) */
+  .gt-redes-cartao__capas--video { grid-template-columns: 2fr 1fr; }
+  .gt-redes-cartao__capas--video li { aspect-ratio: 16 / 9; }
+  .gt-redes-cartao__capas--video li:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .gt-redes-cartao__capas--reel { max-width: 360px; }
+  .gt-redes-cartao__capas--reel li { aspect-ratio: 9 / 16; }
+  .gt-redes-cartao__capas li :is(img, picture) { width: 100%; height: 100%; object-fit: cover; }
+  .gt-redes-cartao__botao { margin-top: auto; align-self: stretch; justify-content: center; }
+
   /* ===================== LOGO DE PARCEIRO (placa branca) ===================== */
   /* a logo oficial vem feita para fundo branco: a placa leva o branco aos dois temas */
   .gt-logo-parceiro {
@@ -818,6 +868,7 @@
   .gt-logo-parceiro--mini { padding: 3px 7px; border-radius: 7px; }
   .gt-logo-parceiro--pequena { padding: 6px 9px; border-radius: 10px; }
   .gt-logo-parceiro--trio { padding: 6px 8px; border-radius: 10px; }
+  .gt-logo-parceiro--quadrada { padding: 12px; border-radius: 16px; }
   .gt-logos-parceiros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   /* produto da casa na mesma placa: ícone índigo + nome em tinta da marca */
   .gt-placa-da-casa {
