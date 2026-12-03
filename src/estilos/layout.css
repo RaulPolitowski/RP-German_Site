@@ -58,6 +58,89 @@
   }
   .gt-cabecalho__marca .gt-logo { --logo-largura: 150px; }
   .gt-cabecalho__acoes { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  /* YouTube e Instagram no cabeçalho (ícones oficiais). Só a partir de 1366 px: abaixo disso o
+     cabeçalho já está cheio (menu + Área do cliente + botão) e os ícones ficam no menu "Menu".
+     Para caberem sem apertar nada, o cabeçalho fica um pouco mais largo ali. */
+  .gt-cabecalho__redes {
+    display: none;
+    flex: none;
+    align-items: center;
+    gap: 0;
+    margin-left: 4px;
+    padding-left: 8px;
+    border-left: 1px solid rgba(139, 133, 255, 0.24);
+  }
+  .gt-cabecalho__redes a {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 44px;
+    border-radius: 12px;
+    transition: background-color 160ms;
+  }
+  .gt-cabecalho__redes img { flex: none; max-width: none; }
+  .gt-cabecalho__redes a:hover,
+  .gt-cabecalho__redes a:focus-visible { background: rgba(139, 133, 255, 0.16); }
+  /* balão explicativo: abre para baixo e alinhado pela direita (os ícones ficam na ponta da tela) */
+  .gt-cabecalho__dica {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -6px;
+    z-index: 70;
+    display: grid;
+    gap: 3px;
+    width: max-content;
+    padding: 10px 14px 11px;
+    border-radius: 12px;
+    background: #f5f0ff;
+    box-shadow: 0 14px 34px rgba(5, 4, 15, 0.45), 0 0 0 1px rgba(139, 133, 255, 0.35);
+    color: #14101f;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 160ms, transform 160ms, visibility 160ms;
+    pointer-events: none;
+  }
+  .gt-cabecalho__dica::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 21px;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: #f5f0ff;
+    transform: rotate(45deg);
+  }
+  .gt-cabecalho__dica strong { font: 800 0.9375rem / 1.2 var(--font-sans); }
+  .gt-cabecalho__dica small { font: 600 0.75rem / 1.3 var(--font-mono); color: #4f46e5; }
+  .gt-cabecalho__redes a:focus-visible .gt-cabecalho__dica { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) {
+    .gt-cabecalho__redes a:hover .gt-cabecalho__dica { opacity: 1; visibility: visible; transform: none; }
+  }
+  @media (min-width: 1366px) {
+    .gt-cabecalho__redes { display: inline-flex; }
+    .gt-cabecalho__barra { max-width: calc(var(--largura-larga) + 140px); }
+  }
+  .gt-menu-celular__redes { display: grid; gap: 8px; }
+  .gt-menu-celular__redes a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: rgba(139, 133, 255, 0.1);
+    color: #fff;
+    font: 700 1rem / 1.2 var(--font-sans);
+    text-decoration: none;
+  }
+  .gt-menu-celular__grupo--redes { margin-top: 28px; }
+  /* caixa igual para os dois ícones (36×29, sem distorcer): os nomes ficam alinhados */
+  .gt-menu-celular__redes img { flex: none; width: 36px; height: 29px; object-fit: contain; }
+  .gt-menu-celular__redes small { display: block; font: 600 0.8125rem / 1.3 var(--font-mono); color: var(--lavanda-media); }
 
   .gt-nav { display: none; }
   .gt-nav > ul { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -160,6 +243,16 @@
     .gt-nav { display: block; margin-inline: auto; }
     .gt-cabecalho__acoes { margin-left: 0; }
     .gt-menu-botao { display: none; }
+    /* menu completo é justo: margem lateral menor e nenhum ícone encolhe (antes o botão quebrava
+       em 2 linhas e o ícone da Área do cliente sumia entre 1180 e 1365 px) */
+    .gt-cabecalho__barra { padding-inline: 32px; }
+    .gt-link-cliente svg,
+    .gt-nav__gatilho svg { flex: none; }
+  }
+  @media (min-width: 1180px) and (max-width: 1365px) {
+    .gt-nav__link,
+    .gt-nav__gatilho { padding-inline: 9px; }
+    .gt-link-cliente { padding-inline: 8px; }
   }
   @media (max-width: 379px) {
     .gt-cabecalho__marca .gt-logo { --logo-largura: 132px; }

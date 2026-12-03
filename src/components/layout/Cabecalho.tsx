@@ -7,6 +7,43 @@ import { Botao } from "@/components/marca/Botao";
 import { Icone } from "@/components/marca/Icone";
 import { Logo } from "@/components/marca/Logo";
 import { LINK_AREA_DO_CLIENTE, LINK_DEMONSTRACAO, MENU_PRINCIPAL } from "@/dados/navegacao";
+import { redes } from "@/lib/dados";
+import logos from "@/dados/logos-parceiros.json";
+
+/** YouTube e Instagram no cabeçalho: o ícone OFICIAL de cada rede (sem recolorir; Instagram no mínimo de 29 px da Meta) */
+const REDES_DO_CABECALHO = [
+  { id: "youtube", icone: logos.logos["youtube-icone"].arquivo, largura: 36, altura: 25, rotulo: "Canal da German Tech no YouTube", dica: "Inscreva-se no nosso canal", link: (u: string) => `${u}?sub_confirmation=1` },
+  { id: "instagram", icone: logos.logos.instagram.arquivo, largura: 29, altura: 29, rotulo: "German Tech no Instagram", dica: "Siga a gente no Instagram", link: (u: string) => u },
+];
+function IconesDasRedes({ className, comNome }: { className: string; comNome?: boolean }) {
+  return (
+    <span className={className}>
+      {REDES_DO_CABECALHO.map((r) => {
+        const rede = redes.find((x) => x.id === r.id);
+        if (!rede) return null;
+        return (
+          <a key={r.id} href={r.link(rede.url)} target="_blank" rel="noopener" aria-label={comNome ? undefined : `${r.rotulo} (abre em nova aba)`} data-rede={r.id} data-origem="cabecalho">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={r.icone} alt="" width={r.largura} height={r.altura} />
+            {/* balão ao passar o mouse (ou ao chegar pelo teclado): diz o que o clique faz */}
+            {!comNome && (
+              <span className="gt-cabecalho__dica" aria-hidden="true">
+                <strong>{r.dica}</strong>
+                <small>{rede.usuario} · abre em nova aba</small>
+              </span>
+            )}
+            {comNome && (
+              <span>
+                {r.id === "youtube" ? "YouTube" : "Instagram"} <small>{rede.usuario}</small>
+                <span className="sr-only"> (abre em nova aba)</span>
+              </span>
+            )}
+          </a>
+        );
+      })}
+    </span>
+  );
+}
 
 /**
  * Cabeçalho fixo (sticky), sempre escuro: logo, menu, "Área do cliente" e o
@@ -52,6 +89,7 @@ export function Cabecalho() {
           <Botao href={LINK_DEMONSTRACAO.href} tamanho="pequeno" className="gt-cabecalho__cta">
             {LINK_DEMONSTRACAO.rotulo}
           </Botao>
+          <IconesDasRedes className="gt-cabecalho__redes" />
           <MenuCelular
             cabeca={
               <a className="gt-cabecalho__marca" href="/" aria-label="German Tech — página inicial">
@@ -91,6 +129,10 @@ export function Cabecalho() {
                     )}
                   </ul>
                 </div>
+              </div>
+              <div className="gt-menu-celular__grupo gt-menu-celular__grupo--redes">
+                <h2 className="gt-rotulo">Siga a German Tech</h2>
+                <IconesDasRedes className="gt-menu-celular__redes" comNome />
               </div>
               <div className="gt-menu-celular__acoes">
                 <Botao href={LINK_DEMONSTRACAO.href} tamanho="grande" bloco>

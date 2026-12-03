@@ -71,6 +71,11 @@ export default function Inicio() {
         <FaixaDeProva />
       </Suspense>
 
+      {/* 2b. ACOMPANHE A GERMAN TECH — convite ao canal do YouTube e ao Instagram, logo na 2ª tela */}
+      <Suspense fallback={null}>
+        <ConviteRedes origem="home" />
+      </Suspense>
+
       {/* 3. QUAL É O SEU NEGÓCIO? */}
       <Suspense fallback={null}>
         <Portas />
@@ -156,11 +161,6 @@ export default function Inicio() {
             </a>
           </div>
         </Secao>
-      </Suspense>
-
-      {/* 9b. ACOMPANHE A GERMAN TECH — convite ao canal do YouTube e ao Instagram */}
-      <Suspense fallback={null}>
-        <ConviteRedes origem="home" />
       </Suspense>
 
       {/* 10. MONTE O SEU PACOTE — o configurador (componente do agente de Planos) */}
