@@ -14,7 +14,7 @@ export type DefinicaoDeTela = {
 
 export const TELAS = {
   painel: { nome: "painel-do-gestor-computador", lados: [640, 960, 1440], largura: 1440, altura: 660 },
-  painelCelular: { nome: "painel-do-gestor-celular", lados: [640, 960, 1000], largura: 470, altura: 1000 },
+  painelCelular: { nome: "painel-do-gestor-novo-celular", lados: [640, 960, 1000], largura: 470, altura: 1000 },
   financeiro: { nome: "financeiro-contas-e-fluxo-de-caixa", lados: [640, 960, 1440], largura: 1440, altura: 660 },
   automacao: { nome: "automacao-de-whatsapp-resultados", lados: [640, 960, 1440], largura: 1440, altura: 720 },
 } satisfies Record<string, DefinicaoDeTela>;

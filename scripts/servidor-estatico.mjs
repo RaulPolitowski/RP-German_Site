@@ -6,7 +6,7 @@
  *   /planos  → planos.html   (try_files $uri $uri.html $uri/ =404)
  *   /videos/x → videos/x.html
  *   inexistente → 404.html com status 404 (nada de "soft-404")
- *   gzip para texto, cache longo em /_next/static, HTML sem cache.
+ *   gzip para texto, cache longo em /_next/static e /fontes, o resto sem cache.
  * Sem dependências. Uso: node scripts/servidor-estatico.mjs --porta 3101 [--pasta out]
  */
 import { createServer } from "node:http";
@@ -62,10 +62,10 @@ function enviar(req, res, caminho, status = 200) {
   const cabecalhos = { "Content-Type": TIPOS[ext] || "application/octet-stream", "X-Content-Type-Options": "nosniff" };
   if (req.url.startsWith("/_next/static/") || req.url.startsWith("/fontes/")) {
     cabecalhos["Cache-Control"] = "public, max-age=31536000, immutable";
-  } else if (ext === ".html") {
-    cabecalhos["Cache-Control"] = "no-cache";
   } else {
-    cabecalhos["Cache-Control"] = "public, max-age=86400";
+    // igual ao "location /" do nginx: HTML, mídia e o resto sempre conferem se mudou.
+    // (Com cache de 1 dia aqui, a prévia mostrava a imagem velha depois de trocada.)
+    cabecalhos["Cache-Control"] = "no-cache";
   }
   const gzip = COMPRIMIR.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   // corpo inteiro em memória (com Content-Length): nada de streaming que possa travar sob estrangulamento

@@ -190,16 +190,16 @@
       ],
       "paginasFuturas": [],
       "capa": {
-        "avif640": "/midia/videos/demonstracao-completa/capa-640.avif",
-        "avif1280": "/midia/videos/demonstracao-completa/capa-1280.avif",
-        "webp640": "/midia/videos/demonstracao-completa/capa-640.webp",
-        "webp1280": "/midia/videos/demonstracao-completa/capa-1280.webp",
+        "avif640": "/midia/videos/demonstracao-completa/capa-rosto-640.avif",
+        "avif1280": "/midia/videos/demonstracao-completa/capa-rosto-1280.avif",
+        "webp640": "/midia/videos/demonstracao-completa/capa-rosto-640.webp",
+        "webp1280": "/midia/videos/demonstracao-completa/capa-rosto-1280.webp",
         "largura": 1280,
         "altura": 720
       },
       "previa": {
-        "src": "/midia/videos/demonstracao-completa/previa-4s.mp4",
-        "poster": "/midia/videos/demonstracao-completa/poster.webp",
+        "src": "/midia/videos/demonstracao-completa/previa-abertura-4s.mp4",
+        "poster": "/midia/videos/demonstracao-completa/poster-abertura.webp",
         "largura": 640,
         "altura": 360
       },
