@@ -7,3 +7,8 @@ export function normalizarBusca(texto: string): string {
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
+
+/** "Catálogo on-line" sem quebrar a linha no hífen (troca pelo hífen que não quebra, U+2011). */
+export function semQuebraNoHifen(texto: string): string {
+  return texto.replace(/-/g, "\u2011");
+}

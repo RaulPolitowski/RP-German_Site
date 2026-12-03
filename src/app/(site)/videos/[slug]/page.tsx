@@ -9,6 +9,7 @@
  * O vídeo do upgrade fala com quem JÁ é cliente: fica fora do Google e fecha
  * com "Chamar a equipe".
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "@/components/videos/videos.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -96,7 +97,7 @@ export default async function PaginaDoVideo({ params }: { params: Promise<Params
         </div>
       </Secao>
 
-      <Secao nome="o-que-voce-ve" tema="claro" fundo="papel" rotuladaPor="t-ganho">
+      <Secao nome="o-que-voce-ve" tema="claro" fundo="papel" rotuladaPor="t-ganho" className="gt-adiado">
         <div className="gt-pv-dor">
           <div className="gt-pv-dor__texto">
             <CartaoDor>{ed.pergunta}</CartaoDor>
@@ -120,7 +121,8 @@ export default async function PaginaDoVideo({ params }: { params: Promise<Params
             <CartaoVidro rotulo="Para quem é" style={{ display: "grid", gap: 18 }}>
               <p className="gt-pv-lado__para-quem">{ed.paraQuem}</p>
               <div className="gt-acoes">
-                {cliente ? (
+                <AdiadoAteRolar />
+      {cliente ? (
                   <Botao
                     href={linkComercial(`${origem} · Upgrade`, "Já sou cliente e quero fazer o upgrade para o Completo.")}
                     externo
@@ -158,7 +160,7 @@ export default async function PaginaDoVideo({ params }: { params: Promise<Params
         </div>
       </Secao>
 
-      <Secao nome="transcricao" rotuladaPor="t-transcricao">
+      <Secao nome="transcricao" rotuladaPor="t-transcricao" className="gt-adiado">
         <div className="gt-secao__cabeca" style={{ marginBottom: 24 }}>
           <TituloCena id="t-transcricao" rotulo="Transcrição" linhaFina="O texto do vídeo, do jeito que ele é falado, com o capítulo de cada parte.">
             O que o vídeo diz
@@ -168,7 +170,7 @@ export default async function PaginaDoVideo({ params }: { params: Promise<Params
         <p className="gt-pv-nota">{notaDoVideo(v)}</p>
       </Secao>
 
-      <Secao nome="relacionados" fundo="cartao" rotuladaPor="t-relacionados">
+      <Secao nome="relacionados" fundo="cartao" rotuladaPor="t-relacionados" className="gt-adiado">
         <div className="gt-secao__cabeca" style={{ marginBottom: 28 }}>
           <TituloCena id="t-relacionados" rotulo="Continue assistindo">
             Veja também
@@ -177,7 +179,7 @@ export default async function PaginaDoVideo({ params }: { params: Promise<Params
         <ul className="gt-pv-relacionados">
           {relacionados(v).map((r) => (
             <li key={r.slug}>
-              <CartaoDaBiblioteca video={r} />
+              <CartaoDaBiblioteca video={r} semPrevia />
             </li>
           ))}
         </ul>

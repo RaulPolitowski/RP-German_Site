@@ -6,6 +6,7 @@
  * do meio da linha do tempo (51), CNPJ, CEP e link do mapa (30, 31), o link
  * das novidades (33) e o número de pessoas da equipe (4). LocalBusiness aqui.
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "./sobre.css";
 import { Fecho } from "@/components/blocos/Fecho";
 import { Trilha } from "@/components/blocos/Trilha";
@@ -75,7 +76,7 @@ export default function Sobre() {
               nome="equipe-geral-15-anos"
               moldura
               prioridade
-              sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, 100vw"
+              sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, (min-width: 640px) 92vw, 340px"
               legenda="A equipe reunida nos 15 anos da German Tech, em fevereiro de 2025."
             />
           </div>
@@ -88,7 +89,7 @@ export default function Sobre() {
         </h2>
         <ul className="gt-numeros">
           <li>
-            <CartaoClaro rotulo="No mercado" valor="Desde 2010" icone="medalha" nota="Fundada em 17 de fevereiro de 2010, em Toledo (PR)." />
+            <CartaoClaro rotulo="No mercado desde" valor="2010" icone="medalha" nota="Fundada em 17 de fevereiro de 2010, em Toledo (PR)." />
           </li>
           {empresas && (
             <li>
@@ -101,12 +102,12 @@ export default function Sobre() {
             </li>
           )}
           <li>
-            <CartaoClaro rotulo="Suporte" valor="Até as 22h" icone="relogio" nota="Todos os dias, inclusive fim de semana e feriado." />
+            <CartaoClaro rotulo="Suporte até as" valor="22h" icone="relogio" nota="Todos os dias, inclusive fim de semana e feriado." />
           </li>
         </ul>
       </Secao>
 
-      <Secao nome="historia" rotuladaPor="t-historia">
+      <Secao nome="historia" rotuladaPor="t-historia" className="gt-adiado">
         <div className="gt-historia">
           <div className="gt-historia__texto">
             <TituloCena id="t-historia" rotulo="História" className="mb-6">
@@ -149,7 +150,7 @@ export default function Sobre() {
         </div>
       </Secao>
 
-      <Secao nome="equipe" fundo="cartao" rotuladaPor="t-equipe">
+      <Secao nome="equipe" fundo="cartao" rotuladaPor="t-equipe" className="gt-adiado">
         <div className="gt-secao__cabeca">
           <TituloCena
             id="t-equipe"
@@ -176,14 +177,14 @@ export default function Sobre() {
           Na equipe tem formados em sistemas de informação, direito, contabilidade, economia e administração.
         </p>
         <div className="gt-mosaico">
-          <Foto nome="equipe-suporte-1" sizes="(min-width: 900px) 40vw, 50vw" />
-          <Foto nome="equipe-suporte-3" className="gt-foto--alta" sizes="(min-width: 900px) 27vw, 100vw" />
-          <Foto nome="equipe-suporte-2" sizes="(min-width: 900px) 33vw, 50vw" />
-          <Foto nome="equipe-suporte-4" sizes="(min-width: 900px) 40vw, 50vw" />
+          <Foto nome="equipe-suporte-1" className="gt-foto--grande" sizes="(min-width: 1200px) 520px, (min-width: 900px) 42vw, 100vw" />
+          <Foto nome="equipe-suporte-3" className="gt-foto--alta" sizes="(min-width: 1200px) 300px, (min-width: 900px) 24vw, 100vw" />
+          <Foto nome="equipe-suporte-2" sizes="(min-width: 1200px) 400px, (min-width: 900px) 32vw, 50vw" />
+          <Foto nome="equipe-suporte-4" sizes="(min-width: 1200px) 400px, (min-width: 900px) 32vw, 50vw" />
         </div>
       </Secao>
 
-      <Secao nome="jeito" tema="claro" fundo="papel" rotuladaPor="t-jeito">
+      <Secao nome="jeito" tema="claro" fundo="papel" rotuladaPor="t-jeito" className="gt-adiado">
         <div className="gt-secao__cabeca">
           <TituloCena id="t-jeito" rotulo="O nosso jeito">
             Cinco coisas que <Ganho>não mudam</Ganho>
@@ -225,6 +226,7 @@ export default function Sobre() {
         </CartaoVidro>
       </Secao>
 
+      <AdiadoAteRolar />
       <Fecho publico="novos" origem="Sobre · Fecho" />
     </>
   );

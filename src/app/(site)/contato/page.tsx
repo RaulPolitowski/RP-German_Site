@@ -6,6 +6,7 @@
  * e-mail comercial, qualidade, Facebook, CEP/CNPJ, mapa e o aviso contra golpe
  * (pendências 27, 28, 30–32). Texto: C:\temp\site-2027\conteudo\contato.md.
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "./contato.css";
 import { AvisoDeHorario } from "@/components/blocos/AvisoDeHorario";
 import { CabecaDePagina } from "@/components/blocos/CabecaDePagina";
@@ -82,9 +83,9 @@ export default function Contato() {
 
       {zapComercial && (
         <Secao nome="comercial" espaco="compacta" rotuladaPor="t-comercial">
-          <CartaoVidro className="gt-contato-comercial" rotulo="Comercial // ainda não é cliente">
+          <CartaoVidro className="gt-contato-comercial">
             <div className="gt-contato-comercial__texto">
-              <TituloCena id="t-comercial" tamanho="secao">
+              <TituloCena id="t-comercial" tamanho="secao" rotulo="Comercial // ainda não é cliente">
                 Quer <Ganho>conhecer o sistema</Ganho>?
               </TituloCena>
               <p>Demonstração, proposta e dúvidas sobre os pacotes.</p>
@@ -173,7 +174,8 @@ export default function Contato() {
         </p>
       </Secao>
 
-      <Secao nome="mais" espaco="compacta" rotuladaPor="t-mais">
+      <AdiadoAteRolar />
+      <Secao nome="mais" espaco="compacta" rotuladaPor="t-mais" className="gt-adiado">
         <h2 id="t-mais" className="sr-only">
           Endereço, redes e vagas
         </h2>

@@ -3,10 +3,16 @@
   .gt-atalhos {
     display: grid;
     gap: clamp(14px, 1.8vw, 20px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  @media (min-width: 640px) {
+    .gt-atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .gt-atalhos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   .gt-atalho {
     display: grid;
@@ -39,10 +45,27 @@
   }
   .gt-upgrade__acao { display: grid; gap: 18px; justify-items: start; }
 
-  .gt-horarios { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .gt-horarios { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 760px) {
+    .gt-horarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .gt-horario { display: grid; gap: 6px; height: 100%; }
   .gt-horario .gt-cartao-claro__valor { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
   .gt-horario a { color: var(--marca-indigo); font-weight: 800; }
 
+  /* link solto em linha própria: alvo de toque de 44 px */
+  .gt-link-alvo { display: inline-flex; align-items: center; min-height: 44px; }
   .gt-datado { font: 600 0.6875rem / 1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-apoio); margin: 0 0 8px; }
+}
+
+/*
+ * Altura provisória das seções adiadas (content-visibility), para MAIS do que a
+ * real: sem isso, o conteúdo ainda não desenhado "invade" a seção seguinte nas
+ * medições (axe acusava alvo encoberto). Fora de @layer, para vencer .gt-adiado.
+ */
+html:not([data-gt-rolou]) #ativar.gt-adiado { contain-intrinsic-size: auto 3400px; }
+html:not([data-gt-rolou]) #upgrade.gt-adiado { contain-intrinsic-size: auto 1900px; }
+@media (min-width: 900px) {
+  html:not([data-gt-rolou]) #ativar.gt-adiado { contain-intrinsic-size: auto 1600px; }
+  html:not([data-gt-rolou]) #upgrade.gt-adiado { contain-intrinsic-size: auto 1500px; }
 }

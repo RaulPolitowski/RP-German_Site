@@ -7,6 +7,7 @@
  * Texto: C:\temp\site-2027\conteudo\videos.md (parte A). Texto de cada vídeo:
  * src/components/videos/catalogo.ts.
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "@/components/videos/videos.css";
 import { Fecho } from "@/components/blocos/Fecho";
 import { Trilha } from "@/components/blocos/Trilha";
@@ -21,7 +22,7 @@ import { FaixaDeReels, type ItemDaFaixa } from "@/components/videos/FaixaDeReels
 import { FiltroDaBiblioteca, type ChipDeFiltro } from "@/components/videos/FiltroDaBiblioteca";
 import { PalcoDeVideo } from "@/components/videos/PalcoDeVideo";
 import { FILTROS, capitulosVisiveis, indexavel, nomeDoFiltro, videoDoSite, videosDoSite, type VideoDoSite } from "@/components/videos/catalogo";
-import { normalizarBusca } from "@/components/videos/texto";
+import { normalizarBusca, semQuebraNoHifen } from "@/components/videos/texto";
 import { redes, rota } from "@/lib/dados";
 import { videoObjeto } from "@/lib/jsonld";
 import { metadadosDaRota } from "@/lib/seo";
@@ -112,9 +113,9 @@ export default function Videos() {
               capa={demo.capa}
               capitulos={capitulosVisiveis(demo)}
               prioridade
-              tituloNaCapa={demo.titulo}
+              tituloNaCapa={semQuebraNoHifen(demo.titulo)}
               rotuloNaCapa={`Comece por aqui · ${demo.duracao}`}
-              tituloDaLista="Capítulos · clique e vá direto"
+              tituloDaLista="Capítulos"
             />
             <p className="gt-bib-abertura__mais">
               <span>O vídeo é do YouTube e só carrega quando você toca no play.</span>
@@ -126,7 +127,7 @@ export default function Videos() {
         </div>
       </Secao>
 
-      <Secao nome="biblioteca" id="todos" rotuladaPor="t-biblioteca">
+      <Secao nome="biblioteca" id="todos" rotuladaPor="t-biblioteca" className="gt-bib-secao gt-adiado">
         <div className="gt-bib-cabeca">
           <TituloCena id="t-biblioteca" rotulo="Biblioteca // cada função em poucos minutos">
             Todos os vídeos
@@ -135,8 +136,14 @@ export default function Videos() {
         <FiltroDaBiblioteca filtros={filtros} total={lista.length} alvo="grade-videos" />
         <ul className="gt-bib-grade" id="grade-videos">
           {lista.map((v) => (
-            <li key={v.slug} data-slug={v.slug} data-filtros={v.ed.filtros.join(" ")} data-busca={textoDaBusca(v)}>
-              <CartaoDaBiblioteca video={v} />
+            <li
+              key={v.slug}
+              className={v.ed.publico === "cliente" ? "gt-bib-grade__largo" : undefined}
+              data-slug={v.slug}
+              data-filtros={v.ed.filtros.join(" ")}
+              data-busca={textoDaBusca(v)}
+            >
+              <CartaoDaBiblioteca video={v} largo={v.ed.publico === "cliente"} />
             </li>
           ))}
         </ul>
@@ -149,7 +156,7 @@ export default function Videos() {
       </Secao>
 
       {reels.length > 0 && (
-        <Secao nome="reels" fundo="papel" rotuladaPor="t-reels">
+        <Secao nome="reels" fundo="papel" rotuladaPor="t-reels" className="gt-adiado">
           <div className="gt-secao__cabeca" style={{ marginBottom: 24 }}>
             <TituloCena id="t-reels" rotulo="Em 30 segundos" linhaFina="Escolha pela capa: cada uma abre o vídeo completo da mesma função.">
               Viu no Instagram? <Ganho>Está aqui também.</Ganho>
@@ -159,6 +166,7 @@ export default function Videos() {
         </Secao>
       )}
 
+      <AdiadoAteRolar />
       <Fecho publico="dois" origem="Vídeos · Fecho" />
     </>
   );

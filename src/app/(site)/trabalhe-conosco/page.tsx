@@ -6,6 +6,7 @@
  * pessoal do Raul. Sem vaga aberta confirmada = sem JobPosting (jsonld.vaga
  * entra quando houver vaga real). Texto: C:\temp\site-2027\conteudo\trabalhe-conosco.md.
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "./trabalhe-conosco.css";
 import { Trilha } from "@/components/blocos/Trilha";
 import { Botao } from "@/components/marca/Botao";
@@ -58,7 +59,7 @@ export default function TrabalheConosco() {
               <p>Se você gosta de resolver problema de gente de verdade, a gente quer te conhecer.</p>
               <div className="gt-acoes gt-acoes--empilhar">{botao()}</div>
             </div>
-            <Foto nome="equipe-suporte-2" moldura prioridade sizes="(min-width: 1200px) 560px, (min-width: 1024px) 46vw, 100vw" legenda="Parte da equipe na entrada da empresa, em Toledo (PR)." />
+            <Foto nome="equipe-suporte-2" moldura prioridade sizes="(min-width: 1200px) 560px, (min-width: 1024px) 46vw, (min-width: 640px) 92vw, 340px" legenda="Parte da equipe na entrada da empresa, em Toledo (PR)." />
           </div>
         </div>
       </Secao>
@@ -89,7 +90,7 @@ export default function TrabalheConosco() {
         </CartaoVidro>
       </Secao>
 
-      <Secao nome="como-enviar" id="como-enviar" tema="claro" fundo="papel" rotuladaPor="t-enviar">
+      <Secao nome="como-enviar" id="como-enviar" tema="claro" fundo="papel" rotuladaPor="t-enviar" className="gt-adiado">
         <div className="gt-secao__cabeca">
           <TituloCena id="t-enviar" rotulo="Passo a passo">
             Mande <Ganho>pelo WhatsApp</Ganho>
@@ -138,6 +139,7 @@ export default function TrabalheConosco() {
         </div>
       </Secao>
 
+      <AdiadoAteRolar />
       <Secao nome="seus-dados" espaco="compacta" rotuladaPor="t-dados">
         <div className="gt-texto" style={{ maxWidth: 760 }}>
           <TituloCena id="t-dados" rotulo="Privacidade" tamanho="sub" nivel={2}>

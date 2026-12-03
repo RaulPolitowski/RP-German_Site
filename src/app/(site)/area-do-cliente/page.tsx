@@ -8,6 +8,7 @@
  * em 02/12/2026; "Chamar a equipe" = comercial, pendência 22); o link de
  * novidades, o German Tech Web e a qualidade ficam fora até o Raul confirmar.
  */
+import { AdiadoAteRolar } from "@/components/videos/AdiadoAteRolar";
 import "@/components/videos/videos.css";
 import "./area-do-cliente.css";
 import type { ReactNode } from "react";
@@ -185,7 +186,7 @@ export default function AreaDoCliente() {
         </ul>
       </Secao>
 
-      <Secao nome="ativar" id="ativar" fundo="papel" rotuladaPor="t-ativar">
+      <Secao nome="ativar" id="ativar" fundo="papel" rotuladaPor="t-ativar" className="gt-adiado">
         <div className="gt-secao__cabeca">
           <TituloCena
             id="t-ativar"
@@ -199,7 +200,7 @@ export default function AreaDoCliente() {
       </Secao>
 
       {upgrade && (
-        <Secao nome="upgrade" id="upgrade" rotuladaPor="t-upgrade">
+        <Secao nome="upgrade" id="upgrade" rotuladaPor="t-upgrade" className="gt-adiado">
           <div className="gt-upgrade">
             <div className="gt-secao__cabeca" style={{ marginBottom: 0, display: "grid", gap: 18, justifyItems: "start" }}>
               <CartaoDor>O seu painel mostra quanto você vendeu. E quanto sobrou?</CartaoDor>
@@ -254,7 +255,7 @@ export default function AreaDoCliente() {
           <TituloCena id="t-novidades" rotulo="Novidades em vídeo" linhaFina="Os vídeos mais novos do sistema, com o passo a passo de cada função.">
             O que chegou <Ganho>de novo</Ganho>
           </TituloCena>
-          <a className="gt-link" href="/videos">
+          <a className="gt-link gt-link-alvo" href="/videos">
             Ver todos os vídeos
           </a>
         </div>
@@ -268,7 +269,7 @@ export default function AreaDoCliente() {
         </ul>
       </Secao>
 
-      <Secao nome="horarios" tema="claro" fundo="papel" espaco="compacta" rotuladaPor="t-horarios">
+      <Secao nome="horarios" tema="claro" fundo="papel" espaco="compacta" rotuladaPor="t-horarios" className="gt-adiado">
         <div className="gt-secao__cabeca">
           <TituloCena id="t-horarios" rotulo="Horários">
             Quando a gente atende
@@ -341,6 +342,7 @@ export default function AreaDoCliente() {
         </ul>
       </Secao>
 
+      <AdiadoAteRolar />
       <FechoDoCliente origem={`${ORIGEM} · Fecho`} />
     </>
   );

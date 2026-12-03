@@ -30,7 +30,7 @@ const html = (v) => `<!doctype html><html><head><meta charset="utf-8"><style>
 * { box-sizing: border-box; margin: 0; }
 .cena { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0b091a; font-family: Montserrat; color: #fff; }
 .capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.sombra { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,4,16,.86), rgba(6,4,16,.5) 46%, transparent 70%), linear-gradient(180deg, transparent 40%, rgba(6,4,16,.8)); }
+.sombra { position: absolute; inset: 0; background: radial-gradient(95% 78% at 0% 100%, rgba(6,4,16,.92), rgba(6,4,16,.6) 48%, transparent 78%), linear-gradient(180deg, transparent 55%, rgba(6,4,16,.55)); } /* só embaixo: a logo da capa, no alto, fica intacta */
 .texto { position: absolute; left: 64px; right: 64px; bottom: 56px; display: grid; gap: 16px; }
 .rotulo { display: inline-flex; gap: 14px; align-items: center; font: 600 22px/1 "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: #c9c4ff; }
 .dur { padding: 8px 12px; border-radius: 10px; background: rgba(91,91,214,.4); box-shadow: inset 0 0 0 1.5px rgba(165,160,255,.6); color: #fff; letter-spacing: .06em; }

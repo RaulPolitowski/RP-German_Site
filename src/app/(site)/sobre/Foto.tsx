@@ -1,3 +1,4 @@
+import "./foto.css";
 import { cx } from "@/lib/cx";
 
 /**

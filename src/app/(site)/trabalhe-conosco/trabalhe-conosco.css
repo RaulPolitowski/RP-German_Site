@@ -70,3 +70,6 @@
   .gt-tc-conversa .gt-acoes { margin-top: 4px; }
   .gt-tc-conversa .gt-pequeno { margin: 0; }
 }
+
+/* abaixo da dobra, até a primeira rolagem (AdiadoAteRolar): o navegador não calcula nem desenha (carga inicial mais leve) */
+html:not([data-gt-rolou]) .gt-adiado { content-visibility: auto; contain-intrinsic-size: auto 900px; }

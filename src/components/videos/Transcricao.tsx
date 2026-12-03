@@ -1,14 +1,40 @@
 import { Icone } from "@/components/marca/Icone";
-import { BotaoDeTrecho } from "./BotaoDeTrecho";
 import { tempoPorExtenso } from "./player";
 import { palavrasDaTranscricao, type TrechoDaTranscricao } from "./transcricoes";
+
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+
+function escapar(texto: string): string {
+  return texto.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+}
+
+/** O corpo da transcrição como HTML pronto (texto do build, escapado). */
+function htmlDaTranscricao(id: string, trechos: TrechoDaTranscricao[]): string {
+  return trechos
+    .map((t) => {
+      const idTitulo = `trecho-${id}-${t.inicio}`;
+      const rotulo = `Ver este trecho: ${t.titulo}, a partir de ${tempoPorExtenso(t.inicio)}`;
+      const paragrafos = t.paragrafos
+        .map((p) => `<p>${p.falante ? `<strong class="gt-transcricao__falante">${escapar(p.falante)}: </strong>` : ""}${escapar(p.texto)}</p>`)
+        .join("");
+      return (
+        `<section class="gt-transcricao__trecho" data-trecho-de="${escapar(id)}" data-inicio="${t.inicio}" aria-labelledby="${idTitulo}">` +
+        `<div class="gt-transcricao__cabeca"><h3 id="${idTitulo}"><time datetime="PT${Math.floor(t.inicio / 60)}M${t.inicio % 60}S">${escapar(t.rotulo)}</time><span>${escapar(t.titulo)}</span></h3>` +
+        `<button type="button" class="gt-transcricao__ir" data-trecho-ir="${t.inicio}" aria-label="${escapar(rotulo)}">${PLAY}Ver este trecho</button></div>` +
+        paragrafos +
+        `</section>`
+      );
+    })
+    .join("");
+}
 
 /**
  * "Ler o que o vídeo diz": a transcrição inteira, em HTML, dividida pelos
  * capítulos (o Google lê, quem não pode ouvir lê). Recolhida num <details>.
- * Cada capítulo tem "Ver este trecho", que toca o vídeo da página naquele
- * ponto; enquanto o vídeo toca, o capítulo atual fica marcado (data-atual,
- * posto pelo PalcoDeVideo).
+ * O corpo é HTML estático (o React não precisa percorrer centenas de nós ao
+ * hidratar): o clique em "Ver este trecho" ([data-trecho-ir]) é tratado pelo
+ * PalcoDeVideo da página, que toca o vídeo naquele ponto; enquanto o vídeo
+ * toca, o capítulo atual fica marcado (data-atual).
  */
 export function Transcricao({ id, titulo, trechos, aberta }: { id: string; titulo: string; trechos: TrechoDaTranscricao[]; aberta?: boolean }) {
   if (!trechos.length) return null;
@@ -31,31 +57,7 @@ export function Transcricao({ id, titulo, trechos, aberta }: { id: string; titul
           <Icone nome="seta-baixo" />
         </span>
       </summary>
-      <div className="gt-transcricao__corpo">
-        {trechos.map((t) => {
-          const idTitulo = `trecho-${id}-${t.inicio}`;
-          return (
-            <section key={t.inicio} className="gt-transcricao__trecho" data-trecho-de={id} data-inicio={t.inicio} aria-labelledby={idTitulo}>
-              <div className="gt-transcricao__cabeca">
-                <h3 id={idTitulo}>
-                  <time dateTime={`PT${Math.floor(t.inicio / 60)}M${t.inicio % 60}S`}>{t.rotulo}</time>
-                  <span>{t.titulo}</span>
-                </h3>
-                <BotaoDeTrecho id={id} segundos={t.inicio} className="gt-transcricao__ir" rotulo={`Ver este trecho: ${t.titulo}, a partir de ${tempoPorExtenso(t.inicio)}`}>
-                  <Icone nome="play" />
-                  Ver este trecho
-                </BotaoDeTrecho>
-              </div>
-              {t.paragrafos.map((p, i) => (
-                <p key={i}>
-                  {p.falante && <strong className="gt-transcricao__falante">{p.falante}: </strong>}
-                  {p.texto}
-                </p>
-              ))}
-            </section>
-          );
-        })}
-      </div>
+      <div className="gt-transcricao__corpo" data-transcricao-de={id} dangerouslySetInnerHTML={{ __html: htmlDaTranscricao(id, trechos) }} />
     </details>
   );
 }

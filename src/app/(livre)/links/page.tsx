@@ -33,7 +33,7 @@ type BotaoDaBio = { id: string; texto: string; apoio: string; icone: NomeIcone; 
 
 const BOTOES: BotaoDaBio[] = [
   { id: "comercial", texto: "Falar com o comercial no WhatsApp", apoio: "Demonstração e proposta", icone: "whatsapp", href: linkComercial(ORIGEM, "Quero conhecer o sistema."), destaque: true, whatsapp: true },
-  { id: "demo", texto: "Ver o sistema funcionando · 9:55", apoio: "A demonstração completa", icone: "play", href: comUtm("/demonstracao", "demo") },
+  { id: "demo", texto: "Ver o sistema funcionando", apoio: "A demonstração completa · 9:55", icone: "play", href: comUtm("/demonstracao", "demo") },
   { id: "pacote", texto: "Monte o seu pacote", apoio: "4 perguntas, menos de 1 minuto", icone: "check", href: comUtm("/planos#monte-o-seu-pacote", "pacote") },
   { id: "cliente", texto: "Já sou cliente: suporte e treinamento", apoio: "Todo dia até as 22h", icone: "usuario", href: comUtm("/area-do-cliente", "cliente") },
   { id: "restaurantes", texto: "Restaurante, bar e delivery", apoio: "Da mesa ao iFood", icone: "venda", href: comUtm("/solucoes/restaurantes-e-bares", "restaurantes") },

@@ -46,7 +46,8 @@
   .gt-legal__texto p,
   .gt-legal__texto li { font: var(--tipo-corpo); color: var(--texto-secundario); }
   .gt-legal__texto p { margin: 0 0 12px; }
-  .gt-legal__texto ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .gt-legal__texto ul { margin: 0 0 12px; padding-left: 1.3em; list-style: disc; }
+  .gt-legal__texto li::marker { color: var(--texto-apoio); }
   .gt-legal__texto li + li { margin-top: 6px; }
   .gt-legal__texto strong { color: var(--texto); }
   .gt-legal__texto a:not([class]) { color: var(--cor-link); text-decoration: underline; text-underline-offset: 0.18em; }

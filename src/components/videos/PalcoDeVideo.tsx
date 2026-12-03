@@ -5,7 +5,7 @@ import { Icone } from "@/components/marca/Icone";
 import { ImagemDaCapa, type CapaDoVideo } from "@/components/marca/ImagemDaCapa";
 import { cx } from "@/lib/cx";
 import { duracaoPorExtenso } from "@/lib/tempo";
-import { EVENTO_TRECHO, ORIGEM_YT, tempoPorExtenso, urlDoPlayerComControle, type PedidoDeTrecho } from "./player";
+import { EVENTO_TRECHO, ORIGEM_YT, pedirTrecho, tempoPorExtenso, urlDoPlayerComControle, type PedidoDeTrecho } from "./player";
 
 export type CapituloDoPalco = { inicio: number; rotulo: string; titulo: string };
 
@@ -155,8 +155,18 @@ export function PalcoDeVideo({
       raiz.current?.scrollIntoView({ behavior: reduzido ? "auto" : "smooth", block: "center" });
       tocar(segundos, true);
     };
+    // "Ver este trecho" da transcrição (HTML estático): um ouvinte só, por delegação
+    const aoClicar = (e: MouseEvent) => {
+      const botao = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("[data-trecho-ir]");
+      if (!botao || !botao.closest(`[data-transcricao-de="${id}"]`)) return;
+      pedirTrecho(id, Number(botao.dataset.trechoIr) || 0);
+    };
     window.addEventListener(EVENTO_TRECHO, aoPedir);
-    return () => window.removeEventListener(EVENTO_TRECHO, aoPedir);
+    document.addEventListener("click", aoClicar);
+    return () => {
+      window.removeEventListener(EVENTO_TRECHO, aoPedir);
+      document.removeEventListener("click", aoClicar);
+    };
   }, [id, tocar]);
 
   // capítulo aceso: rola a lista (sem mexer na página) e marca a transcrição

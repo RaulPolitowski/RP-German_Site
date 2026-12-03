@@ -55,6 +55,11 @@
     text-shadow: 0 4px 18px rgba(4, 2, 18, 0.7);
   }
   .gt-palco--destaque .gt-palco__play { width: clamp(64px, 7.5vw, 96px); }
+  @media (max-width: 767px) {
+    /* no celular a capa é baixa: só o título fica, para não encostar no play */
+    .gt-palco__legenda-rotulo { display: none; }
+    .gt-palco__legenda { padding-top: 28px; }
+  }
 
   /* painel dos capítulos */
   .gt-palco__capitulos {
@@ -74,7 +79,7 @@
     padding: 0 8px 10px;
   }
   .gt-palco__capitulos-topo .gt-rotulo { margin: 0; color: var(--lavanda-media); }
-  .gt-palco__capitulos-dica { font: 600 0.75rem / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--lavanda-forte); }
+  .gt-palco__capitulos-dica { flex: none; white-space: nowrap; font: 600 0.75rem / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--lavanda-forte); }
   .gt-palco__capitulos-caixa { position: relative; flex: 1; min-height: 0; }
 
   .gt-palco .gt-palco__lista { gap: 2px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(139, 133, 255, 0.45) transparent; }
@@ -158,11 +163,13 @@
     font: var(--tipo-pequeno);
     color: var(--texto-secundario);
   }
-  .gt-palco-aviso svg { width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 6px; color: var(--lavanda-forte); }
+  .gt-palco-aviso > span { display: inline-flex; align-items: center; gap: 8px; }
+  .gt-palco-aviso svg { display: inline-block; width: 18px; height: 18px; flex: none; color: var(--lavanda-forte); }
   .gt-palco-aviso a { color: var(--cor-link); }
 
   /* ====================== ABERTURA DA BIBLIOTECA ====================== */
-  .gt-bib-abertura { padding-top: clamp(28px, 4.5vw, 64px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .gt-bib-abertura { padding-top: clamp(28px, 4.5vw, 64px); padding-bottom: clamp(40px, 5vw, 72px); }
+  .gt-bib-abertura .gt-botao > .gt-botao__extra { flex: none; white-space: nowrap; overflow-wrap: normal; }
   .gt-bib-abertura__topo {
     display: grid;
     gap: 18px 48px;
@@ -186,6 +193,7 @@
   }
 
   /* ====================== FILTRO E BUSCA ====================== */
+  .gt-secao.gt-bib-secao { padding-top: clamp(48px, 6vw, 88px); }
   .gt-bib-cabeca {
     display: flex;
     flex-wrap: wrap;
@@ -418,6 +426,36 @@
     color: var(--texto-apoio);
   }
   .gt-cartao-bib__tags span::before { content: "·"; margin-right: 10px; }
+  /* cartão largo (o vídeo para quem já é cliente fecha a grade ocupando a linha toda) */
+  .gt-cartao-bib__para { display: none; }
+  .gt-cartao-bib__chamada { display: none; }
+  @media (min-width: 640px) {
+    .gt-bib-grade > li.gt-bib-grade__largo { grid-column: 1 / -1; }
+    .gt-cartao-bib--largo .gt-cartao-bib__link {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 32px);
+      padding: 10px;
+      border-radius: 26px;
+      background: var(--vidro-fundo) linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 45%);
+      box-shadow: inset 0 0 0 1.5px var(--borda-suave);
+    }
+    .gt-cartao-bib--largo .gt-cartao-bib__texto { gap: 12px; padding: 8px clamp(4px, 1.6vw, 20px) 8px 0; }
+    .gt-cartao-bib--largo .gt-cartao-bib__texto p { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); color: var(--lavanda-clara); }
+    .gt-cartao-bib--largo .gt-cartao-bib__para { display: block; }
+    .gt-cartao-bib--largo .gt-cartao-bib__chamada {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 800 0.9375rem / 1 var(--font-sans);
+      color: #fff;
+    }
+    .gt-cartao-bib--largo .gt-cartao-bib__chamada svg { width: 16px; height: 16px; transition: transform var(--gt-mov-micro) var(--gt-ease-saida); }
+    .gt-cartao-bib--largo .gt-cartao-bib__link:hover .gt-cartao-bib__chamada svg { transform: translateX(3px); }
+  }
+  @media (min-width: 1024px) {
+    .gt-cartao-bib--largo .gt-cartao-bib__link { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  }
   [data-tema="claro"] .gt-cartao-bib__midia { box-shadow: 0 0 0 1px var(--borda-media), 0 22px 44px -26px rgba(20, 16, 31, 0.45); }
 
   /* ====================== REELS ====================== */
@@ -499,13 +537,26 @@
   .gt-reel__dur { font: 600 0.6875rem / 1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-apoio); }
 
   /* ====================== FUNÇÕES COM VÍDEO (área do cliente) ====================== */
+  /* flex centrado: a última linha incompleta fica no meio (7 funções = 4 + 3) */
   .gt-funcoes {
-    display: grid;
-    gap: clamp(18px, 2.4vw, 26px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    --gt-funcoes-gap: clamp(18px, 2.4vw, 24px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gt-funcoes-gap);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .gt-funcoes > li { flex: 0 1 100%; min-width: 0; }
+  @media (min-width: 640px) {
+    .gt-funcoes > li { flex-basis: calc((100% - var(--gt-funcoes-gap)) / 2); }
+  }
+  @media (min-width: 900px) {
+    .gt-funcoes > li { flex-basis: calc((100% - 2 * var(--gt-funcoes-gap)) / 3); }
+  }
+  @media (min-width: 1180px) {
+    .gt-funcoes > li { flex-basis: calc((100% - 3 * var(--gt-funcoes-gap)) / 4); }
   }
   .gt-funcao {
     display: grid;
@@ -627,10 +678,14 @@
   .gt-pv-relacionados {
     display: grid;
     gap: clamp(22px, 2.6vw, 30px) clamp(16px, 2vw, 24px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    .gt-pv-relacionados { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   /* ====================== TRANSCRIÇÃO ====================== */
@@ -714,3 +769,6 @@
   .gt-reel__midia.gt-previa,
   .gt-cartao-bib__midia .gt-previa > picture > img { transition: none; }
 }
+
+/* abaixo da dobra, até a primeira rolagem (AdiadoAteRolar): o navegador não calcula nem desenha (carga inicial mais leve) */
+html:not([data-gt-rolou]) .gt-adiado { content-visibility: auto; contain-intrinsic-size: auto 900px; }
