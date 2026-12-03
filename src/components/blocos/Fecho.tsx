@@ -1,4 +1,5 @@
 import { Botao } from "@/components/marca/Botao";
+import { Icone } from "@/components/marca/Icone";
 import { BotaoComercial } from "@/components/marca/BotaoComercial";
 import { CamadasDeCinema } from "@/components/marca/FundoCinema";
 import { Logo } from "@/components/marca/Logo";
@@ -24,34 +25,40 @@ export function Fecho({ publico = "dois", origem }: { publico?: "dois" | "novos"
         <Logo largura={220} />
         {publico === "dois" ? (
           <>
-            <h2 id={idTitulo} className="gt-titulo gt-titulo--secao" style={{ maxWidth: "22ch" }}>
+            {/* o título fica para o leitor de tela: as duas perguntas já estão nos cartões */}
+            <h2 id={idTitulo} className="sr-only">
               Já é cliente? Ainda não é?
             </h2>
-            <div className="grid gap-4 md:grid-cols-2" style={{ maxWidth: 880, width: "100%", textAlign: "left" }}>
-              <div className="gt-vidro" data-tema="escuro">
-                <p className="gt-vidro__texto">
-                  <strong>Já é cliente?</strong> Chame a nossa equipe para ativar e receber o treinamento gratuito.
-                </p>
-                <div className="gt-acoes" style={{ marginTop: 18 }}>
-                  <Botao
-                    href={linkComercial(origem, ASSUNTOS.ativarFuncao)}
-                    externo
-                    variante="secundario"
-                    icone="whatsapp"
-                    data-contato="comercial"
-                    data-origem={origem}
-                  >
-                    Chamar a equipe
-                  </Botao>
-                </div>
+            {/* dois cartões da MESMA altura: a pergunta como título, o botão sempre no pé (alinhados) */}
+            <div className="gt-fecho__cartoes">
+              <div className="gt-vidro gt-fecho__cartao" data-tema="escuro">
+                <span className="gt-fecho__icone" aria-hidden="true">
+                  <Icone nome="check" />
+                </span>
+                <h3 className="gt-fecho__pergunta">Já é cliente?</h3>
+                <p className="gt-fecho__texto">Chame a nossa equipe para ativar e receber o treinamento gratuito.</p>
+                <Botao
+                  href={linkComercial(origem, ASSUNTOS.ativarFuncao)}
+                  externo
+                  variante="secundario"
+                  tamanho="grande"
+                  icone="whatsapp"
+                  className="gt-fecho__botao"
+                  data-contato="comercial"
+                  data-origem={origem}
+                >
+                  Chamar a equipe
+                </Botao>
               </div>
-              <div className="gt-vidro" data-tema="escuro">
-                <p className="gt-vidro__texto">
-                  <strong>Ainda não é?</strong> Solicite sua demonstração.
-                </p>
-                <div className="gt-acoes" style={{ marginTop: 18 }}>
-                  <Botao href="/demonstracao">Solicite sua demonstração</Botao>
-                </div>
+              <div className="gt-vidro gt-fecho__cartao gt-fecho__cartao--destaque" data-tema="escuro">
+                <span className="gt-fecho__icone" aria-hidden="true">
+                  <Icone nome="play" />
+                </span>
+                <h3 className="gt-fecho__pergunta">Ainda não é?</h3>
+                <p className="gt-fecho__texto">Solicite sua demonstração.</p>
+                <Botao href="/demonstracao" tamanho="grande" className="gt-fecho__botao">
+                  Solicite sua demonstração
+                </Botao>
               </div>
             </div>
           </>

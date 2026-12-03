@@ -12,6 +12,7 @@
  */
 import type { CSSProperties } from "react";
 import { cx } from "@/lib/cx";
+import { Icone, type NomeIcone } from "./Icone";
 import logos from "@/dados/logos-parceiros.json";
 
 type DadosDaLogo = { nome: string; arquivo: string; proporcao: number };
@@ -65,6 +66,33 @@ export function LogoParceiro({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={l.arquivo} alt={decorativa ? "" : l.nome} width={m.largura} height={m.altura} loading="lazy" decoding="async" />
+    </span>
+  );
+}
+
+/**
+ * PLACA DA CASA: um produto da própria German Tech (ex.: Catálogo on-line) no
+ * mesmo formato das logos de parceiro (placa branca, mesma altura), para não
+ * destoar ao lado delas. Ícone + nome nas cores da marca.
+ */
+export function PlacaDaCasa({
+  icone,
+  texto,
+  tamanho = "pequena",
+  className,
+}: {
+  icone: NomeIcone;
+  texto: string;
+  tamanho?: keyof typeof TAMANHOS_DA_PLACA;
+  className?: string;
+}) {
+  const t = TAMANHOS_DA_PLACA[tamanho];
+  return (
+    <span className={cx("gt-logo-parceiro", `gt-logo-parceiro--${tamanho}`, "gt-placa-da-casa", className)} style={{ "--placa-a": `${t.altura}px` } as CSSProperties}>
+      <span className="gt-placa-da-casa__icone" aria-hidden="true">
+        <Icone nome={icone} />
+      </span>
+      {texto}
     </span>
   );
 }

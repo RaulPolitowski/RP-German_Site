@@ -7,7 +7,8 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { Logo } from "@/components/marca/Logo";
-import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
+import { LogoParceiro, PlacaDaCasa, type IdDoParceiro } from "@/components/marca/LogoParceiro";
+import type { NomeIcone } from "@/components/marca/Icone";
 import { CartaoVidro, Rotulo } from "@/components/marca/pecas";
 import type { Integracao } from "@/lib/dados";
 import { cx } from "@/lib/cx";
@@ -18,7 +19,7 @@ import type { NomeTela } from "./midia";
 import { BotaoVideo, type RefVideo } from "./Video";
 
 /** item do hub: o nome; com logo, a logo oficial (e o texto só quando ele diz mais que a marca) */
-export type ItemDoHub = { texto: string; logo?: IdDoParceiro; soLogo?: boolean };
+export type ItemDoHub = { texto: string; logo?: IdDoParceiro; soLogo?: boolean; casa?: NomeIcone };
 export type GrupoDoHub = { nome: string; itens: ItemDoHub[] };
 
 /** banco (como está no integracoes.json) → logo oficial */
@@ -42,7 +43,11 @@ export function Hub({ esquerda, direita, legenda }: { esquerda: GrupoDoHub[]; di
       <Rotulo como="p">{g.nome}</Rotulo>
       <ul>
         {g.itens.map((it) =>
-          it.logo && it.soLogo ? (
+          it.casa ? (
+            <li key={it.texto} className="pn-hub__marca">
+              <PlacaDaCasa icone={it.casa} texto={it.texto} />
+            </li>
+          ) : it.logo && it.soLogo ? (
             <li key={it.texto} className="pn-hub__marca">
               <LogoParceiro id={it.logo} tamanho="pequena" />
             </li>

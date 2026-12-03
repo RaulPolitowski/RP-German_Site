@@ -1,11 +1,12 @@
+import type { CSSProperties } from "react";
 import { BotaoComercial } from "@/components/marca/BotaoComercial";
 import { Icone } from "@/components/marca/Icone";
-import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
+import { LogoParceiro, PlacaDaCasa, type IdDoParceiro } from "@/components/marca/LogoParceiro";
 import { ImagemDaCapa, type CapaDoVideo } from "@/components/marca/ImagemDaCapa";
 import { PreviaVideo } from "@/components/marca/PreviaVideo";
 import { Secao } from "@/components/marca/Secao";
 import { Ganho } from "@/components/marca/pecas";
-import { integracoesPublicadas, videoPorId } from "@/lib/dados";
+import { videoPorId } from "@/lib/dados";
 import { rotuloDeTempo } from "@/lib/tempo";
 import { CabecaDeSecao } from "./CabecaDeSecao";
 import { CANAIS } from "./conteudo";
@@ -28,7 +29,6 @@ const TAMANHOS = "(min-width: 1200px) 260px, (min-width: 900px) 22vw, (min-width
  * ganha a prévia muda no hover (mouse) e o cartão abre o capítulo certo.
  */
 export function Canais() {
-  const marketplaces = integracoesPublicadas.filter((i) => i.categoria === "marketplace").map((i) => i.nome);
   return (
     <Secao nome="canais-que-vendem" tema="claro" rotuladaPor="t-canais" className="hm-canais">
       <div className="hm-canais__topo">
@@ -53,9 +53,8 @@ export function Canais() {
                   ))}
                 </li>
               ) : (
-                <li key={c.id} className="gt-chip gt-chip--pequeno">
-                  <Icone nome={c.icone} />
-                  {c.nome}
+                <li key={c.id} className="hm-canais__marcas">
+                  <PlacaDaCasa icone={c.icone} texto={c.nome} />
                 </li>
               ),
             )}
@@ -117,7 +116,13 @@ export function Canais() {
                       ))}
                     </p>
                   ) : (
-                    c.id === "marketplaces" && marketplaces.length > 0 && <p className="gt-rotulo hm-canal__parceiros">{marketplaces.join(" · ")}</p>
+                    // produto da casa: a "marca" do cartão é a German Tech (o nome já está no chip)
+                    <p className="hm-canal__marcas">
+                      <span className="gt-logo-parceiro gt-logo-parceiro--pequena" style={{ "--placa-l": "96px", "--placa-a": "34px" } as CSSProperties}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/marca/logo-germantech-clara.svg" alt="German Tech" width={96} height={20} loading="lazy" decoding="async" />
+                      </span>
+                    </p>
                   )}
                   <p className="hm-canal__frase">{c.texto}</p>
                   <a href={href} {...dados} className="hm-canal__link" aria-label={rotuloDeVideo(c.destino, "Ver o capítulo")}>

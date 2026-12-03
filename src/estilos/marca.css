@@ -743,6 +743,61 @@
   .gt-cabeca-pagina { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
   .gt-cabeca-pagina .gt-acoes { margin-top: 28px; }
 
+  /* ===================== FECHO (dois públicos) ===================== */
+  /* dois cartões da mesma altura; o botão fica no pé, alinhado nos dois */
+  .gt-fecho__cartoes {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 880px;
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    .gt-fecho__cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gt-fecho__cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: clamp(24px, 3vw, 34px);
+  }
+  .gt-fecho__cartao--destaque {
+    box-shadow:
+      0 0 0 1px rgba(165, 160, 255, 0.55),
+      0 24px 60px -28px rgba(124, 58, 237, 0.75);
+  }
+  .gt-fecho__icone {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    box-shadow: var(--sombra-chip);
+  }
+  .gt-fecho__icone svg { width: 22px; height: 22px; }
+  .gt-fecho__pergunta {
+    margin: 0;
+    font: 900 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1.1 var(--font-sans);
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .gt-fecho__texto {
+    margin: 0;
+    font: 600 1.0625rem / 1.5 var(--font-sans);
+    color: var(--lavanda-suave);
+  }
+  /* o pé do cartão: os dois botões na mesma linha, do mesmo tamanho */
+  .gt-fecho__botao {
+    margin-top: auto;
+    align-self: stretch;
+    justify-content: center;
+  }
+  .gt-fecho__cartao > .gt-fecho__texto { margin-bottom: 18px; }
+
   /* ===================== LOGO DE PARCEIRO (placa branca) ===================== */
   /* a logo oficial vem feita para fundo branco: a placa leva o branco aos dois temas */
   .gt-logo-parceiro {
@@ -764,6 +819,34 @@
   .gt-logo-parceiro--pequena { padding: 6px 9px; border-radius: 10px; }
   .gt-logo-parceiro--trio { padding: 6px 8px; border-radius: 10px; }
   .gt-logos-parceiros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  /* produto da casa na mesma placa: ícone índigo + nome em tinta da marca */
+  .gt-placa-da-casa {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: calc(var(--placa-a) + 12px);
+    font: 800 0.875rem / 1.2 var(--font-sans);
+    color: var(--marca-indigo);
+    /* nome comprido quebra dentro da placa em vez de passar da caixa */
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .gt-placa-da-casa__icone { flex: none; }
+  .gt-logo-parceiro--mini.gt-placa-da-casa { font-size: 0.6875rem; gap: 4px; }
+  .gt-placa-da-casa__icone {
+    display: inline-grid;
+    place-items: center;
+    width: 1.55em;
+    height: 1.55em;
+    border-radius: 0.45em;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+  }
+  .gt-placa-da-casa__icone svg { width: 0.95em; height: 0.95em; }
 }
 
 /* sombra dos títulos só no escuro */

@@ -135,7 +135,10 @@ function grupos(categorias: string[]): GrupoDoHub[] {
       nome: NOME_DO_GRUPO[c],
       itens: porCategoria(c).map((i): ItemDoHub => {
         if (i.id === "tef") return { texto: "Maquininha integrada", logo: "stone" };
-        if (i.id === "boletos") return { texto: "Boletos nos principais bancos" };
+        if (i.id === "boletos") return { texto: "Boletos nos principais bancos", casa: "financeiro" };
+        // produtos da casa: placa no mesmo formato das logos dos parceiros
+        if (i.id === "catalogo-online") return { texto: CARTOES[i.id].nome ?? i.nome, casa: "externo" };
+        if (i.id === "cardapio-online") return { texto: CARTOES[i.id].nome ?? i.nome, casa: "talheres" };
         const logo = CARTOES[i.id].logos?.[0];
         return { texto: CARTOES[i.id].nome ?? i.nome, logo, soLogo: Boolean(logo) };
       }),
