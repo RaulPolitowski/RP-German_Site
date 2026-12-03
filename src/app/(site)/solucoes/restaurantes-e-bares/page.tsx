@@ -59,6 +59,7 @@ export default function RestaurantesEBares() {
       ))}
 
       <Abertura
+        marcas={["ifood"]}
         trilha={{ nome: r.nome, caminho: CAMINHO }}
         rotulo={
           <>

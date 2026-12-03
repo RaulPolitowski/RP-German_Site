@@ -1,5 +1,6 @@
 import { BotaoComercial } from "@/components/marca/BotaoComercial";
 import { Icone } from "@/components/marca/Icone";
+import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
 import { ImagemDaCapa, type CapaDoVideo } from "@/components/marca/ImagemDaCapa";
 import { PreviaVideo } from "@/components/marca/PreviaVideo";
 import { Secao } from "@/components/marca/Secao";
@@ -10,11 +11,19 @@ import { CabecaDeSecao } from "./CabecaDeSecao";
 import { CANAIS } from "./conteudo";
 import { atributosDeVideo, rotuloDeVideo } from "./LinkDeVideo";
 
+/** logos oficiais de cada canal (o catálogo é nosso: fica o chip) */
+const MARCAS: Record<string, IdDoParceiro[]> = {
+  ifood: ["ifood"],
+  marketplaces: ["mercado-livre", "shopee", "tiktok-shop"],
+  automacao: ["whatsapp"],
+};
+
 const TAMANHOS = "(min-width: 1200px) 260px, (min-width: 900px) 22vw, (min-width: 640px) 40vw, 92vw";
 
 /**
  * 6. CANAIS QUE VENDEM POR VOCÊ — faixa clara. Quatro cartões de vidro (sempre
- * escuros por dentro); o nome do parceiro escrito, sem logo dominando. Só
+ * escuros por dentro). Logo OFICIAL do parceiro numa placa branca (pedido do
+ * Raul, 03/12: chama atenção e dá peso), sem animar a marca do parceiro. Só
  * integrações em produção (integracoes.json, publicar: true). A capa do vídeo
  * ganha a prévia muda no hover (mouse) e o cartão abre o capítulo certo.
  */
@@ -36,12 +45,20 @@ export function Canais() {
         />
         <div className="hm-canais__fluxo" aria-hidden="true" data-revelar>
           <ul className="hm-canais__entradas">
-            {CANAIS.map((c) => (
-              <li key={c.id} className="gt-chip gt-chip--pequeno">
-                <Icone nome={c.icone} />
-                {c.nome}
-              </li>
-            ))}
+            {CANAIS.map((c) =>
+              MARCAS[c.id] ? (
+                <li key={c.id} className="hm-canais__marcas">
+                  {MARCAS[c.id].map((id) => (
+                    <LogoParceiro key={id} id={id} tamanho={MARCAS[c.id].length > 1 ? "mini" : "pequena"} decorativa />
+                  ))}
+                </li>
+              ) : (
+                <li key={c.id} className="gt-chip gt-chip--pequeno">
+                  <Icone nome={c.icone} />
+                  {c.nome}
+                </li>
+              ),
+            )}
           </ul>
           <svg className="hm-canais__fios" viewBox="0 0 120 200" preserveAspectRatio="none">
             {[25, 75, 125, 175].map((y, i) => (
@@ -93,7 +110,15 @@ export function Canais() {
                       {c.nome}
                     </span>
                   </h3>
-                  {c.id === "marketplaces" && marketplaces.length > 0 && <p className="gt-rotulo hm-canal__parceiros">{marketplaces.join(" · ")}</p>}
+                  {MARCAS[c.id] ? (
+                    <p className="hm-canal__marcas">
+                      {MARCAS[c.id].map((id) => (
+                        <LogoParceiro key={id} id={id} tamanho={MARCAS[c.id].length > 1 ? "trio" : "pequena"} />
+                      ))}
+                    </p>
+                  ) : (
+                    c.id === "marketplaces" && marketplaces.length > 0 && <p className="gt-rotulo hm-canal__parceiros">{marketplaces.join(" · ")}</p>
+                  )}
                   <p className="hm-canal__frase">{c.texto}</p>
                   <a href={href} {...dados} className="hm-canal__link" aria-label={rotuloDeVideo(c.destino, "Ver o capítulo")}>
                     <Icone nome="play" />

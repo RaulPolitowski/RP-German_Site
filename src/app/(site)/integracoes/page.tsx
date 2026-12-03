@@ -195,7 +195,8 @@ export default function Integracoes() {
       <JsonLd dados={videoObjeto(videoPorId(AUTOMACAO), CAMINHO)} />
 
       {/* ---------- abertura: o hub ---------- */}
-      <Bloco>
+      {/* sem <Bloco>: o H1 tem que sair no lugar certo do HTML */}
+      <>
         <Secao
           nome="abertura"
           fundo="cinema"
@@ -230,7 +231,7 @@ export default function Integracoes() {
             legenda="O caixa, o estoque, a nota e o financeiro no centro de tudo."
           />
         </Secao>
-      </Bloco>
+      </>
 
       {/* ---------- vender ---------- */}
       <Bloco>

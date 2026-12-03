@@ -5,6 +5,7 @@
  * Cada seção recebe o texto pronto (C:\temp\site-2027\conteudo\<pagina>.md).
  */
 import { Suspense, type ReactNode } from "react";
+import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
 import "./paginas-negocio.css";
 import { Trilha } from "@/components/blocos/Trilha";
 import { Botao } from "@/components/marca/Botao";
@@ -114,7 +115,10 @@ export function Abertura({
   variedade,
   rotuloVariedade = "Para",
   tituloLongo,
+  marcas,
 }: {
+  /** logos oficiais dos parceiros que a página vende ("Integra com"), embaixo dos botões */
+  marcas?: IdDoParceiro[];
   /** h1 comprido (palavra-chave longa): um degrau menor */
   tituloLongo?: boolean;
   trilha: { nome: string; caminho: string };
@@ -128,7 +132,9 @@ export function Abertura({
   rotuloVariedade?: string;
 }) {
   return (
-    <Suspense>
+    // sem <Suspense>: com ele o React manda o bloco (e o H1) para o fim do HTML,
+    // escondido, e só o põe no lugar com JavaScript — ruim para busca e leitores
+    <>
       <Secao nome="abertura" fundo="cinema" opcoesCinema={{ grade: true, colchetes: true }} espaco="colada" rotuladaPor="titulo-pagina" className="pn-abertura">
         <div className="pn-abertura__grade">
           <div className="pn-abertura__texto">
@@ -140,6 +146,18 @@ export function Abertura({
             </h1>
             <p className="pn-abertura__apoio">{apoio}</p>
             <div className="gt-acoes gt-acoes--empilhar">{acoes}</div>
+            {marcas && marcas.length > 0 && (
+              <div className="pn-abertura__marcas">
+                <Rotulo como="p">Integra com</Rotulo>
+                <ul className="gt-logos-parceiros">
+                  {marcas.map((id) => (
+                    <li key={id}>
+                      <LogoParceiro id={id} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           {palco}
         </div>
@@ -158,7 +176,7 @@ export function Abertura({
           </div>
         )}
       </Secao>
-    </Suspense>
+    </>
   );
 }
 

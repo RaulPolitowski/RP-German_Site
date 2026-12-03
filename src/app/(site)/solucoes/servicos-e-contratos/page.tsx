@@ -257,7 +257,7 @@ export default function ServicosEContratos() {
           { icone: "nota", texto: "A nota de serviço fica configurada pela nossa equipe, com você." },
           { icone: "fone", texto: "Treinamento gratuito e suporte todo dia até as 22h." },
         ]}
-        foto="equipe-suporte-1"
+        foto="equipe-suporte-2"
       />
 
       <Perguntas

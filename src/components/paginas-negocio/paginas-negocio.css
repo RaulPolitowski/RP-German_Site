@@ -927,6 +927,8 @@
   }
   .pn-video-cartao__midia .gt-video__capa-titulo {
     max-width: 92%;
+    overflow-wrap: break-word;
+    hyphens: auto;
     font-size: clamp(1rem, 0.9rem + 0.6vw, 1.375rem);
   }
   .pn-video-cartao__play {
@@ -1124,6 +1126,9 @@
   .pn-equipe__foto figcaption {
     position: absolute;
     left: 12px;
+    right: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
     bottom: 12px;
     padding: 7px 12px;
     border-radius: 10px;
@@ -1265,6 +1270,7 @@
   .pn-etapa {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 12px;
     height: 100%;
@@ -1282,6 +1288,8 @@
   }
   .pn-etapa h3 {
     margin: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
     font: 800 clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem) / 1.25 var(--font-sans);
     color: var(--texto-tinta);
   }
@@ -1567,6 +1575,12 @@
     color: var(--lavanda-clara);
     font: 600 0.8125rem / 1.2 var(--font-sans);
   }
+  /* "Integra com" + logos oficiais na abertura das páginas de negócio */
+  .pn-abertura__marcas {
+    display: grid;
+    gap: 10px;
+    margin-top: 26px;
+  }
   /* banco com logo oficial: a placa branca já é o "chip" */
   .pn-bancos {
     gap: 8px;
@@ -1609,6 +1623,14 @@
     padding: 0;
     list-style: none;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+  /* o número mede pela largura do cartão (ver .gt-cartao-claro__valor) */
+  .pn-numeros .gt-cartao-claro {
+    container-type: inline-size;
+  }
+  /* o odômetro traz o tamanho dele (--tipo-numero): aqui segue o do valor, que já mede pelo cartão */
+  .pn-numeros .gt-cartao-claro__valor .gt-odometro {
+    font-size: inherit;
   }
   .pn-fotos {
     display: grid;

@@ -4,9 +4,9 @@
     {
       "caminho": "/",
       "nome": "Início",
-      "titulo": "German Tech | Sistema de gestão para o seu negócio",
+      "titulo": "Sistema de gestão completo para o seu negócio | German Tech",
       "tituloAbsoluto": true,
-      "descricao": "Caixa, nota fiscal, estoque e financeiro num sistema só, ligados ao iFood, aos marketplaces e à Automação de WhatsApp. Equipe própria que configura, treina e atende.",
+      "descricao": "Caixa, nota fiscal, estoque e financeiro num sistema só, ligados ao iFood, aos marketplaces e à Automação de WhatsApp. Equipe que configura, treina e atende.",
       "indexar": true,
       "prioridade": 1.0
     },

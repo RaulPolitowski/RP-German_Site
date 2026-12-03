@@ -83,7 +83,8 @@ export default function SuporteEImplantacao() {
       <JsonLd dados={videoObjeto(videoPorId(DEMO), CAMINHO)} />
 
       {/* ---------- abertura ---------- */}
-      <Bloco>
+      {/* sem <Bloco>: o H1 tem que sair no lugar certo do HTML */}
+      <>
         <Secao
           nome="abertura"
           fundo="cinema"
@@ -136,16 +137,16 @@ export default function SuporteEImplantacao() {
             </div>
             <figure className="pn-equipe__foto">
               <Foto
-                nome="equipe-suporte-1"
+                nome="equipe-suporte-2"
                 sizes="(min-width: 1360px) 600px, (min-width: 1024px) 46vw, 92vw"
                 prioridade
-                alt="Cinco colaboradoras do suporte da German Tech, em frente à empresa, em Toledo (PR)"
+                alt="Equipe de suporte da German Tech na escada da entrada da empresa, em Toledo (PR)"
               />
               <figcaption>Parte da equipe de suporte, em Toledo (PR)</figcaption>
             </figure>
           </div>
         </Secao>
-      </Bloco>
+      </>
 
       {/* ---------- do sim ao primeiro dia ---------- */}
       <Bloco>
@@ -354,9 +355,9 @@ export default function SuporteEImplantacao() {
             </figure>
             <figure data-pn-revelar="" data-pn-atraso="1">
               <Foto
-                nome="equipe-suporte-2"
+                nome="equipe-suporte-1"
                 sizes="(min-width: 1200px) 500px, (min-width: 768px) 42vw, 92vw"
-                alt="Equipe da German Tech na escada da entrada da empresa"
+                alt="Cinco colaboradoras da German Tech em frente à empresa"
               />
             </figure>
             <figure data-pn-revelar="" data-pn-atraso="2">

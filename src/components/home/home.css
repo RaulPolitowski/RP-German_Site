@@ -1751,6 +1751,18 @@ html[data-mov="on"] .hm-dores__cartao:not([data-revelado]) .hm-vira__ganho {
   padding: 0;
   list-style: none;
 }
+/* logos oficiais (placa branca): nas entradas do fluxo e no cartão de cada canal */
+.hm-canais__marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hm-canal__marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+}
 .hm-canais__fios {
   width: 100%;
   height: 100%;

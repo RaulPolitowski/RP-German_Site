@@ -130,7 +130,7 @@
     color: var(--marca-indigo);
   }
   .gt-planos__tabela thead th.gt-planos__col-gourmet { box-shadow: inset 0 3px 0 var(--gourmet-laranja); }
-  .gt-planos__tabela tbody th { font-weight: 700; color: var(--texto); text-align: left; }
+  .gt-planos__tabela tbody th { font-weight: 700; color: var(--texto); text-align: left; overflow-wrap: break-word; hyphens: auto; }
   /* primeira coluna fixa na rolagem do celular */
   .gt-planos__tabela tr > :first-child {
     position: sticky;

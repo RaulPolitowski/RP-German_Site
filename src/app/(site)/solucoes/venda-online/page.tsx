@@ -66,6 +66,7 @@ export default function VendaOnline() {
       <JsonLd dados={videoObjeto(videoPorId(CATALOGO), CAMINHO)} />
 
       <Abertura
+        marcas={["mercado-livre", "shopee", "tiktok-shop"]}
         trilha={{ nome: r.nome, caminho: CAMINHO }}
         rotulo={<Rotulo>Soluções // Venda pela internet</Rotulo>}
         pergunta={

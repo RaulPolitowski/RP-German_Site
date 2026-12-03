@@ -267,7 +267,7 @@ export default function LojaEVarejo() {
           { icone: "usuario", texto: "Treinamento gratuito, na rotina da sua loja." },
           { icone: "relogio", texto: "Suporte todo dia até as 22h, inclusive fim de semana e feriado." },
         ]}
-        foto="equipe-suporte-1"
+        foto="equipe-suporte-2"
       />
 
       <Perguntas

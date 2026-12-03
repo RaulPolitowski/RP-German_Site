@@ -44,7 +44,11 @@ export function Imagem({
 /** Texto alternativo padrão de tela (microtextos §8): "Tela do German Tech mostrando …, com dados de demonstração". */
 export function altDaTela(nome: NomeTela): string {
   const d = TELAS[nome].descricao;
-  return `Tela do German Tech mostrando ${d.charAt(0).toLowerCase()}${d.slice(1)}, com dados de demonstração`;
+  // só baixa a primeira letra de palavra comum ("Contas a pagar" → "contas a pagar"); sigla e nome
+  // próprio ficam como estão (antes saía "nFC-e" e "painel do Gestor")
+  const proprio = /^(S*[A-Z]S*[A-Z]|Painel do Gestor|German|Gourmet|Mercado Livre|Shopee|TikTok|Stone|Pix|PDV)/.test(d);
+  const inicio = proprio ? d : d.charAt(0).toLowerCase() + d.slice(1);
+  return `Tela do German Tech mostrando ${inicio}, com dados de demonstração`;
 }
 
 /** Tela REAL do sistema (das gravações dos vídeos publicados, dados fictícios). */

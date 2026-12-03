@@ -267,7 +267,7 @@ export const TELAS = {
 
 export const FOTOS = {
   "equipe-suporte-1": {
-    descricao: "Cinco colaboradoras do suporte",
+    descricao: "Cinco colaboradoras da equipe",
     orientacao: "paisagem",
     arquivos: [
       {
@@ -285,7 +285,7 @@ export const FOTOS = {
     ],
   },
   "equipe-suporte-2": {
-    descricao: "Equipe na escada da entrada",
+    descricao: "Equipe de suporte na escada da entrada",
     orientacao: "paisagem",
     arquivos: [
       {

@@ -57,6 +57,7 @@ export default function Delivery() {
       ))}
 
       <Abertura
+        marcas={["ifood", "whatsapp"]}
         trilha={{ nome: r.nome, caminho: CAMINHO }}
         rotulo={<Rotulo>Soluções // Delivery e iFood</Rotulo>}
         pergunta={

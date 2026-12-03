@@ -59,7 +59,11 @@
     background: linear-gradient(90deg, var(--marca-indigo-medio) 0%, var(--marca-violeta) 100%);
     color: #fff;
     font: var(--tipo-chip);
-    white-space: nowrap;
+    /* cabe numa linha quando há espaço; quando não há, quebra dentro do chip em vez de passar da borda */
+    max-width: 100%;
+    flex-shrink: 0;
+    white-space: normal;
+    text-wrap: balance;
     text-decoration: none;
     box-shadow: var(--sombra-chip);
   }
@@ -145,6 +149,9 @@
   .gt-cartao-claro__valor {
     display: block;
     font: var(--tipo-numero);
+    /* nunca maior que o cartão onde ele é contêiner (faixa de números): em 1024 px o "até 22h"
+       encostava na borda. Fora de contêiner, cqi vale a largura da janela e o limite não pesa. */
+    font-size: min(clamp(2.25rem, 1.7rem + 2.3vw, 3.75rem), 23cqi);
     letter-spacing: -0.02em;
     color: var(--texto-sobre-claro);
   }

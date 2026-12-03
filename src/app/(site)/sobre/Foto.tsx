@@ -8,8 +8,8 @@ import { cx } from "@/lib/cx";
  */
 export const FOTOS = {
   "equipe-geral-15-anos": { grande: [1024, 682], pequena: [640, 426], alt: "Equipe da German Tech reunida em frente à empresa, em Toledo (PR), na comemoração dos 15 anos" },
-  "equipe-suporte-1": { grande: [1024, 682], pequena: [640, 426], alt: "Cinco colaboradoras do suporte da German Tech em frente à empresa, em Toledo (PR)" },
-  "equipe-suporte-2": { grande: [1024, 682], pequena: [640, 426], alt: "Parte da equipe da German Tech na escada da entrada da empresa, em Toledo (PR)" },
+  "equipe-suporte-1": { grande: [1024, 682], pequena: [640, 426], alt: "Cinco colaboradoras da German Tech em frente à empresa, em Toledo (PR)" },
+  "equipe-suporte-2": { grande: [1024, 682], pequena: [640, 426], alt: "Equipe de suporte da German Tech na escada da entrada da empresa, em Toledo (PR)" },
   "equipe-suporte-3": { grande: [682, 1024], pequena: [640, 961], alt: "Quatro pessoas da equipe da German Tech na entrada da empresa, em Toledo (PR)" },
   "equipe-suporte-4": { grande: [1024, 682], pequena: [640, 426], alt: "Quatro pessoas da equipe da German Tech, em Toledo (PR)" },
 } as const;
