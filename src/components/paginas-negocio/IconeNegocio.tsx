@@ -25,6 +25,10 @@ const EXTRAS = {
     '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M7 9h6M7 12.5h4"/><circle cx="16.5" cy="11.5" r="2"/><path d="m15.4 13.3-.8 4.2 1.9-1.1 1.9 1.1-.8-4.2"/>',
   rota: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
   bandeira: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  // balão retangular genérico (nunca o balão redondo com telefone, que é a marca do WhatsApp)
+  conversa: '<path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-7.5l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z"/><path d="M8 9h8M8 12h5"/>',
+  equipe: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.3a4.6 4.6 0 0 1 5 4.7"/>',
+  agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/>',
 } as const;
 
 export type NomeIconeExtra = keyof typeof EXTRAS;

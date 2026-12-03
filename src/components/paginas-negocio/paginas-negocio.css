@@ -350,6 +350,100 @@
     }
   }
 
+  /* palco SEM tela (produto à parte): o caminho de um atendimento em passos */
+  .pn-palco--passos .pn-passos-palco {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding: 58px clamp(20px, 2.6vw, 32px) 56px;
+    box-shadow:
+      0 0 0 1px rgba(201, 196, 255, 0.22),
+      0 40px 80px -24px rgba(4, 2, 18, 0.95),
+      0 0 60px -10px var(--acento-brilho);
+  }
+  @media (min-width: 1024px) {
+    .pn-palco--passos .pn-passos-palco {
+      transform: rotateY(-6deg) rotateX(2deg);
+      transform-origin: 30% 50%;
+    }
+  }
+  .pn-passos-palco__rotulo {
+    margin: 0;
+    color: var(--lavanda-media);
+  }
+  .pn-passos-palco__lista {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* o fio que liga os passos, atrás dos ícones */
+  .pn-passos-palco__lista::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--lavanda-forte), var(--marca-violeta-claro), rgba(139, 133, 255, 0.25));
+  }
+  .pn-passos-palco__lista > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .pn-passos-palco__icone {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--marca-indigo-medio), var(--marca-violeta));
+    color: #fff;
+    box-shadow: var(--sombra-chip);
+  }
+  .pn-passos-palco__icone svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pn-passos-palco__corpo {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding-top: 2px;
+  }
+  .pn-passos-palco__corpo strong {
+    font: 800 clamp(1.0625rem, 1rem + 0.3vw, 1.25rem) / 1.3 var(--font-sans);
+    color: var(--texto-tinta);
+  }
+  .pn-passos-palco__texto {
+    font: 600 0.9375rem / 1.45 var(--font-sans);
+    color: var(--lavanda-suave);
+  }
+  .pn-passos-palco__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .pn-passos-palco__chips .gt-chip {
+    white-space: normal;
+  }
+  html[data-mov="on"] .pn-passos-palco__lista > li {
+    animation: pn-dor-chega 600ms var(--gt-ease-expo) backwards;
+    animation-delay: calc(300ms + var(--i, 0) * 120ms);
+  }
+  .pn-abertura__nota {
+    max-width: 52ch;
+  }
+
   /* chips da abertura entram em fila, uma vez, na carga (não dependem da rolagem) */
   html[data-mov="on"] .pn-variedade li,
   html[data-mov="on"] .pn-chips-abertura li {
@@ -1758,7 +1852,8 @@
     }
     .pn-palco__principal,
     .pn-palco__celular,
-    .pn-palco--retrato .pn-palco__principal {
+    .pn-palco--retrato .pn-palco__principal,
+    .pn-palco--passos .pn-passos-palco {
       transform: none;
     }
     .pn-pacote--destaque {

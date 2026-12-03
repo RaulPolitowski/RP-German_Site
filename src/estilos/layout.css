@@ -101,6 +101,8 @@
     padding: 8px;
     list-style: none;
   }
+  /* painel com linha de apoio (Soluções): cada linha cabe inteira, sem quebrar */
+  .gt-suspenso__painel:has(small) { min-width: 380px; }
   .gt-suspenso[data-aberto] .gt-suspenso__painel { display: grid; gap: 2px; }
   .gt-suspenso__painel a {
     display: grid;

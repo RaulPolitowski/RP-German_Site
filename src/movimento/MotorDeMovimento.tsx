@@ -10,7 +10,10 @@ import { carregarGsap, gsapCarregado, quandoOcioso } from "./carregar";
  *    [data-revelar] quando ~25% dele entra na tela. O que já estava na tela ao
  *    ligar fica visível sem animar (nada pisca). Com "menos movimento", não liga.
  * 2. html[data-pausado] com a aba oculta (pausa os loops de ambiente).
- * 3. html[data-rolou] depois de 8 px de rolagem (cabeçalho transparente → sólido).
+ * 3. html[data-rolou] depois de 8 px de rolagem (cabeçalho transparente → sólido) e
+ *    html[data-ja-rolou], que NÃO volta: libera as seções adiadas da home
+ *    (content-visibility até a 1ª rolagem). Também liga antes de um link para
+ *    dentro da página (#…) e quando a página abre com #, para o pulo cair no lugar certo.
  * 4. Rolagem suave (Lenis) só com mouse/trackpad e sem "menos movimento",
  *    carregada no ocioso; se o GSAP estiver na página, os dois andam juntos.
  */
@@ -30,8 +33,27 @@ export function MotorDeMovimento({ rolagemSuave = true }: { rolagemSuave?: boole
 
     /* 3. rolou */
     let rolou = false;
+    const jaRolou = () => {
+      if (html.hasAttribute("data-ja-rolou")) return;
+      html.setAttribute("data-ja-rolou", "");
+      // as seções adiadas passam a ter a altura real: o ScrollTrigger refaz as posições
+      if (gsapCarregado()) requestAnimationFrame(() => carregarGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh()));
+    };
+    if (window.location.hash) jaRolou();
+    // link para dentro da página: libera as seções ANTES do pulo (fase de captura, antes da navegação)
+    const aoClicar = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (a && a.pathname === window.location.pathname) jaRolou();
+    };
+    document.addEventListener("click", aoClicar, true);
+    window.addEventListener("hashchange", jaRolou);
+    limpezas.push(() => {
+      document.removeEventListener("click", aoClicar, true);
+      window.removeEventListener("hashchange", jaRolou);
+    });
     const aoRolar = () => {
       const agora = window.scrollY > 8;
+      if (agora) jaRolou();
       if (agora !== rolou) {
         rolou = agora;
         if (agora) html.setAttribute("data-rolou", "");

@@ -104,6 +104,74 @@ export function Palco({ principal, celular, celularLargo, virada, retrato, extra
   );
 }
 
+/**
+ * Palco SEM tela: o caminho de um atendimento em passos (cartão de vidro,
+ * ícones e chips da marca). Para produto que ainda não tem tela segura para o
+ * site (Atendente de IA, Atendimento em equipe). Nunca imitar a tela do
+ * produto nem a de um aplicativo de mensagens.
+ */
+export type PassoDoPalco = { icone: NomeIconeNegocio; titulo: string; texto?: string; chips?: string[] };
+
+export function PalcoDePassos({
+  rotulo,
+  passos,
+  virada,
+  legenda,
+}: {
+  rotulo: string;
+  passos: PassoDoPalco[];
+  virada?: { dor: string; ganho: string };
+  legenda: string;
+}) {
+  return (
+    <figure className="pn-palco pn-palco--passos">
+      <div className="pn-palco__cena">
+        <CartaoVidro className="pn-passos-palco">
+          <Rotulo como="p" className="pn-passos-palco__rotulo">
+            {rotulo}
+          </Rotulo>
+          <ol className="pn-passos-palco__lista">
+            {passos.map((p, i) => (
+              <li key={p.titulo} style={{ ["--i" as string]: i }}>
+                <span className="pn-passos-palco__icone" aria-hidden="true">
+                  <IconeNegocio nome={p.icone} />
+                </span>
+                <div className="pn-passos-palco__corpo">
+                  <strong>{p.titulo}</strong>
+                  {p.texto && <span className="pn-passos-palco__texto">{p.texto}</span>}
+                  {p.chips && p.chips.length > 0 && (
+                    <span className="pn-passos-palco__chips">
+                      {p.chips.map((c) => (
+                        <Chip key={c} pequeno>
+                          {c}
+                        </Chip>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </CartaoVidro>
+        {virada && (
+          <div className="pn-virada">
+            <p className="sr-only">
+              Problema: {virada.dor} Solução: {virada.ganho}.
+            </p>
+            <span aria-hidden="true">
+              <CartaoDor como="span" className="pn-virada__dor">
+                {virada.dor}
+              </CartaoDor>
+              <SeloGanho className="pn-virada__ganho">{virada.ganho}</SeloGanho>
+            </span>
+          </div>
+        )}
+      </div>
+      <figcaption className="pn-palco__legenda">{legenda}</figcaption>
+    </figure>
+  );
+}
+
 export function Abertura({
   trilha,
   rotulo,
@@ -116,9 +184,12 @@ export function Abertura({
   rotuloVariedade = "Para",
   tituloLongo,
   marcas,
+  nota,
 }: {
   /** logos oficiais dos parceiros que a página vende ("Integra com"), embaixo dos botões */
   marcas?: IdDoParceiro[];
+  /** linha pequena embaixo dos botões (ex.: "Contratado à parte do sistema German Tech.") */
+  nota?: ReactNode;
   /** h1 comprido (palavra-chave longa): um degrau menor */
   tituloLongo?: boolean;
   trilha: { nome: string; caminho: string };
@@ -146,6 +217,7 @@ export function Abertura({
             </h1>
             <p className="pn-abertura__apoio">{apoio}</p>
             <div className="gt-acoes gt-acoes--empilhar">{acoes}</div>
+            {nota && <p className="pn-nota pn-abertura__nota">{nota}</p>}
             {marcas && marcas.length > 0 && (
               <div className="pn-abertura__marcas">
                 <Rotulo como="p">Integra com</Rotulo>

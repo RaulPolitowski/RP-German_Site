@@ -65,43 +65,69 @@ export function CenaPresa({
 
   useEffect(() => {
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // "menos movimento", ou a página escondeu o palco por CSS (ex.: a home no celular mostra a versão parada):
-    // estado final, sem prender e sem carregar o GSAP
-    const escondido = palco.current ? getComputedStyle(palco.current).display === "none" : false;
-    if (reduzido || escondido) {
+    const parar = () => {
       setEstatica(true);
       setAto(total - 1);
       palco.current?.style.setProperty("--progresso", "1");
+    };
+    if (reduzido) {
+      parar();
       return;
-    }
-    if (process.env.NODE_ENV !== "production") {
-      const n = document.querySelectorAll(".gt-cena").length;
-      if (n > 2) console.warn(`[CenaPresa] ${n} cenas presas nesta página: o máximo é 2.`);
     }
     let cancelado = false;
     let desfazer: (() => void) | undefined;
-    carregarGsap().then(({ gsap }) => {
-      if (cancelado || !raiz.current || !palco.current) return;
-      const alvo = { p: 0 };
-      const tween = gsap.to(alvo, {
-        p: 1,
-        ease: "none",
-        scrollTrigger: { trigger: raiz.current, start: "top top", end: "bottom bottom", scrub: SCRUB },
-        onUpdate: () => {
-          const p = alvo.p;
-          palco.current?.style.setProperty("--progresso", p.toFixed(4));
-          const novo = Math.min(total - 1, Math.floor(p * total));
-          setAto((a) => (a === novo ? a : novo));
-          ouvintes.current.forEach((f) => f(p));
-        },
+    const iniciar = () => {
+      // a página escondeu o palco por CSS (ex.: a home no celular mostra a versão parada):
+      // estado final, sem prender e sem carregar o GSAP
+      if (palco.current && getComputedStyle(palco.current).display === "none") {
+        parar();
+        return;
+      }
+      if (process.env.NODE_ENV !== "production") {
+        const n = document.querySelectorAll(".gt-cena").length;
+        if (n > 2) console.warn(`[CenaPresa] ${n} cenas presas nesta página: o máximo é 2.`);
+      }
+      carregarGsap().then(({ gsap }) => {
+        if (cancelado || !raiz.current || !palco.current) return;
+        const alvo = { p: 0 };
+        const tween = gsap.to(alvo, {
+          p: 1,
+          ease: "none",
+          scrollTrigger: { trigger: raiz.current, start: "top top", end: "bottom bottom", scrub: SCRUB },
+          onUpdate: () => {
+            const p = alvo.p;
+            palco.current?.style.setProperty("--progresso", p.toFixed(4));
+            const novo = Math.min(total - 1, Math.floor(p * total));
+            setAto((a) => (a === novo ? a : novo));
+            ouvintes.current.forEach((f) => f(p));
+          },
+        });
+        desfazer = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
       });
-      desfazer = () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    });
+    };
+    // Só prepara quando a cena chega perto da tela. Ler o estilo do palco (ou o ScrollTrigger medir)
+    // com a seção ainda adiada (content-visibility da home) obrigava o navegador a desenhá-la
+    // inteira na carga: 106 ms de bloqueio no celular, logo depois da 1ª pintura.
+    let io: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window && raiz.current) {
+      io = new IntersectionObserver(
+        (entradas) => {
+          if (!entradas.some((e) => e.isIntersecting)) return;
+          io?.disconnect();
+          if (!cancelado) iniciar();
+        },
+        { rootMargin: "150% 0px" },
+      );
+      io.observe(raiz.current);
+    } else {
+      iniciar();
+    }
     return () => {
       cancelado = true;
+      io?.disconnect();
       desfazer?.();
     };
   }, [total]);

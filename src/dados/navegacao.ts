@@ -22,6 +22,9 @@ export const MENU_PRINCIPAL: EntradaDeMenu[] = [
       { rotulo: "Delivery", href: "/solucoes/delivery", descricao: "iFood e entrega no automático" },
       { rotulo: "Vende na internet", href: "/solucoes/venda-online", descricao: "Marketplaces e loja on-line" },
       { rotulo: "Serviços e contratos", href: "/solucoes/servicos-e-contratos", descricao: "OS, NFS-e e cobrança mensal" },
+      // produtos contratados à parte do German Tech (não são segmento): o nome do produto vai na linha de apoio
+      { rotulo: "Atendente de IA", href: "/solucoes/atendente-de-ia", descricao: "RP Agent: responde o seu cliente na hora" },
+      { rotulo: "Atendimento em equipe", href: "/solucoes/atendimento-em-equipe", descricao: "GzapOne: a equipe toda no WhatsApp da empresa" },
     ],
   },
   {

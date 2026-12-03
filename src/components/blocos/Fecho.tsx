@@ -1,4 +1,5 @@
 import { Botao } from "@/components/marca/Botao";
+import { BotaoComercial } from "@/components/marca/BotaoComercial";
 import { CamadasDeCinema } from "@/components/marca/FundoCinema";
 import { Logo } from "@/components/marca/Logo";
 import { ASSUNTOS, linkComercial } from "@/lib/comercial";
@@ -66,6 +67,33 @@ export function Fecho({ publico = "dois", origem }: { publico?: "dois" | "novos"
             </div>
           </>
         )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * FECHO DAS PÁGINAS DE PRODUTO contratado à parte do German Tech (Atendente de
+ * IA, Atendimento em equipe). Mesma moldura do fecho padrão, mas a pergunta é a
+ * do produto e o botão abre o WhatsApp do COMERCIAL com a origem: a página
+ * /demonstracao mostra o sistema German Tech, não esses produtos. A pergunta e
+ * o texto do botão são os mesmos do vídeo do produto.
+ */
+export function FechoDoProduto({ pergunta, botao, origem, assunto }: { pergunta: string; botao: string; origem: string; assunto: string }) {
+  const idTitulo = "fecho-produto";
+  return (
+    <section className="gt-secao gt-cinema" data-tema="escuro" data-fundo="cinema" data-secao="fecho" aria-labelledby={idTitulo}>
+      <CamadasDeCinema grade colchetes />
+      <div className="gt-conteudo" style={{ textAlign: "center", display: "grid", justifyItems: "center", gap: 28 }}>
+        <Logo largura={220} />
+        <h2 id={idTitulo} className="gt-titulo gt-titulo--secao" style={{ maxWidth: "24ch" }}>
+          {pergunta}
+        </h2>
+        <div className="gt-acoes" style={{ justifyContent: "center" }}>
+          <BotaoComercial origem={origem} assunto={assunto} tamanho="grande">
+            {botao}
+          </BotaoComercial>
+        </div>
       </div>
     </section>
   );

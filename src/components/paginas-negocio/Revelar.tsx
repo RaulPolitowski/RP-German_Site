@@ -23,7 +23,21 @@ export function RevelarAoRolar() {
     // primeira rolagem: as seções de baixo deixam de ser adiadas (content-visibility no CSS)
     const marcarRolagem = () => document.querySelectorAll(".pn-pagina").forEach((p) => p.setAttribute("data-pn-rolou", ""));
     window.addEventListener("scroll", marcarRolagem, { once: true, passive: true });
-    const pararDeOuvir = () => window.removeEventListener("scroll", marcarRolagem);
+    // Link para dentro da página (#como-funciona): libera as seções ANTES do pulo
+    // (fase de captura, antes da navegação). Com a altura provisória das seções
+    // adiadas, o pulo caía centenas de pixels fora do lugar.
+    if (window.location.hash) marcarRolagem();
+    const aoClicar = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (a && a.hash && a.pathname === window.location.pathname) marcarRolagem();
+    };
+    document.addEventListener("click", aoClicar, true);
+    window.addEventListener("hashchange", marcarRolagem);
+    const pararDeOuvir = () => {
+      window.removeEventListener("scroll", marcarRolagem);
+      document.removeEventListener("click", aoClicar, true);
+      window.removeEventListener("hashchange", marcarRolagem);
+    };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return pararDeOuvir;
     const io = new IntersectionObserver(
       (entradas) => {

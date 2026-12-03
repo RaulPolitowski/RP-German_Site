@@ -34,7 +34,7 @@ export default function NaoEncontrada() {
               </Botao>
             </div>
             {solucoes && solucoes.tipo === "grupo" && (
-              <nav aria-label="Soluções por negócio">
+              <nav aria-label="Soluções">
                 <ul className="gt-acoes" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {solucoes.itens.map((it) => (
                     <li key={it.href}>

@@ -2738,3 +2738,17 @@ html[data-mov="on"] .hm-dores__cartao:not([data-revelado]) .hm-vira__ganho {
   max-height: calc(92vh - 60px);
   margin: 0 auto;
 }
+
+/* ===================== DESEMPENHO =====================
+ * Até a 1ª rolagem (html[data-ja-rolou], do MotorDeMovimento), as seções abaixo
+ * da abertura não são calculadas nem desenhadas (content-visibility): no celular
+ * a 1ª pintura deixa de esperar o desenho da página inteira (~2.300 elementos;
+ * a tarefa longa de 0,7 s logo depois do CSS). Mesmo recurso das páginas de
+ * negócio. Link para dentro da página libera tudo antes do pulo.
+ */
+@supports (content-visibility: auto) {
+  html:not([data-ja-rolou]) main:has(> .hm-abertura) > :not(.hm-abertura, script, dialog) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}

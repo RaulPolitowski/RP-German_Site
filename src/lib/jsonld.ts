@@ -129,7 +129,14 @@ export function negocioLocal(): Objeto {
 }
 
 /** SoftwareApplication (sem preço, sem nota: o site não mostra preço). */
-export function aplicativo(o: { nome?: string; descricao: string; caminho: string; categoria?: string }): Objeto {
+export function aplicativo(o: {
+  nome?: string;
+  descricao: string;
+  caminho: string;
+  categoria?: string;
+  /** onde roda; padrão = o sistema German Tech (produto à parte diz o dele) */
+  sistemas?: string;
+}): Objeto {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -137,7 +144,7 @@ export function aplicativo(o: { nome?: string; descricao: string; caminho: strin
     description: o.descricao,
     url: urlAbsoluta(o.caminho),
     applicationCategory: o.categoria ?? "BusinessApplication",
-    operatingSystem: "Windows, Web, Android, iOS",
+    operatingSystem: o.sistemas ?? "Windows, Web, Android, iOS",
     inLanguage: "pt-BR",
     publisher: { "@id": ID_ORGANIZACAO },
   };
