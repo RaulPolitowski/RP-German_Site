@@ -18,6 +18,7 @@ import { SecaoConfigurador } from "@/components/comercial/SecaoConfigurador";
 import { Botao } from "@/components/marca/Botao";
 import { BotaoComercial } from "@/components/marca/BotaoComercial";
 import { Icone, type NomeIcone } from "@/components/marca/Icone";
+import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
 import { Secao } from "@/components/marca/Secao";
 import { CartaoVidro, Chip, Ganho, TituloCena } from "@/components/marca/pecas";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -60,6 +61,19 @@ const PERGUNTAS: ItemDaSanfona[] = [
 ];
 
 const NOME_DA_COLUNA = Object.fromEntries(pacotes.map((p) => [p.id, p.nome]));
+
+/** logos oficiais das integrações (src/dados/logos-parceiros.json), onde a função é a de um parceiro */
+const LOGOS_DA_TURBINA: Record<string, IdDoParceiro[]> = {
+  ifood: ["ifood"],
+  marketplaces: ["mercado-livre", "shopee", "tiktok-shop"],
+  tef: ["stone"],
+};
+const LOGOS_DA_LINHA: Record<string, IdDoParceiro[]> = {
+  "Automação de WhatsApp": ["whatsapp-icone"],
+  "Cardápio digital e iFood": ["ifood"],
+  "Maquininha integrada (TEF)": ["stone"],
+  Marketplaces: ["mercado-livre", "shopee", "tiktok-shop"],
+};
 
 function Celula({ valor }: { valor: string }) {
   if (valor === "sim")
@@ -234,7 +248,16 @@ export default function Planos() {
             <tbody>
               {planos.comparativo.linhas.map((l) => (
                 <tr key={l.funcao}>
-                  <th scope="row">{l.funcao}</th>
+                  <th scope="row">
+                    {l.funcao}
+                    {LOGOS_DA_LINHA[l.funcao] && (
+                      <span className="gt-planos__marcas">
+                        {LOGOS_DA_LINHA[l.funcao].map((id) => (
+                          <LogoParceiro key={id} id={id} tamanho="mini" decorativa={id === "whatsapp-icone" || id === "ifood"} />
+                        ))}
+                      </span>
+                    )}
+                  </th>
                   {l.valores.map((v, i) => (
                     <td key={i}>
                       <Celula valor={v} />
@@ -246,6 +269,7 @@ export default function Planos() {
           </table>
         </div>
         <p className="gt-planos__nota">{planos.comparativo.nota}</p>
+        <p className="gt-planos__nota">As marcas citadas pertencem aos seus donos e aparecem só para mostrar com o que o German Tech se integra.</p>
       </Secao>
 
       {/* 5. TURBINAS */}
@@ -263,12 +287,21 @@ export default function Planos() {
         <ul className="gt-planos__turbinas">
           {planos.turbinas.map((t, i) => {
             const v = videoPorId(t.video.id);
+            const marcas = LOGOS_DA_TURBINA[t.id];
             return (
               <li key={t.id} data-revelar data-revelar-atraso={String(Math.min(i + 1, 6))}>
                 <CartaoVidro className="gt-planos__turbina">
-                  <span className="gt-planos__turbina-icone" aria-hidden="true">
-                    <Icone nome={t.icone as NomeIcone} />
-                  </span>
+                  {marcas ? (
+                    <span className="gt-planos__marcas gt-planos__marcas--turbina">
+                      {marcas.map((id) => (
+                        <LogoParceiro key={id} id={id} tamanho={marcas.length > 1 ? "trio" : "media"} decorativa={t.nome.includes("iFood") && id === "ifood"} />
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="gt-planos__turbina-icone" aria-hidden="true">
+                      <Icone nome={t.icone as NomeIcone} />
+                    </span>
+                  )}
                   <h3>{t.nome}</h3>
                   <p className="gt-planos__turbina-texto">{t.texto}</p>
                   {t.minimo && (

@@ -2,8 +2,8 @@
  * INTEGRAÇÕES (/integracoes). Texto: C:\temp\site-2027\conteudo\integracoes.md.
  * Regra (decisão 6): só o que o cliente JÁ PODE USAR. A lista de integrações sai
  * do integracoes.json (publicar: true); Amazon, Nuvemshop e Pró-Vendas ficam de
- * fora até serem liberadas; Anota AI não existe. Sem logo de parceiro: o nome
- * vai escrito. A capa e a abertura do vídeo de Marketplaces mostram um canal
+ * fora até serem liberadas; Anota AI não existe. Logos OFICIAIS dos parceiros
+ * (pedido do Raul, 03/12/2026) numa placa branca: src/dados/logos-parceiros.json. A capa e a abertura do vídeo de Marketplaces mostram um canal
  * ainda não liberado: aqui o vídeo começa em 0:13 com a capa de marca.
  * Padrões seguros (pendencias.md): maquininha só Stone (37); sem "baixa
  * automática" (38); sem CT-e/MDF-e (14); balança fora (não está no
@@ -14,12 +14,13 @@ import { Fecho } from "@/components/blocos/Fecho";
 import { Trilha } from "@/components/blocos/Trilha";
 import { Botao } from "@/components/marca/Botao";
 import { Icone } from "@/components/marca/Icone";
+import { LogoParceiro } from "@/components/marca/LogoParceiro";
 import { Secao } from "@/components/marca/Secao";
 import { CartaoVidro, Chip, Ganho, Rotulo } from "@/components/marca/pecas";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { IconeNegocio } from "@/components/paginas-negocio/IconeNegocio";
 import { Tela } from "@/components/paginas-negocio/Imagem";
-import { CartaoDeIntegracao, Hub, type DadosDoCartao, type GrupoDoHub } from "@/components/paginas-negocio/Integracoes";
+import { CartaoDeIntegracao, Hub, type DadosDoCartao, type GrupoDoHub, type ItemDoHub } from "@/components/paginas-negocio/Integracoes";
 import { CabecaDeSecao, Bloco } from "@/components/paginas-negocio/Secoes";
 import { BotaoVideo, CartaoVideo } from "@/components/paginas-negocio/Video";
 import { capaDo, refVideo, resumoDo } from "@/components/paginas-negocio/apoio";
@@ -64,22 +65,26 @@ const CARTOES: Record<string, DadosDoCartao> = {
       "O pedido chega e vira delivery com um clique, com nota, estoque e acerto do motoboy. E os repasses: quanto vendeu, quanto o iFood cobrou e quando cai.",
     pacote: "vem no Gourmet; nos outros, turbina a partir do Completo",
     video: refVideo(IFOOD, 37),
+    logos: ["ifood"],
   },
   "mercado-livre": {
     icone: "venda",
     texto: "Pedido pronto, estoque único e nota em lote. Publique, pause e responda perguntas sem sair do sistema.",
+    logos: ["mercado-livre"],
     pacote: `Marketplaces (${PACOTE_TURBINA})`,
     video: refVideo(MARKETPLACES, 103),
   },
   shopee: {
     icone: "venda",
     texto: "Pedido com um clique em buscar, estoque único e a nota subindo sozinha para o pedido.",
+    logos: ["shopee"],
     pacote: `Marketplaces (${PACOTE_TURBINA})`,
     video: refVideo(MARKETPLACES, 46),
   },
   "tiktok-shop": {
     icone: "venda",
     texto: "O pedido entra sozinho e o anúncio se atualiza com o estoque.",
+    logos: ["tiktok-shop"],
     pacote: `Marketplaces (${PACOTE_TURBINA})`,
     video: refVideo(MARKETPLACES, 93),
   },
@@ -99,6 +104,7 @@ const CARTOES: Record<string, DadosDoCartao> = {
   tef: {
     icone: "maquininha",
     texto: "O valor vai sozinho do caixa para a maquininha da Stone e volta conferido. Ninguém digita valor.",
+    logos: ["stone"],
     pacote: PACOTE_TURBINA,
     video: refVideo(DEMO, 152),
   },
@@ -127,10 +133,11 @@ function grupos(categorias: string[]): GrupoDoHub[] {
   return categorias
     .map((c) => ({
       nome: NOME_DO_GRUPO[c],
-      itens: porCategoria(c).map((i) => {
-        if (i.id === "tef") return "Maquininha integrada (Stone)";
-        if (i.id === "boletos") return "Boletos nos principais bancos";
-        return CARTOES[i.id].nome ?? i.nome;
+      itens: porCategoria(c).map((i): ItemDoHub => {
+        if (i.id === "tef") return { texto: "Maquininha integrada", logo: "stone" };
+        if (i.id === "boletos") return { texto: "Boletos nos principais bancos" };
+        const logo = CARTOES[i.id].logos?.[0];
+        return { texto: CARTOES[i.id].nome ?? i.nome, logo, soLogo: Boolean(logo) };
       }),
     }))
     .filter((g) => g.itens.length > 0);
@@ -273,6 +280,9 @@ export default function Integracoes() {
                 }
                 texto="Do número da própria loja, com o nome de cada cliente. Conecta com um QR Code."
               />
+              <div className="pn-integracao__marcas" style={{ margin: "0 0 20px" }}>
+                <LogoParceiro id="whatsapp" />
+              </div>
               <ul className="pn-pacote__itens" aria-label="O que a Automação de WhatsApp faz">
                 {[
                   "Cobrança de quem está devendo",
@@ -463,6 +473,9 @@ export default function Integracoes() {
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </CartaoVidro>
+          <p className="pn-nota" style={{ marginTop: 18 }}>
+            As marcas citadas pertencem aos seus donos e aparecem aqui só para mostrar com o que o German Tech se integra.
+          </p>
         </Secao>
       </Bloco>
 

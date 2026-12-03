@@ -2,28 +2,57 @@
  * Peças da página de Integrações: o hub (a logo no meio, os grupos ligados nela)
  * e o cartão de cada integração. A LISTA sai do integracoes.json (só o que está
  * em produção e com publicar: true): integração despublicada some sozinha.
- * Logo de parceiro: nenhuma (o nome vai escrito) e nada de parceiro animando.
+ * Logo de parceiro: a OFICIAL, numa placa branca (LogoParceiro), só para indicar
+ * com o que o sistema se integra; nada de parceiro animando ou endossando.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { Logo } from "@/components/marca/Logo";
+import { LogoParceiro, type IdDoParceiro } from "@/components/marca/LogoParceiro";
 import { CartaoVidro, Rotulo } from "@/components/marca/pecas";
 import type { Integracao } from "@/lib/dados";
 import { cx } from "@/lib/cx";
+import logos from "@/dados/logos-parceiros.json";
 import { IconeNegocio, type NomeIconeNegocio } from "./IconeNegocio";
 import { Tela } from "./Imagem";
 import type { NomeTela } from "./midia";
 import { BotaoVideo, type RefVideo } from "./Video";
 
-export type GrupoDoHub = { nome: string; itens: string[] };
+/** item do hub: o nome; com logo, a logo oficial (e o texto só quando ele diz mais que a marca) */
+export type ItemDoHub = { texto: string; logo?: IdDoParceiro; soLogo?: boolean };
+export type GrupoDoHub = { nome: string; itens: ItemDoHub[] };
+
+/** banco (como está no integracoes.json) → logo oficial */
+const LOGO_DO_BANCO: Record<string, IdDoParceiro> = {
+  "Banco do Brasil": "banco-do-brasil",
+  "Banco do Nordeste": "banco-do-nordeste",
+  Santander: "santander",
+  Banrisul: "banrisul",
+  Caixa: "caixa",
+  "Itaú": "itau",
+  Sicredi: "sicredi",
+  Sicoob: "sicoob",
+  Bradesco: "bradesco",
+  Safra: "safra",
+  Cresol: "cresol",
+};
 
 export function Hub({ esquerda, direita, legenda }: { esquerda: GrupoDoHub[]; direita: GrupoDoHub[]; legenda: ReactNode }) {
   const grupo = (g: GrupoDoHub, i: number) => (
     <li key={g.nome} className="pn-hub__grupo" style={{ "--i": i } as CSSProperties}>
       <Rotulo como="p">{g.nome}</Rotulo>
       <ul>
-        {g.itens.map((it) => (
-          <li key={it}>{it}</li>
-        ))}
+        {g.itens.map((it) =>
+          it.logo && it.soLogo ? (
+            <li key={it.texto} className="pn-hub__marca">
+              <LogoParceiro id={it.logo} tamanho="pequena" />
+            </li>
+          ) : (
+            <li key={it.texto} className={it.logo ? "pn-hub__com-marca" : undefined}>
+              {it.texto}
+              {it.logo && <LogoParceiro id={it.logo} tamanho="pequena" />}
+            </li>
+          ),
+        )}
       </ul>
     </li>
   );
@@ -49,12 +78,18 @@ export type DadosDoCartao = {
   video?: RefVideo;
   tela?: NomeTela;
   telaCelular?: boolean;
-  /** lista em texto (ex.: os bancos), sem logo */
+  /** logos oficiais no topo do cartão, no lugar do ícone */
+  logos?: IdDoParceiro[];
+  /** lista (ex.: os bancos): com logo oficial quando houver, senão o nome escrito */
   lista?: string[];
   rotuloDaLista?: string;
   /** a tela (celular) ao lado do texto, não embaixo */
   lado?: boolean;
 };
+
+function nomeDaMarca(id: IdDoParceiro) {
+  return logos.logos[id].nome;
+}
 
 export function CartaoDeIntegracao({ integracao, dados, indice }: { integracao?: Integracao; dados: DadosDoCartao; indice: number }) {
   const nome = dados.nome ?? integracao?.nome ?? "";
@@ -63,9 +98,17 @@ export function CartaoDeIntegracao({ integracao, dados, indice }: { integracao?:
       <CartaoVidro como="article" className={cx("pn-integracao pn-grupo", dados.lado && "pn-integracao--lado")}>
         <div className="pn-integracao__corpo">
           <div className="pn-grupo__topo">
-            <span className="pn-grupo__icone" aria-hidden="true">
-              <IconeNegocio nome={dados.icone} />
-            </span>
+            {dados.logos ? (
+              <span className="pn-integracao__marcas">
+                {dados.logos.map((l) => (
+                  <LogoParceiro key={l} id={l} decorativa={nome.includes(nomeDaMarca(l))} />
+                ))}
+              </span>
+            ) : (
+              <span className="pn-grupo__icone" aria-hidden="true">
+                <IconeNegocio nome={dados.icone} />
+              </span>
+            )}
             <h3>{nome}</h3>
           </div>
           <p>{dados.texto}</p>
@@ -77,9 +120,15 @@ export function CartaoDeIntegracao({ integracao, dados, indice }: { integracao?:
                 </Rotulo>
               )}
               <ul className="pn-bancos">
-                {dados.lista.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
+                {dados.lista.map((b) =>
+                  LOGO_DO_BANCO[b] ? (
+                    <li key={b} className="pn-bancos__marca">
+                      <LogoParceiro id={LOGO_DO_BANCO[b]} tamanho="pequena" />
+                    </li>
+                  ) : (
+                    <li key={b}>{b}</li>
+                  ),
+                )}
               </ul>
             </div>
           )}

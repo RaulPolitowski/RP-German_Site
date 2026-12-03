@@ -354,8 +354,11 @@ export default function Guia() {
             <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 8 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/marca/simbolo.svg" alt="Símbolo da German Tech" width={72} height={72} style={{ borderRadius: 16 }} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/marca/icone-g.svg" alt="Ícone G da German Tech" width={72} height={72} />
               <p className="gt-pequeno" style={{ margin: 0 }}>
-                Símbolo ‹/› (aprovado em 02/12/2026): favicon, ícone do celular e do manifesto. Arquivos em public/marca/simbolo*.
+                Símbolo ‹/› (aprovado em 02/12/2026): avatar e peças da marca. Ícone da aba, do celular e do manifesto: o G nas cores novas
+                (03/12/2026, o ‹/› ficava apagado na aba). Arquivos em public/marca/simbolo* e public/marca/icone-g*.
               </p>
             </div>
           </div>

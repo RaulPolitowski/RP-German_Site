@@ -735,6 +735,28 @@
   /* ===================== CABEÇA DE PÁGINA INTERNA ===================== */
   .gt-cabeca-pagina { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px); }
   .gt-cabeca-pagina .gt-acoes { margin-top: 28px; }
+
+  /* ===================== LOGO DE PARCEIRO (placa branca) ===================== */
+  /* a logo oficial vem feita para fundo branco: a placa leva o branco aos dois temas */
+  .gt-logo-parceiro {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    box-sizing: content-box;
+    width: var(--placa-l);
+    height: var(--placa-a);
+    padding: 7px 11px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(15, 10, 40, 0.1),
+      0 10px 22px -14px rgba(4, 2, 18, 0.8);
+  }
+  .gt-logo-parceiro img { display: block; max-width: 100%; height: auto; }
+  .gt-logo-parceiro--mini { padding: 3px 7px; border-radius: 7px; }
+  .gt-logo-parceiro--pequena { padding: 6px 9px; border-radius: 10px; }
+  .gt-logo-parceiro--trio { padding: 6px 8px; border-radius: 10px; }
+  .gt-logos-parceiros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 }
 
 /* sombra dos títulos só no escuro */

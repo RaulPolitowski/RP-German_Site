@@ -4,24 +4,35 @@
  * fotografadas pelo Chromium do Playwright. Sem IA, sem banco de imagem.
  *   public/og/padrao.jpg                    1200×630  — compartilhamento (Open Graph, JPEG ~100 KB)
  *   public/marca/logo-germantech-clara.png  1200 px   — logo para o JSON-LD (Organization)
- *   src/app/apple-icon.png                  180×180   — ícone do iPhone (do símbolo ‹/› em src/app/icon.svg)
+ *   src/app/apple-icon.png                  180×180   — ícone do iPhone (o "G" de src/app/icon.svg, sem cantos: o iOS arredonda)
+ *   src/app/favicon.ico                     16/32/48  — ícone da aba para quem não lê o SVG
+ *   public/marca/icone-g.svg, -192.png, -512.png      — ícones do manifesto
+ *
+ * Ícone da aba = "G" branco no quadrado violeta→índigo (src/app/icon.svg). É o G
+ * do site antigo nas cores novas: o Raul achou o símbolo ‹/› apagado na aba
+ * (03/12/2026). O ‹/› segue como símbolo da marca (avatar, guia).
+ *
+ * As fontes vão embutidas (data:) porque setContent abre em about:blank, que não
+ * lê arquivo local: com o caminho errado a imagem saía na fonte serifada.
  * Rodar só quando a marca mudar: `node scripts/gerar-imagens-da-marca.mjs`
  * (pesado: na máquina do Raul, sob a trava).
  */
 import { chromium } from "@playwright/test";
-import { mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
-const fonte = (f) => pathToFileURL(join(raiz, "src/estilos/fontes", f)).href;
+const fonte = (f) => `data:font/woff2;base64,${readFileSync(join(raiz, "public/fontes", f)).toString("base64")}`;
 const svgEscura = readFileSync(join(raiz, "public/marca/logo-germantech-escura.svg"), "utf8");
 const svgClara = readFileSync(join(raiz, "public/marca/logo-germantech-clara.svg"), "utf8");
 const icone = readFileSync(join(raiz, "src/app/icon.svg"), "utf8");
+/** o mesmo ícone sem os cantos arredondados (o iOS aplica a máscara dele) */
+const iconeQuadrado = icone.replace(/rx="[\d.]+"/g, 'rx="0"');
 
 const base = `
-@font-face { font-family: Montserrat; src: url("${fonte("Montserrat-latin.woff2")}") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "JetBrains Mono"; src: url("${fonte("JetBrainsMono-latin.woff2")}") format("woff2"); font-weight: 100 800; }
+@font-face { font-family: Montserrat; src: url("${fonte("montserrat-latin-v1.woff2")}") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("${fonte("jetbrains-mono-latin-v1.woff2")}") format("woff2"); font-weight: 100 800; }
 * { box-sizing: border-box; margin: 0; }
 body { background: transparent; }
 `;
@@ -61,8 +72,30 @@ h1 b { color: #2fe07f; font-weight: 900; }
 const logo = `<!doctype html><html><head><meta charset="utf-8"><style>${base} .l { width: 1200px; padding: 40px; } .l svg { width: 100%; height: auto; display: block; }</style></head>
 <body><div class="l">${svgClara}</div></body></html>`;
 
-const apple = `<!doctype html><html><head><meta charset="utf-8"><style>${base} .i { width: 180px; height: 180px; } .i svg { width: 180px; height: 180px; display: block; }</style></head>
-<body><div class="i">${icone}</div></body></html>`;
+const paginaDoIcone = (svg, lado) => `<!doctype html><html><head><meta charset="utf-8"><style>${base} .i { width: ${lado}px; height: ${lado}px; } .i svg { width: ${lado}px; height: ${lado}px; display: block; }</style></head>
+<body><div class="i">${svg}</div></body></html>`;
+
+/** .ico com PNGs dentro (aceito por todos os navegadores atuais) */
+function montarIco(pngs) {
+  const cabecalho = Buffer.alloc(6 + 16 * pngs.length);
+  cabecalho.writeUInt16LE(0, 0);
+  cabecalho.writeUInt16LE(1, 2);
+  cabecalho.writeUInt16LE(pngs.length, 4);
+  let deslocamento = cabecalho.length;
+  pngs.forEach(({ lado, dados }, i) => {
+    const e = 6 + 16 * i;
+    cabecalho.writeUInt8(lado >= 256 ? 0 : lado, e);
+    cabecalho.writeUInt8(lado >= 256 ? 0 : lado, e + 1);
+    cabecalho.writeUInt8(0, e + 2);
+    cabecalho.writeUInt8(0, e + 3);
+    cabecalho.writeUInt16LE(1, e + 4);
+    cabecalho.writeUInt16LE(32, e + 6);
+    cabecalho.writeUInt32LE(dados.length, e + 8);
+    cabecalho.writeUInt32LE(deslocamento, e + 12);
+    deslocamento += dados.length;
+  });
+  return Buffer.concat([cabecalho, ...pngs.map((p) => p.dados)]);
+}
 
 const navegador = await chromium.launch();
 try {
@@ -72,16 +105,27 @@ try {
   await pagina.setViewportSize({ width: 1200, height: 630 });
   await pagina.setContent(og, { waitUntil: "load" });
   await pagina.evaluate(() => document.fonts.ready);
+  const fontes = await pagina.evaluate(() => [document.fonts.check('900 96px Montserrat'), document.fonts.check('600 20px "JetBrains Mono"')]);
+  if (fontes.includes(false)) throw new Error(`fonte não carregou no og/padrao.jpg (Montserrat, JetBrains Mono): ${fontes}`);
   await pagina.locator(".cena").screenshot({ path: join(raiz, "public/og/padrao.jpg"), type: "jpeg", quality: 84 });
 
   await pagina.setViewportSize({ width: 1200, height: 400 });
   await pagina.setContent(logo, { waitUntil: "load" });
   await pagina.locator(".l").screenshot({ path: join(raiz, "public/marca/logo-germantech-clara.png"), omitBackground: true });
 
-  await pagina.setViewportSize({ width: 180, height: 180 });
-  await pagina.setContent(apple, { waitUntil: "load" });
-  await pagina.locator(".i").screenshot({ path: join(raiz, "src/app/apple-icon.png") });
-  console.log("og/padrao.jpg, marca/logo-germantech-clara.png e app/apple-icon.png gerados");
+  const fotografarIcone = async (svg, lado) => {
+    await pagina.setViewportSize({ width: lado, height: lado });
+    await pagina.setContent(paginaDoIcone(svg, lado), { waitUntil: "load" });
+    return pagina.locator(".i").screenshot({ omitBackground: true });
+  };
+  writeFileSync(join(raiz, "src/app/apple-icon.png"), await fotografarIcone(iconeQuadrado, 180));
+  writeFileSync(join(raiz, "public/marca/icone-g-192.png"), await fotografarIcone(icone, 192));
+  writeFileSync(join(raiz, "public/marca/icone-g-512.png"), await fotografarIcone(icone, 512));
+  copyFileSync(join(raiz, "src/app/icon.svg"), join(raiz, "public/marca/icone-g.svg"));
+  const pngs = [];
+  for (const lado of [16, 32, 48]) pngs.push({ lado, dados: await fotografarIcone(icone, lado) });
+  writeFileSync(join(raiz, "src/app/favicon.ico"), montarIco(pngs));
+  console.log("og/padrao.jpg, marca/logo-germantech-clara.png, app/apple-icon.png, app/favicon.ico e marca/icone-g-* gerados");
 } finally {
   await navegador.close();
 }

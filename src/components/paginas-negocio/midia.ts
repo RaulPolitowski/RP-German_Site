@@ -36,7 +36,7 @@ export const TELAS = {
     ],
   },
   "painel-do-gestor-celular": {
-    descricao: "Painel do Gestor no celular: receitas, despesas e resultado",
+    descricao: "Painel do Gestor no celular: vendas de hoje, mês contra a meta e resultado do mês",
     orientacao: "retrato",
     arquivos: [
       {

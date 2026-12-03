@@ -132,7 +132,7 @@ export function PainelCena({ cartoes }: { cartoes: CartaoDoPainel[] }) {
       <div className="hm-pilha__celular">
         <Tela
           tela={TELAS.painelCelular}
-          alt="O Painel do Gestor no celular, com receitas, despesas e resultado, com dados de demonstração"
+          alt="O Painel do Gestor no celular, com as vendas de hoje, o mês contra a meta e o resultado do mês, com dados de demonstração"
           sizes="190px"
           className="hm-pilha__celular-img"
         />

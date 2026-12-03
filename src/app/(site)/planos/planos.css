@@ -198,6 +198,9 @@
   }
   .gt-planos__turbinas > li { display: flex; }
   .gt-planos__turbina { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+  /* logos oficiais dos parceiros (placa branca): na tabela, embaixo do nome; na turbina, no lugar do ícone */
+  .gt-planos__marcas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .gt-planos__marcas--turbina { gap: 8px; margin: 0; min-height: 60px; align-items: center; }
   .gt-planos__turbina h3 { margin: 4px 0 0; font: var(--tipo-subtitulo); color: #fff; }
   .gt-planos__turbina-icone,
   .gt-planos__jeito-icone {

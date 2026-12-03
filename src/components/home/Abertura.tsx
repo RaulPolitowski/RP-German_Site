@@ -34,7 +34,7 @@ export function Abertura({ demo }: { demo: Video }) {
 
         {/* HUD de câmera (decorativo: os números estão na faixa de prova logo abaixo) */}
         <p className="hm-abertura__hud hm-abertura__hud--esq gt-rotulo" aria-hidden="true">
-          Feito em Toledo (PR)
+          Treinamento gratuito · equipe própria
         </p>
         {empresas && municipios && (
           <p className="hm-abertura__hud hm-abertura__hud--dir gt-rotulo" aria-hidden="true">

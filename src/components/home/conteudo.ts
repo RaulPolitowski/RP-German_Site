@@ -56,7 +56,8 @@ export const PORTAS: Porta[] = [
     variedade: "Roupas, calçados, material de construção, pet shop, cosméticos, papelaria…",
     ganho: "Caixa rápido, estoque que bate e etiqueta pronta.",
     href: "/solucoes/loja-e-varejo",
-    video: "mG36BchA98g",
+    // capa e prévia do vídeo do Painel do Gestor novo (a demonstração geral mostra o painel antigo)
+    video: "I4QLknfe_yY",
   },
   {
     id: "restaurantes-e-bares",
@@ -167,7 +168,7 @@ export const MODULOS: ModuloDaHome[] = [
     icone: "painel",
     previa: "O dia da sua empresa numa tela só, no computador e no celular.",
     ganho: "O dia em segundos",
-    destino: destinoDeVideo("mG36BchA98g", 488),
+    destino: destinoDeVideo("I4QLknfe_yY", 72),
   },
 ];
 

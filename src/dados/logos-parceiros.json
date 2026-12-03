@@ -1,0 +1,131 @@
+{
+  "_leia": "Logos OFICIAIS dos parceiros (kit de 03/12/2026, C:/temp/site-2027/ajustes-0312/logos). Só indicam com o que o German Tech se integra: nunca recolorir, esticar, cortar ou pôr efeito; sempre numa placa branca (LogoParceiro). WhatsApp: a logo nunca é o maior destaque da página e não substitui a palavra. Fora do site por ora: Amazon (uso por terceiros só com autorização), Nuvemshop e Mercado Pago (integração ainda não anunciada), Pix (o manual pede 240 px com o selo do Banco Central).",
+  "logos": {
+    "ifood": {
+      "nome": "iFood",
+      "arquivo": "/marca/parceiros/ifood.svg",
+      "proporcao": 1.891,
+      "fonte": "https://commons.wikimedia.org/wiki/File:IFood_logo.svg (desenho conferido com a logo oficial do site institucional: https://institucional.ifood.com.br/wp-content/uploads/2023/09/cropped-logoifoodbrancoAtivo-1.png)",
+      "observacao": "Logo oficial (nome \"ifood\" com a seta). O desenho é o mesmo da logo publicada no site institucional do iFood (lá em branco, 2023); o vetor veio do Wikimedia Commons, no vermelho #EA1D2C. Dúvida: o favicon de 2026 e a interface do iFood usam o vermelho #EB0033 — se o iFood mandar kit novo, trocar. Não alterar cor nem proporção; usar só para dizer que o sistema se integra, sem sugerir parceria oficial."
+    },
+    "mercado-livre": {
+      "nome": "Mercado Livre",
+      "arquivo": "/marca/parceiros/mercado-livre.svg",
+      "proporcao": 3.911,
+      "fonte": "C:\\Users\\Raul\\Videos\\integracoes-german-tech\\material\\logos\\mercadolivre.svg (conferido com a logo oficial do cabeçalho: https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/7.55.0/mercadolibre/pt_logo_large_plus@2x.webp e o emblema oficial https://http2.mlstatic.com/frontend-assets/seller-web-navigation/ui-navigation/1.37.0-rc-2/mercadolibre/sellers_logo.svg)",
+      "observacao": "Logo NOVA (2023): aperto de mãos com contorno azul e \"mercado livre\" em duas linhas. O site do Mercado Livre só publica essa versão em imagem (webp/png); usei o vetor que já estava nos vídeos, que tem o mesmo desenho, e acertei o azul do arquivo (#25327B) para o azul que o próprio Mercado Livre usa na web e no emblema oficial (#2D3277). Amarelo #FFD100. Não alterar cores nem separar o emblema do nome."
+    },
+    "shopee": {
+      "nome": "Shopee",
+      "arquivo": "/marca/parceiros/shopee.svg",
+      "proporcao": 3.123,
+      "fonte": "https://shopee.com.br/ (logo \"icon-shopee-logo\" do cabeçalho, no pacote https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/)",
+      "observacao": "Logo oficial do cabeçalho do shopee.com.br (sacola + \"Shopee\"); lá ela é branca sobre o laranja, aqui está no laranja da marca #EE4D2D. É o mesmo desenho do arquivo que já usávamos nos vídeos. Não alterar a cor; manter a sacola junto do nome."
+    },
+    "tiktok-shop": {
+      "nome": "TikTok Shop",
+      "arquivo": "/marca/parceiros/tiktok-shop.svg",
+      "proporcao": 2.564,
+      "fonte": "https://lf16-scmcdn.oecstatic.com/obj/oec-magellan-sg/i18n/ecom/TTS/normal/main/static/media/logo.1e4a311e.svg (logo do TikTok Shop Seller Center, https://seller-br.tiktok.com/)",
+      "observacao": "Logo oficial \"TikTok Shop\" (nota do TikTok + \"TikTok Shop\" empilhado) do TikTok Shop Seller Center. No site deles ela é branca (cabeçalho escuro); aqui as partes brancas viraram preto #000000, que é como a TikTok aplica a marca em fundo claro, mantendo o ciano #25F4EE e o vermelho #FE2C55 da nota. Não mudar as cores da nota, não distorcer, respeitar a área de respiro e não sugerir parceria ou endosso da TikTok. Dúvida: confirmar com o kit de marca do TikTok Shop (não é público)."
+    },
+    "stone": {
+      "nome": "Stone",
+      "arquivo": "/marca/parceiros/stone.svg",
+      "proporcao": 3.775,
+      "fonte": "https://ajuda.stone.com.br/ (logo vetorial do rodapé da central de ajuda da Stone; mesmo desenho do cabeçalho do https://www.stone.com.br/, que lá é imagem pequena: https://martech-web-cdn.stone.com.br/incoming/stone/23044f5f-bd46-46d5-a09e-b147e7f36296/Logos-Rebrand.png)",
+      "observacao": "Logo NOVA da Stone (rebranding de julho/2026: verde mais vivo #00D700 e letra nova, com o \"o\" torcido). A logo antiga (stone com a gota verde) que estava nos vídeos NÃO é mais a atual. O blog da Stone usa a mesma logo em verde-escuro #003D1C; o site principal usa o verde #00D700. Não alterar a cor nem o desenho do \"o\"."
+    },
+    "whatsapp": {
+      "nome": "WhatsApp",
+      "arquivo": "/marca/parceiros/whatsapp.svg",
+      "proporcao": 4.301,
+      "fonte": "Pacote oficial WhatsApp Brand Resource Center (https://www.meta.com/pt-br/brand/resources/whatsapp/whatsapp-brand/), arquivo 02_Inline/01_Digital RGB/03_SVG/Digital_Inline_Green_RGB_2026.svg",
+      "observacao": "Logo oficial 2026 com o nome (ícone + \"WhatsApp\", tudo no verde #25D366). Regras oficiais: não modificar o desenho nem as cores; não combinar o logo com outras palavras ou imagens; não usar o logo no lugar da palavra \"WhatsApp\" numa frase; escrever sempre \"WhatsApp\" (W e A maiúsculos); o logo não pode ser o elemento de maior destaque da página; não sugerir parceria, patrocínio ou endosso do WhatsApp; não usar com verbo (\"mande um WhatsApp\"); conferir de tempos em tempos se há versão nova. O ícone antigo (balão cheio com degradê e sombra) dos vídeos é a versão velha."
+    },
+    "whatsapp-icone": {
+      "nome": "WhatsApp",
+      "arquivo": "/marca/parceiros/whatsapp-icone.svg",
+      "proporcao": 1,
+      "fonte": "Pacote oficial WhatsApp Brand Resource Center (https://www.meta.com/pt-br/brand/resources/whatsapp/whatsapp-brand/), arquivo 01_Glyph/01_Digital RGB/03_SVG/Digital_Glyph_Green_RGB_2026.svg",
+      "observacao": "Ícone oficial 2026 (balão em contorno com o telefone), verde #25D366. Mesmas regras da logo com nome; não usar imagens parecidas com o telefone do WhatsApp nem redesenhar o ícone."
+    },
+    "banco-do-brasil": {
+      "nome": "Banco do Brasil",
+      "arquivo": "/marca/parceiros/banco-do-brasil.svg",
+      "proporcao": 7.133,
+      "fonte": "https://commons.wikimedia.org/wiki/File:Banco_do_Brasil_Logo.svg (cores conferidas com o design system do https://www.bb.com.br/site/ e com o ícone oficial do app na Play Store)",
+      "observacao": "Assinatura horizontal azul (símbolo + \"Banco do Brasil\") no azul atual do BB #465EFF. O BB também usa a marca sobre o amarelo #FCFC30; numa plaquinha branca, usar esta azul. A versão antiga (azul-escuro sobre amarelo forte) não é mais a atual. Dúvida: não achei o arquivo vetorial no site do BB (o cabeçalho usa um ícone embutido no código), por isso o vetor veio do Commons."
+    },
+    "banco-do-nordeste": {
+      "nome": "Banco do Nordeste",
+      "arquivo": "/marca/parceiros/banco-do-nordeste.svg",
+      "proporcao": 2.787,
+      "fonte": "https://www.bnb.gov.br/o/bnb-dxp-theme/images/logo-bnb.svg",
+      "observacao": "Logo oficial do cabeçalho do bnb.gov.br (símbolo vinho #A6193C com moldura laranja #F68B1F + \"Banco do Nordeste\"). Não alterar cores nem separar o símbolo do nome."
+    },
+    "santander": {
+      "nome": "Santander",
+      "arquivo": "/marca/parceiros/santander.svg",
+      "proporcao": 5.714,
+      "fonte": "https://www.santander.com/content/dam/santander-com/images/logo/santander-logo-positive.svg",
+      "observacao": "Logo oficial positiva do site do Grupo Santander (chama + \"Santander\"), vermelho #EC0000. O santander.com.br bloqueia acesso automático; o desenho é o mesmo no Brasil. Não alterar a cor nem separar a chama do nome."
+    },
+    "banrisul": {
+      "nome": "Banrisul",
+      "arquivo": "/marca/parceiros/banrisul.svg",
+      "proporcao": 5.321,
+      "fonte": "https://www.banrisul.com.br/bom/multimidia/bomd99im_banrisul_logo-positivo.svg",
+      "observacao": "Logo oficial positiva do banrisul.com.br (marca de 2022: hexágonos coloridos + \"banrisul\" em azul-marinho #000050). A logo antiga (símbolo azul com \"Banrisul\" maiúsculo) não é mais a atual."
+    },
+    "caixa": {
+      "nome": "Caixa Econômica Federal",
+      "arquivo": "/marca/parceiros/caixa.svg",
+      "proporcao": 4.132,
+      "fonte": "https://www.caixa.gov.br/Style%20Library/devgn-nm-all/icones/nm-caixa-neg-02.svg (logo do cabeçalho; paleta oficial em https://www.caixa.gov.br/Style%20Library/devgn/devgn-nm-vem-realizar/cores-nm-root-01-11-2026-09h30.css)",
+      "observacao": "Marca NOVA da Caixa, lançada em 09/11/2026 (\"Vem realizar\"): \"caixa\" em minúsculas com o X redesenhado. O desenho é o do cabeçalho do caixa.gov.br, que lá é branco sobre azul; aqui as letras estão no azul principal da paleta oficial (#0033FF) e o X mantém o laranja principal #FF8A16 — igual à versão positiva publicada no Wikimedia Commons. A troca nas agências vai até 2030 e o app ainda mostra a marca antiga; a antiga (CAIXA maiúsculo, azul #005CA9 e laranja #F39200) não deve mais ser usada no site. Dúvida: a Caixa não publicou a versão positiva em arquivo; conferir quando sair o kit de imprensa."
+    },
+    "itau": {
+      "nome": "Itaú",
+      "arquivo": "/marca/parceiros/itau.svg",
+      "proporcao": 1,
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Unibanco_logo_2023.svg (laranja conferido com o ícone oficial do app Itaú na Play Store)",
+      "observacao": "Logo NOVA do Itaú (dezembro/2023, 100 anos): quadrado laranja arredondado com \"itaú\" em branco; laranja #FF6200. O itau.com.br bloqueia acesso automático, então o vetor veio do Commons. A logo antiga (quadrado azul com letras amarelas) não deve mais ser usada. As letras são VAZADAS (transparentes): na plaquinha branca aparecem brancas, mas sobre fundo escuro ficariam da cor do fundo — fora da plaquinha, pôr um fundo branco atrás. Não alterar a cor nem tirar o quadrado."
+    },
+    "sicredi": {
+      "nome": "Sicredi",
+      "arquivo": "/marca/parceiros/sicredi.svg",
+      "proporcao": 4.244,
+      "fonte": "https://commons.wikimedia.org/wiki/File:Logotipo_do_Sicredi_(2016).svg (idêntico à arte do Manual de Aplicação da Marca: https://www.sicredi.com.br/media/coop/filer_public/2022/06/28/manual_de_aplicacao.pdf; mesmo desenho do cabeçalho do https://www.sicredi.com.br/)",
+      "observacao": "Logo oficial (cata-vento + \"Sicredi\"). Regras do manual da Sicredi: não distorcer, não rotacionar, não alterar as cores, não aplicar transparência, sombra ou contorno, não aplicar a marca sem o símbolo, não usar a versão colorida sobre fundo preto, não desmontar o cata-vento, respeitar a área de proteção (x = altura das letras). Em fundos que não sejam branco ou o verde Sicredi, usar o \"box de reserva\" branco com cantos arredondados (raio x/2) e o canto superior esquerdo reto. Verde Sicredi digital oficial #3FA110; a arte da logo usa #64C832 e #146E37."
+    },
+    "sicoob": {
+      "nome": "Sicoob",
+      "arquivo": "/marca/parceiros/sicoob.svg",
+      "proporcao": 4.505,
+      "fonte": "https://commons.wikimedia.org/wiki/File:Logotipo_do_Sicoob.svg (cores e desenho conferidos com a logo oficial do https://www.sicoob.com.br/ — LOGO-SICOOB-Pura-pos.png)",
+      "observacao": "Logo oficial (símbolo em três cores + \"SICOOB\"): #003641, #00AE9D, #72BF44, #BFD730 — as mesmas cores da logo publicada no sicoob.com.br. O site só publica imagem; o vetor veio do Commons. O Sicoob tem página de marca (sicoob.com.br/marca) com o manual."
+    },
+    "bradesco": {
+      "nome": "Bradesco",
+      "arquivo": "/marca/parceiros/bradesco.svg",
+      "proporcao": 5.325,
+      "fonte": "https://commons.wikimedia.org/wiki/File:Banco_Bradesco_logo.svg (vermelho conferido no ícone oficial do site de RI: https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1446/2024/12/180x180_67546468da408.png)",
+      "observacao": "Logo oficial (árvore + \"bradesco\"). O banco.bradesco bloqueia acesso automático e o site de RI só tem a logo em branco; o vetor veio do Commons e o vermelho do arquivo (#E5173F) foi acertado para o vermelho oficial #CC092F, medido no ícone do site de RI do Bradesco. Dúvida: confirmar o vermelho com o kit do Bradesco, se a equipe tiver."
+    },
+    "safra": {
+      "nome": "Safra",
+      "arquivo": "/marca/parceiros/safra.svg",
+      "proporcao": 2.711,
+      "fonte": "https://www.safra.com.br/lumis-theme/br/com/bancosafra/safranet/theme/safranet/assets/img/logo-safra.svg",
+      "observacao": "Logo oficial do cabeçalho do safra.com.br (brasão + \"Safra\"), azul-marinho #000030. Não separar o brasão do nome."
+    },
+    "cresol": {
+      "nome": "Cresol",
+      "arquivo": "/marca/parceiros/cresol.svg",
+      "proporcao": 5.043,
+      "fonte": "https://cresol.com.br/wp-content/uploads/2022/04/Horizontal-Principal.svg (página oficial de marca: https://cresol.com.br/marca/)",
+      "observacao": "Logo oficial \"Horizontal Principal\" da página de marca da Cresol: verde #005942 e laranja #EF7D00. A Cresol avisa que, ao baixar, o uso deve seguir o manual da marca (Cresol_Brandbook_Final_Alta.pdf, na mesma página)."
+    }
+  }
+}

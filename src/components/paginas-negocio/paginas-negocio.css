@@ -1567,6 +1567,39 @@
     color: var(--lavanda-clara);
     font: 600 0.8125rem / 1.2 var(--font-sans);
   }
+  /* banco com logo oficial: a placa branca já é o "chip" */
+  .pn-bancos {
+    gap: 8px;
+  }
+  .pn-bancos li.pn-bancos__marca {
+    padding: 0;
+    background: none;
+  }
+
+  /* logos oficiais no topo do cartão (no lugar do ícone), acima do nome */
+  .pn-grupo__topo:has(.pn-integracao__marcas) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pn-integracao__marcas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* hub: marca com logo (a placa é o item) e item com a logo ao lado do texto */
+  .pn-hub__grupo li.pn-hub__marca {
+    padding: 0;
+    background: none;
+    line-height: 0;
+  }
+  .pn-hub__grupo li.pn-hub__com-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding-block: 4px;
+  }
 
   /* ===================== SUPORTE ===================== */
   .pn-numeros {

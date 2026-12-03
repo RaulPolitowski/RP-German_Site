@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { DESCRICAO_PADRAO, NOME_SITE } from "@/lib/site";
 
 /**
- * Manifesto do site (gerado no build: out/manifest.webmanifest). Ícones = o
- * símbolo ‹/› da marca (proposta 1, aprovada pelo Raul em 02/12/2026).
+ * Manifesto do site (gerado no build: out/manifest.webmanifest). Ícones = o G
+ * nas cores novas, o mesmo da aba (src/app/icon.svg; o ‹/› ficava apagado na aba).
  */
 export const dynamic = "force-static";
 
@@ -18,9 +18,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#0b091a",
     theme_color: "#0b091a",
     icons: [
-      { src: "/marca/simbolo-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/marca/simbolo-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/marca/simbolo.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/marca/icone-g-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/marca/icone-g-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/marca/icone-g.svg", sizes: "any", type: "image/svg+xml" },
     ],
   };
 }

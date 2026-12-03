@@ -46,7 +46,7 @@ function Estatico() {
             />
           </figure>
           <figure className="hm-painel__celular-estatico">
-            <Tela tela={TELAS.painelCelular} alt="O Painel do Gestor no celular, com receitas, despesas e resultado, com dados de demonstração" sizes="200px" />
+            <Tela tela={TELAS.painelCelular} alt="O Painel do Gestor no celular, com as vendas de hoje, o mês contra a meta e o resultado do mês, com dados de demonstração" sizes="200px" />
           </figure>
         </div>
         <ul className="hm-painel__cartoes-estaticos">
