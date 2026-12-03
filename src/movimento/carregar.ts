@@ -29,10 +29,36 @@ export function quandoOcioso(): Promise<void> {
   });
 }
 
+/**
+ * Página que só usa o GSAP para efeitos de rolagem pode pedir a carga na 1ª
+ * interação (mouse, toque, tecla, rolagem), com <meta name="gt-movimento"
+ * content="na-interacao"> (metadata.other). Assim os ~46 KB e a avaliação do
+ * GSAP saem da carga inicial (a home usa). Página aberta com âncora (ou
+ * restaurada já rolada, que dispara "scroll") carrega na hora.
+ */
+function quandoPrecisar(): Promise<void> {
+  if (!document.querySelector('meta[name="gt-movimento"][content="na-interacao"]')) return quandoOcioso();
+  return new Promise((resolver) => {
+    const eventos = ["pointerdown", "pointermove", "wheel", "touchstart", "keydown", "scroll"] as const;
+    let feito = false;
+    const ir = (e?: Event) => {
+      // rolagem de um elemento interno (carrossel com scroll-snap, faixa de filtros) não é interação
+      if (e?.type === "scroll" && e.target !== document) return;
+      if (feito) return;
+      feito = true;
+      eventos.forEach((e) => window.removeEventListener(e, ir, true));
+      resolver();
+    };
+    eventos.forEach((e) => window.addEventListener(e, ir, { capture: true, passive: true }));
+    // sem ler window.scrollY (forçaria o layout): página restaurada rolada dispara "scroll" e cai no ouvinte
+    if (location.hash) ir();
+  });
+}
+
 /** GSAP com ScrollTrigger registrado. Chamadas repetidas reaproveitam a mesma carga. */
 export function carregarGsap(): Promise<Motor> {
   if (!promessa) {
-    promessa = quandoOcioso().then(async () => {
+    promessa = quandoPrecisar().then(async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       gsap.registerPlugin(ScrollTrigger);
       return { gsap, ScrollTrigger };

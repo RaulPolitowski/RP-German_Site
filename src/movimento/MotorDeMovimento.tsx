@@ -55,19 +55,32 @@ export function MotorDeMovimento({ rolagemSuave = true }: { rolagemSuave?: boole
         },
         { threshold: 0.25, rootMargin: "0px 0px -5% 0px" },
       );
-      const altura = window.innerHeight;
-      const preparar = (raiz: ParentNode) => {
-        raiz.querySelectorAll<HTMLElement>("[data-revelar]:not([data-revelado])").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < altura && r.bottom > 0) el.setAttribute("data-revelado", "ja");
-          else io.observe(el);
-        });
+      // 1ª passada da página inteira SEM medir na hora (getBoundingClientRect de
+      // centenas de elementos forçava o layout da página toda dentro da
+      // hidratação, inclusive de seções com content-visibility): a 1ª resposta
+      // do IntersectionObserver diz o que já está na tela. Só depois liga o
+      // data-mov, então nada pisca.
+      const inicial = new IntersectionObserver((entradas) => {
+        for (const e of entradas) {
+          inicial.unobserve(e.target);
+          if (e.isIntersecting) e.target.setAttribute("data-revelado", "ja");
+          else io.observe(e.target);
+        }
+        html.setAttribute("data-mov", "on");
+      });
+      const iniciais = document.querySelectorAll<HTMLElement>("[data-revelar]:not([data-revelado])");
+      if (iniciais.length) iniciais.forEach((el) => inicial.observe(el));
+      else html.setAttribute("data-mov", "on");
+      limpezas.push(() => inicial.disconnect());
+      // conteúdo que nasce depois (filtros, abas) também entra: só o nó novo e o que
+      // está dentro dele, pelo mesmo observador (antes varria o elemento pai inteiro
+      // medindo cada um, e cada nó novo forçava um layout)
+      const novos = (raiz: HTMLElement) => {
+        if (raiz.matches("[data-revelar]:not([data-revelado])")) inicial.observe(raiz);
+        raiz.querySelectorAll<HTMLElement>("[data-revelar]:not([data-revelado])").forEach((el) => inicial.observe(el));
       };
-      preparar(document);
-      html.setAttribute("data-mov", "on");
-      // conteúdo que nasce depois (filtros, abas) também entra
       const mo = new MutationObserver((mudancas) => {
-        for (const m of mudancas) m.addedNodes.forEach((n) => n instanceof HTMLElement && preparar(n.parentNode ?? n));
+        for (const m of mudancas) m.addedNodes.forEach((n) => n instanceof HTMLElement && novos(n));
       });
       mo.observe(document.body, { childList: true, subtree: true });
       limpezas.push(() => {

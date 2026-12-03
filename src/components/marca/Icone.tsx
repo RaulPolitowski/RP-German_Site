@@ -53,6 +53,13 @@ const DESENHOS = {
 export type NomeIcone = keyof typeof DESENHOS;
 export const NOMES_DE_ICONE = Object.keys(DESENHOS) as NomeIcone[];
 
+/*
+ * Um objeto {__html} FIXO por ícone: o React compara dangerouslySetInnerHTML por
+ * referência, e um objeto novo a cada render fazia todo re-render de um
+ * componente com ícones reescrever o SVG (innerHTML) e invalidar o layout.
+ */
+const HTML = Object.fromEntries(Object.entries(DESENHOS).map(([k, v]) => [k, { __html: v }])) as Record<NomeIcone, { __html: string }>;
+
 export function Icone({ nome, className, tamanho }: { nome: NomeIcone; className?: string; tamanho?: number }) {
   return (
     <svg
@@ -67,7 +74,7 @@ export function Icone({ nome, className, tamanho }: { nome: NomeIcone; className
       className={className}
       width={tamanho}
       height={tamanho}
-      dangerouslySetInnerHTML={{ __html: DESENHOS[nome] }}
+      dangerouslySetInnerHTML={HTML[nome]}
     />
   );
 }

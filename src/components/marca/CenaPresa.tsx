@@ -65,7 +65,10 @@ export function CenaPresa({
 
   useEffect(() => {
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduzido) {
+    // "menos movimento", ou a página escondeu o palco por CSS (ex.: a home no celular mostra a versão parada):
+    // estado final, sem prender e sem carregar o GSAP
+    const escondido = palco.current ? getComputedStyle(palco.current).display === "none" : false;
+    if (reduzido || escondido) {
       setEstatica(true);
       setAto(total - 1);
       palco.current?.style.setProperty("--progresso", "1");
