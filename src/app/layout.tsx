@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     images: [IMAGEM_OG_PADRAO],
   },
   twitter: { card: "summary_large_image" },
+  // Search Console, propriedade https://germantech.com.br/ da conta do Raul (03/12/2026). Não remover:
+  // sem a etiqueta, a verificação cai.
+  verification: { google: "Uy5Ae3q2lWUAz5h_ZhhEzFqSMa0iZWdN5KpOCVVI3UU" },
 };
 
 export const viewport: Viewport = {

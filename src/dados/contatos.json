@@ -2,8 +2,8 @@
   "_leia": "Contatos oficiais por setor. Todo campo com \"confirmar\": true está com o valor que o site atual (commit 76e422b) usa e precisa da confirmação do Raul (decisão 8 do plano: um número oficial por setor, igual em site, Instagram, YouTube e Google). O WhatsApp comercial está confirmado: é o número das descrições de todos os vídeos novos do canal (nov/2026). Nunca usar o celular pessoal do Raul.",
   "empresa": {
     "nome": "German Tech",
-    "razaoSocial": { "valor": null, "confirmar": true, "observacao": "não aparece em nenhum canal; necessária para a política de privacidade" },
-    "cnpj": { "valor": null, "confirmar": true },
+    "razaoSocial": { "valor": "German Tech Sistemas Ltda", "confirmar": false, "fonte": "titular do domínio no Registro.br; confirmado pelo Raul em 03/12/2026" },
+    "cnpj": { "valor": "11.586.637/0001-28", "confirmar": false, "fonte": "titular do domínio no Registro.br; confirmado pelo Raul em 03/12/2026" },
     "fundacao": "2010-02-17",
     "endereco": {
       "logradouro": "Rua Santos Dumont, 2005",

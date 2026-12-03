@@ -75,6 +75,8 @@ export function organizacao(): Objeto {
     "@type": "Organization",
     "@id": ID_ORGANIZACAO,
     name: NOME_SITE,
+    legalName: contatos.empresa.razaoSocial.valor,
+    taxID: contatos.empresa.cnpj.valor,
     url: URL_SITE,
     logo: LOGO,
     foundingDate: contatos.empresa.fundacao,

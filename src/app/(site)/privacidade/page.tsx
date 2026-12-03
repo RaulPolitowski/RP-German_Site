@@ -91,7 +91,8 @@ export default function Privacidade() {
             <section aria-labelledby="quem-somos">
               <h2 id="quem-somos">1. Quem somos</h2>
               <p>
-                A German Tech, com sede na {e.logradouro}, {e.bairro}, {e.cidade} ({e.uf}), é a responsável pelos dados tratados neste site (a
+                A German Tech ({contatos.empresa.razaoSocial.valor}, CNPJ {contatos.empresa.cnpj.valor}), com sede na {e.logradouro}, {e.bairro},{" "}
+                {e.cidade} ({e.uf}), é a responsável pelos dados tratados neste site (a
                 &ldquo;controladora&rdquo;, no termo da lei).
               </p>
               <p>Para falar sobre os seus dados, chame a gente {canal}.</p>
