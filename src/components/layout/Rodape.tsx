@@ -58,7 +58,7 @@ export function Rodape() {
                   </a>
                 </li>
               )}
-              {"email" in comercial && comercial.email?.valor && (
+              {"email" in comercial && comercial.email?.valor && !comercial.email.confirmar && (
                 <li>
                   <a href={`mailto:${comercial.email.valor}`}>
                     <Icone nome="email" />
@@ -119,7 +119,7 @@ export function Rodape() {
         <div>
           <h2 className="gt-rotulo">Redes</h2>
           <ul>
-            {contatos.redes.map((r) => (
+            {contatos.redes.filter((r) => !("confirmar" in r && r.confirmar)).map((r) => (
               <li key={r.id}>
                 <a href={r.url} target="_blank" rel="noopener">
                   <Icone nome={r.id as NomeIcone} />

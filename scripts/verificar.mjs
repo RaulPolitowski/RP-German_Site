@@ -56,6 +56,11 @@ function passo(nome, comando, env = {}) {
   }
 }
 
+// Disco em minúsculo ("c:", terminal do VS Code) faz o webpack empacotar o Next
+// duas vezes pela junção do node_modules e todas as páginas quebram no navegador
+// (ver scripts/conferir-caminho.mjs). Os passos abaixo herdam a pasta corrigida.
+if (/^[a-z]:/.test(process.cwd())) process.chdir(process.cwd()[0].toUpperCase() + process.cwd().slice(1));
+
 pegarTrava();
 passo("tokens", "node scripts/gerar-tokens.mjs");
 passo("tipos", "npx tsc --noEmit");

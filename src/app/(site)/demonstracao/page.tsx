@@ -107,7 +107,7 @@ export default function Demonstracao() {
   const capitulos: CapituloDoSite[] = demo.capitulos.map((c, i) => ({ inicio: c.inicio, titulo: TITULOS_DO_SITE[i] }));
   const comercial = setor("comercial");
   const tel = "telefone" in comercial && comercial.telefone ? comercial.telefone : null;
-  const email = "email" in comercial && comercial.email?.valor ? comercial.email.valor : null;
+  const email = "email" in comercial && comercial.email?.valor && !comercial.email.confirmar ? comercial.email.valor : null;
   const horario = comercial.horario ? `De ${comercial.horario.dias}, ${comercial.horario.texto}.` : null;
 
   const perguntas: ItemDaSanfona[] = [

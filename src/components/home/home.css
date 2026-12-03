@@ -31,18 +31,6 @@ html:has(.hm-abertura[data-voo="ativo"]) .gt-cabecalho__barra > .gt-cabecalho__m
 }
 
 /* ============================================================================
-   GRÃO DO CINEMA: textura pronta (3,7 KB) em mistura normal, no lugar do ruído
-   calculado (SVG feTurbulence) em mix-blend-mode: overlay sobre a seção inteira.
-   O visual a 3,5–6% é o mesmo; sem o grão a 1ª pintura da home cai ~130 ms
-   (Lighthouse celular, 4G lento + CPU 4x) e o custo estava na mistura.
-   ========================================================================== */
-.gt-cinema__grao {
-  background-image: url("/midia/home/grao.webp");
-  mix-blend-mode: normal;
-  opacity: 0.035;
-}
-
-/* ============================================================================
    PEÇAS COMUNS
    ========================================================================== */
 .hm-cabeca {

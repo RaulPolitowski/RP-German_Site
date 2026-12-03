@@ -1,7 +1,15 @@
 /*
  * FONTES DA MARCA, servidas pelo próprio site (public/fontes/), reduzidas ao
- * latim + sinais usados (Montserrat 745 → 55 KB; JetBrains Mono 37 KB), com
- * font-display: swap. A Montserrat tem preload no layout (src/app/layout.tsx).
+ * latim + sinais usados (Montserrat 745 → 55 KB; JetBrains Mono 37 KB). A
+ * Montserrat tem preload no layout (src/app/layout.tsx).
+ *
+ * font-display: optional nas duas (era swap). A fonte que chega até ~100 ms
+ * depois do 1º cálculo de estilo é usada já na 1ª pintura; a que chega depois
+ * fica para a próxima página (cache), sem trocar a fonte com a página aberta.
+ * Com swap, a troca refazia o layout da página inteira (~300 ms no celular
+ * lento, na home) e a JetBrains Mono chegando tarde movia o rodapé no print de
+ * página inteira do Lighthouse (CLS 0,92 em Loja e Venda pela internet).
+ * Na home: desempenho 0,84–0,88 → 0,91 (Lighthouse celular, 3 rodadas).
  *
  * O nome do arquivo leva a versão (-v1): ao trocar a fonte, suba para -v2 e
  * atualize aqui e no preload — o nginx guarda /fontes/ em cache longo.
@@ -16,7 +24,7 @@
   src: url("/fontes/montserrat-latin-v1.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Montserrat Fallback";
@@ -31,5 +39,5 @@
   src: url("/fontes/jetbrains-mono-latin-v1.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }

@@ -111,10 +111,6 @@ body {
   color: #fff;
 }
 
-a {
-  color: inherit;
-}
-
 /* links dentro de texto corrido: sublinhado e cor de link do tema */
 .gt-texto a:not([class]),
 .gt-link {
